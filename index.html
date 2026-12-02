@@ -9,7 +9,7 @@
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -388,20 +388,37 @@
   <!-- ============================================================ -->
   <!-- 2. ABOUT ME SECTION -->
   <!-- ============================================================ -->
-    <!-- ============================================================ -->
-  <!-- 2. ABOUT ME SECTION (EXACT MOCKUP RECREATION) -->
+  <!-- 2. ABOUT ME SECTION (ANIMATED APPLE DESKTOP WORKSPACE & BG)  -->
   <!-- ============================================================ -->
   <section class="about scroll-reveal" id="about">
+    <!-- Scoped Attractive Animated Background strictly inside #about -->
+    <div class="about-bg-canvas" aria-hidden="true">
+      <div class="about-bg-orb about-bg-orb-1"></div>
+      <div class="about-bg-orb about-bg-orb-2"></div>
+      <div class="about-bg-orb about-bg-orb-3"></div>
+      <div class="about-bg-grid"></div>
+      <div class="about-bg-beam"></div>
+      <div class="about-bg-floaters">
+        <span class="bg-glyph g-1">&lt;/&gt;</span>
+        <span class="bg-glyph g-2">{ }</span>
+        <span class="bg-glyph g-3">01</span>
+        <span class="bg-glyph g-ring r-1"></span>
+        <span class="bg-glyph g-ring r-2"></span>
+        <span class="bg-glyph g-dot d-1"></span>
+        <span class="bg-glyph g-dot d-2"></span>
+      </div>
+    </div>
+
     <div class="about-container-exact">
       
-      <!-- Top 3-Column Grid: Left Photo, Center Bio, Right Metric Cards -->
+      <!-- Top 3-Column Grid: Left Animation, Center Bio, Right Metric Cards -->
       <div class="about-top-grid-exact">
         
-        <!-- Left Column: Presenting Image + Doodles + Floating Cards -->
+        <!-- Left Column: Animated Developer behind White Apple iMac -->
         <div class="about-person-col" data-aos="fade-right">
           <!-- Ambient Radial Halo & Dot Grid -->
-          <div class="about-person-halo"></div>
-          <div class="about-person-dots"></div>
+          <div class="about-anim-halo"></div>
+          <div class="about-anim-dots"></div>
           
           <!-- Doodle rays near head -->
           <svg class="about-doodle-rays" width="55" height="55" viewBox="0 0 55 55" fill="none">
@@ -410,21 +427,370 @@
 
           <!-- Top-Left Note Card with Arrow -->
           <div class="about-note-card">
-            <span>Always learning and building something new!</span>
+            <span>Always learning and building something new! 🚀</span>
             <svg class="about-doodle-arrow" width="34" height="42" viewBox="0 0 34 42" fill="none">
               <path d="M10 2C6 16 4 28 14 36M14 36L8 34M14 36L18 30" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
 
-          <!-- Presenting Cutout Photo -->
-          <div class="about-img-wrap">
-            <img src="images/vedant-about-presenting.png" alt="Vedant Wagh - Software Developer" class="about-presenting-img" />
+          <!-- Interactive Animated Developer & White Apple Desktop Stage -->
+          <div class="about-developer-stage">
+            <svg class="developer-svg" viewBox="0 65 360 282" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- White / Pearl Silver Apple iMac Back Panel -->
+                <linearGradient id="appleBackGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="55%" stop-color="#f8fafc"/>
+                  <stop offset="100%" stop-color="#e2e8f0"/>
+                </linearGradient>
+
+                <linearGradient id="appleEdgeRim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="50%" stop-color="#cbd5e1"/>
+                  <stop offset="100%" stop-color="#94a3b8"/>
+                </linearGradient>
+
+                <linearGradient id="appleStandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc"/>
+                  <stop offset="45%" stop-color="#e2e8f0"/>
+                  <stop offset="100%" stop-color="#94a3b8"/>
+                </linearGradient>
+
+                <linearGradient id="appleLogoMetallic" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#cbd5e1"/>
+                  <stop offset="50%" stop-color="#94a3b8"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+
+                <!-- Dynamic Screen Light Spill from Developer's Side (Hidden Front Screen) -->
+                <radialGradient id="screenSpillRad" cx="50%" cy="62%" r="54%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
+                  <stop offset="48%" stop-color="#60a5fa" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                </radialGradient>
+
+                <!-- Front-Screen Light Cast Upward Onto Developer Face & Chin -->
+                <linearGradient id="faceScreenLightGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.52"/>
+                  <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                </linearGradient>
+
+                <linearGradient id="chestScreenLightGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- Cast Shadow Under Apple iMac on Desk -->
+                <radialGradient id="imacDeskShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+                  <stop offset="65%" stop-color="#334155" stop-opacity="0.1"/>
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                </radialGradient>
+
+                <linearGradient id="deskTopGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#f1f5f9"/>
+                </linearGradient>
+
+                <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+
+                <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e1b4b"/>
+                  <stop offset="100%" stop-color="#090d16"/>
+                </linearGradient>
+
+                <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fed7aa"/>
+                  <stop offset="100%" stop-color="#fdba74"/>
+                </linearGradient>
+
+                <linearGradient id="pearlShineGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- ClipPaths for Facial Glow & Glasses Reflected Animation -->
+                <clipPath id="clipFaceShape">
+                  <ellipse cx="180" cy="140" rx="22" ry="25"/>
+                </clipPath>
+                <clipPath id="clipLeftLens">
+                  <rect x="163" y="133" width="14" height="10" rx="3.2"/>
+                </clipPath>
+                <clipPath id="clipRightLens">
+                  <rect x="183" y="133" width="14" height="10" rx="3.2"/>
+                </clipPath>
+                <clipPath id="clipIMacBack">
+                  <rect x="103" y="185" width="154" height="86" rx="11"/>
+                </clipPath>
+
+                <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+
+                <filter id="appleDropShadow" x="-15%" y="-15%" width="130%" height="135%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14"/>
+                </filter>
+              </defs>
+
+              <!-- 1. Ambient Screen Light Radiating from Hidden Front Screen Around Apple iMac -->
+              <ellipse class="anim-screen-spill" cx="180" cy="202" rx="135" ry="74" fill="url(#screenSpillRad)" />
+              <!-- Subtle Upward Cone Light Beams Around iMac Sides/Top (Never Blocking Face Skin) -->
+              <polygon class="anim-screen-beams" points="104,190 256,190 236,158 124,158" fill="url(#faceScreenLightGrad)" opacity="0.38" />
+
+              <!-- 2. Ergonomic Chair Backrest (Deep navy & cobalt blue) -->
+              <g class="anim-chair-sway" id="chair">
+                <path d="M128 175 C128 145 140 135 180 135 C220 135 232 145 232 175 L236 265 C236 274 230 280 220 280 L140 280 C130 280 124 274 124 265 Z" fill="#2563eb" opacity="0.92" />
+                <path d="M136 155 C136 145 144 140 180 140 C216 140 224 145 224 155 L227 262 L133 262 Z" fill="#1d4ed8" opacity="0.65" />
+                <rect x="155" y="102" width="50" height="22" rx="10" fill="#1e293b" />
+                <rect x="177" y="122" width="6" height="14" fill="#64748b" />
+              </g>
+
+              <!-- 3. Developer Character Torso & Subtle Focus/Breath Posture -->
+              <g class="anim-dev-body" id="developerBody">
+                <path d="M128 278 L133 206 C134 185 150 173 168 171 L192 171 C210 173 226 185 227 206 L232 278 Z" fill="url(#bodyGrad)" />
+                <!-- Hoodie Collar & Strings -->
+                <path d="M161 171 C166 186 194 186 199 171 Z" fill="#3b82f6" />
+                <path d="M171 171 C173 179 187 179 189 171 Z" fill="url(#skinGrad)" />
+                <line x1="172" y1="181" x2="171" y2="195" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+                <line x1="188" y1="181" x2="189" y2="195" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+                <!-- Subtle Cyan/Blue Rim Light Bounce Along Hoodie Collar & Chest -->
+                <path class="anim-chest-glow" d="M138 176 C154 170 206 170 222 176 L225 215 L135 215 Z" fill="url(#chestScreenLightGrad)" />
+              </g>
+
+              <!-- 4. Developer Head, Natural Warm Face, Glasses Reflecting Live Code & Subtle Cheek Rim Light -->
+              <g class="anim-dev-head" id="developerHead">
+                <!-- Neck -->
+                <rect x="173" y="158" width="14" height="17" fill="url(#skinGrad)" rx="3" />
+                <!-- Ears -->
+                <ellipse cx="157" cy="141" rx="3.8" ry="6" fill="#fdba74" />
+                <ellipse cx="203" cy="141" rx="3.8" ry="6" fill="#fdba74" />
+                <!-- Natural Warm Skin Head Oval -->
+                <ellipse cx="180" cy="140" rx="22" ry="25" fill="url(#skinGrad)" />
+
+                <!-- Smooth Lower-Face & Jawline Screen Light Bounce (Ultra-clean translucent wash) -->
+                <g clip-path="url(#clipFaceShape)">
+                  <rect class="anim-face-glow" x="155" y="148" width="50" height="22" fill="url(#faceScreenLightGrad)" opacity="0.28" />
+                  <path class="anim-face-glow" d="M159 149 Q165 163 180 165 Q195 163 201 149" stroke="#7dd3fc" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.45" />
+                </g>
+
+                <!-- Modern Layered Haircut -->
+                <path d="M155 137 C155 115 166 107 180 107 C194 107 205 115 205 137 C205 125 196 119 180 119 C164 119 155 125 155 137 Z" fill="url(#hairGrad)" />
+                <path d="M158 122 C163 111 172 108 182 109 C193 110 202 115 204 123 C201 117 192 114 181 114 C170 114 162 117 158 122 Z" fill="#312e81" opacity="0.65" />
+
+                <!-- Eyebrows (Expressive subtle lift) -->
+                <g class="anim-eyebrows">
+                  <path d="M167 130 Q171 128 175 130" stroke="#0f172a" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                  <path d="M185 130 Q189 128 193 130" stroke="#0f172a" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                </g>
+
+                <!-- Eyes (Blinking + Scanning Code Across Hidden Screen) -->
+                <g class="anim-eyes-blink" style="transform-origin: 180px 138px;">
+                  <g class="anim-pupils-scan">
+                    <circle cx="171" cy="138" r="2.2" fill="#0f172a" />
+                    <circle cx="189" cy="138" r="2.2" fill="#0f172a" />
+                    <!-- Bright Screen Catchlights Inside Eyes -->
+                    <circle cx="171.8" cy="137.3" r="0.9" fill="#7dd3fc" />
+                    <circle cx="189.8" cy="137.3" r="0.9" fill="#7dd3fc" />
+                  </g>
+                </g>
+
+                <!-- Sleek Developer Glasses Reflecting Crisp Animated Code Lines -->
+                <g id="developerGlasses">
+                  <!-- Left Lens Glass & Reflected Code -->
+                  <rect x="163" y="133" width="14" height="10" rx="3.2" fill="rgba(15, 23, 42, 0.24)" stroke="#1e293b" stroke-width="1.4" />
+                  <g clip-path="url(#clipLeftLens)">
+                    <g class="anim-glasses-code">
+                      <line x1="164" y1="136" x2="173" y2="136" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                      <line x1="165" y1="139" x2="175" y2="139" stroke="#a855f7" stroke-width="1.25" opacity="0.9" />
+                      <line x1="164" y1="142" x2="171" y2="142" stroke="#34d399" stroke-width="1.25" opacity="0.95" />
+                      <line x1="165" y1="145" x2="174" y2="145" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                    </g>
+                  </g>
+                  <!-- Bridge & Temples -->
+                  <line x1="177" y1="137" x2="183" y2="137" stroke="#1e293b" stroke-width="1.4" />
+                  <line x1="158" y1="137" x2="163" y2="137" stroke="#1e293b" stroke-width="1.2" />
+                  <line x1="197" y1="137" x2="202" y2="137" stroke="#1e293b" stroke-width="1.2" />
+                  <!-- Right Lens Glass & Reflected Code -->
+                  <rect x="183" y="133" width="14" height="10" rx="3.2" fill="rgba(15, 23, 42, 0.24)" stroke="#1e293b" stroke-width="1.4" />
+                  <g clip-path="url(#clipRightLens)">
+                    <g class="anim-glasses-code">
+                      <line x1="184" y1="136" x2="193" y2="136" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                      <line x1="185" y1="139" x2="195" y2="139" stroke="#a855f7" stroke-width="1.25" opacity="0.9" />
+                      <line x1="184" y1="142" x2="191" y2="142" stroke="#34d399" stroke-width="1.25" opacity="0.95" />
+                      <line x1="185" y1="145" x2="194" y2="145" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Subtle Nose & Clear Friendly Smile -->
+                <path d="M179 144 Q180 147 181.5 146" stroke="#c2410c" stroke-width="1.15" fill="none" stroke-linecap="round" opacity="0.65" />
+                <path d="M175 152 Q180 155.5 185 152" stroke="#9a3412" stroke-width="1.65" fill="none" stroke-linecap="round" />
+
+                <!-- Studio Headphones with Rhythmic Equalizer Glow -->
+                <path d="M154 141 C151 114 162 103 180 103 C198 103 209 114 206 141" stroke="#0f172a" stroke-width="5" fill="none" stroke-linecap="round" />
+                <path d="M159 130 C161 116 171 109 180 109 C189 109 199 116 201 130" stroke="#3b82f6" stroke-width="1.6" fill="none" opacity="0.9" />
+                <rect x="150" y="131" width="8.5" height="20" rx="4.2" fill="#0f172a" />
+                <rect class="anim-headphone-beat" x="155.2" y="135" width="2.4" height="12" rx="1.2" fill="#38bdf8" />
+                <rect x="201.5" y="131" width="8.5" height="20" rx="4.2" fill="#0f172a" />
+                <rect class="anim-headphone-beat" x="202.4" y="135" width="2.4" height="12" rx="1.2" fill="#38bdf8" />
+              </g>
+
+              <!-- 5. Modern White Minimalist Desk Surface -->
+              <g id="deskSetup">
+                <polygon points="28,278 332,278 354,318 6,318" fill="url(#deskTopGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <!-- Desk Edge Thickness -->
+                <polygon points="6,318 354,318 354,325 6,325" fill="#94a3b8" />
+                <rect x="34" y="325" width="12" height="40" rx="3" fill="#64748b" />
+                <rect x="314" y="325" width="12" height="40" rx="3" fill="#64748b" />
+
+                <!-- Front Screen Light Reflection Bounce on Desk (Developer's Side & Edges) -->
+                <ellipse class="anim-desk-glow" cx="180" cy="285" rx="94" ry="12" fill="#38bdf8" opacity="0.2" />
+                <!-- Crisp Soft Cast Shadow From Apple iMac Forward Onto Desk Toward Viewer -->
+                <ellipse cx="180" cy="300" rx="74" ry="9" fill="url(#imacDeskShadow)" />
+              </g>
+
+              <!-- 6. Desk Accessories: Steaming Coffee Mug & Swaying Plant -->
+              <g id="coffeeCup" transform="translate(52, 272)">
+                <ellipse cx="14" cy="25" rx="12" ry="4" fill="rgba(15,23,42,0.12)" />
+                <rect x="5" y="7" width="18" height="18" rx="3.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+                <ellipse cx="14" cy="7" rx="8.5" ry="3" fill="#78350f" />
+                <path d="M23 10 C28.5 10 28.5 21 23 21" stroke="#cbd5e1" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path class="anim-steam-1" d="M12 3 Q14 -3 11 -9" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                <path class="anim-steam-2" d="M16 2 Q13 -5 16 -11" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              </g>
+
+              <g id="succulentPlant" transform="translate(294, 265)">
+                <ellipse cx="14" cy="33" rx="11" ry="4" fill="rgba(15,23,42,0.12)" />
+                <polygon points="5,20 23,20 21,33 7,33" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+                <g class="anim-plant-sway" style="transform-origin: 14px 20px;">
+                  <ellipse cx="14" cy="15" rx="4.5" ry="8.5" fill="#10b981" />
+                  <ellipse cx="9" cy="17" rx="4" ry="7" transform="rotate(-30 9 17)" fill="#059669" />
+                  <ellipse cx="19" cy="17" rx="4" ry="7" transform="rotate(30 19 17)" fill="#34d399" />
+                </g>
+              </g>
+
+              <!-- 7. Apple Magic Keyboard & Apple Magic Mouse -->
+              <g id="applePeripherals">
+                <!-- White Apple Magic Keyboard -->
+                <polygon points="124,284 236,284 242,299 118,299" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <line x1="129" y1="288" x2="231" y2="288" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 2" />
+                <line x1="126" y1="292" x2="234" y2="292" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 2" />
+                <rect x="155" y="294.5" width="50" height="2.4" rx="1.1" fill="#cbd5e1" />
+                <!-- Sleek White Apple Magic Mouse (Clearly Visible on Right Side) -->
+                <g transform="translate(262, 286)">
+                  <ellipse cx="8" cy="10" rx="8.5" ry="5" fill="rgba(15,23,42,0.08)" />
+                  <rect x="1" y="0" width="14" height="11" rx="5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <line x1="8" y1="1.5" x2="8" y2="5" stroke="#94a3b8" stroke-width="0.9" />
+                </g>
+              </g>
+
+              <!-- 8. Jointed Articulated Developer Arms & Hands (Zero Detached Shoulders, Varied Natural Choreography!) -->
+              <g id="developerArmsAndHands">
+                <!-- Left Upper Arm + Forearm & Hand: Shoulder glued at (136,208), Elbow at (126,246) -->
+                <g class="anim-left-shoulder" style="transform-origin: 136px 208px;">
+                  <!-- Upper Arm Sleeve -->
+                  <path d="M131 203 C124 220 121 236 121 247 L135 247 C135 235 137 220 142 206 Z" fill="#1e293b" />
+                  <circle cx="128" cy="246" r="7" fill="#1e293b" />
+                  <!-- Left Forearm + Hand pivoting smoothly from Elbow (128, 246) -->
+                  <g class="anim-left-forearm" style="transform-origin: 128px 246px;">
+                    <path d="M121 246 C125 262 135 275 147 284 L156 280 C145 268 138 256 135 244 Z" fill="#1e293b" />
+                    <ellipse cx="152" cy="284" rx="7.5" ry="4.5" fill="url(#skinGrad)" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="0.6" />
+                  </g>
+                </g>
+
+                <!-- Right Upper Arm + Forearm & Hand: Shoulder glued at (224,208), Elbow at (232,246) -->
+                <g class="anim-right-shoulder" style="transform-origin: 224px 208px;">
+                  <!-- Upper Arm Sleeve -->
+                  <path d="M229 203 C236 220 239 236 239 247 L225 247 C225 235 223 220 218 206 Z" fill="#0f172a" />
+                  <circle cx="232" cy="246" r="7" fill="#0f172a" />
+                  <!-- Right Forearm + Hand pivoting smoothly from Elbow (232, 246) -->
+                  <g class="anim-right-forearm" style="transform-origin: 232px 246px;">
+                    <path d="M239 246 C235 262 225 275 213 284 L204 280 C215 268 222 256 225 244 Z" fill="#0f172a" />
+                    <ellipse cx="208" cy="284" rx="7.5" ry="4.5" fill="url(#skinGrad)" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="0.6" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- 9. Sleek WHITE Apple Desktop (iMac / Studio Display BACK SIDE Facing Viewer!) -->
+              <g id="appleDesktopBack">
+                <!-- Luminous Animated Screen Edge Aura Peeking From Developer's Front Side -->
+                <rect class="anim-imac-rim-glow" x="98" y="180" width="164" height="96" rx="14" fill="none" stroke="#38bdf8" stroke-width="5" opacity="0.22" />
+                <rect class="anim-imac-rim-glow" x="100" y="182" width="160" height="92" rx="13" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55" />
+
+                <!-- Brushed Silver Anodized Apple L-Stand -->
+                <path d="M169 266 L191 266 L195 294 L165 294 Z" fill="url(#appleStandGrad)" stroke="#cbd5e1" stroke-width="1" />
+                <ellipse cx="180" cy="295" rx="28" ry="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="174" y="274" width="12" height="5" rx="2.5" fill="#94a3b8" opacity="0.55" />
+
+                <!-- Outer Silver Aluminum Rim -->
+                <rect x="102" y="184" width="156" height="88" rx="12" fill="url(#appleEdgeRim)" />
+                <!-- Clean Matte-White Apple Desktop Back Chassis -->
+                <rect x="104" y="186" width="152" height="84" rx="10.5" fill="url(#appleBackGrad)" stroke="#e2e8f0" stroke-width="1" />
+
+                <!-- Animated Pearl Specular Sheen Sweep on White Back Shell -->
+                <g clip-path="url(#clipIMacBack)">
+                  <rect class="anim-apple-shine" x="60" y="170" width="45" height="120" transform="skewX(-22)" fill="url(#pearlShineGrad)" />
+                </g>
+
+                <!-- Minimal Top Rear Mic Pin & Lower Subtle USB-C Ports -->
+                <circle cx="180" cy="193" r="1.4" fill="#94a3b8" opacity="0.7" />
+                <rect x="163" y="261.5" width="34" height="2" rx="1" fill="#cbd5e1" opacity="0.85" />
+                <circle cx="169" cy="262.5" r="0.9" fill="#64748b" />
+                <circle cx="174" cy="262.5" r="0.9" fill="#64748b" />
+                <circle cx="186" cy="262.5" r="0.9" fill="#64748b" />
+                <circle cx="191" cy="262.5" r="0.9" fill="#64748b" />
+
+                <!-- Iconic Centered Silver Apple Logo -->
+                <g transform="translate(180, 226) scale(1.05)">
+                  <path d="M1 -10.5 C3 -14.2 6.8 -15.5 9.2 -15.4 C9.5 -11.6 6.6 -8.4 2.8 -8.2 C2.2 -9.1 1.5 -9.9 1 -10.5 Z" fill="url(#appleLogoMetallic)" />
+                  <path d="M0 -6.4 C3.2 -8.2 7.5 -7.9 10 -4.7 C7.7 -3.1 7.4 1.8 10.6 3.6 C9.4 7.1 7 10.6 4 10.6 C2.1 10.6 1.2 9.4 0 9.4 C-1.2 9.4 -2.1 10.6 -4 10.6 C-7.2 10.6 -10.5 6.5 -11 -0.5 C-11.4 -5.8 -7.8 -8.4 -3.8 -8.1 C-2 -8 -1 -6.8 0 -6.4 Z" fill="url(#appleLogoMetallic)" />
+                  <path d="M-7 -4 C-8 -1 -7.5 3 -5.5 6" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+                </g>
+              </g>
+
+              <!-- 10. Floating Interactive Code & Insight Badges (Zero heavy SVG filter for crisp 60fps) -->
+              <g transform="translate(278, 122)">
+                <g class="anim-float-tag-1" style="transform-origin: 21px 16px;">
+                  <rect x="0" y="2" width="42" height="32" rx="10" fill="rgba(15, 23, 42, 0.08)" />
+                  <rect x="0" y="0" width="42" height="32" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5" />
+                  <text x="21" y="20" font-family="monospace" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">&lt;/&gt;</text>
+                </g>
+              </g>
+
+              <g transform="translate(30, 178)">
+                <g class="anim-float-tag-2" style="transform-origin: 17px 17px;">
+                  <circle cx="17" cy="19" r="17" fill="rgba(15, 23, 42, 0.08)" />
+                  <circle cx="17" cy="17" r="17" fill="#ffffff" stroke="#ede9fe" stroke-width="1.5" />
+                  <text x="17" y="22" font-family="monospace" font-size="13" font-weight="bold" fill="#8b5cf6" text-anchor="middle">{ ; }</text>
+                </g>
+              </g>
+
+              <g transform="translate(165, 62)">
+                <g class="anim-float-tag-3" style="transform-origin: 15px 15px;">
+                  <circle cx="15" cy="17" r="15" fill="rgba(15, 23, 42, 0.08)" />
+                  <circle cx="15" cy="15" r="15" fill="#ffffff" stroke="#fef3c7" stroke-width="1.5" />
+                  <path d="M15 7 L10 16 L14.5 16 L13.5 23 L20 14 L15 14 Z" fill="#f59e0b" />
+                </g>
+              </g>
+            </svg>
           </div>
 
           <!-- Bottom-Left Badge: BCA Student / Aspiring Developer -->
           <div class="about-bca-badge">
             <div class="bca-icon-box">
-              <i class="fas fa-graduation-cap"></i>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
             </div>
             <div class="bca-text-box">
               <div class="bca-title">BCA - 9.5 CGPA</div>
@@ -437,13 +803,16 @@
         <div class="about-bio-col" data-aos="fade-up">
           <!-- Tag Pill -->
           <div class="about-tag-pill">
-            <span class="tag-pulse-dot"></span>
+            <span class="tag-hand-emoji">👉</span>
             <span>Get to Know Me</span>
           </div>
 
-          <!-- Heading -->
+          <!-- Heading with Blue Underline Flourish -->
           <h2 class="about-heading-exact">
             About <span class="highlight-blue">Me</span>
+            <svg class="about-title-swoosh" width="56" height="12" viewBox="0 0 56 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 8C14 2 28 12 42 4C47 1 52 4 54 7" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
           </h2>
 
           <!-- Bio Paragraph -->
