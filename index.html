@@ -1,44 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <meta name="description" content="Vedant - Web Designer & Developer. Crafting futuristic websites with animation, performance, and creativity." />
+  <meta name="description"
+    content="Vedant - Web Designer & Developer. Crafting futuristic websites with animation, performance, and creativity." />
   <meta name="theme-color" content="#0b0c11" />
   <title>Vedant | Web Designer</title>
-  
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700;1,800&family=Outfit:wght@300;400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet">
+
   <!-- Favicon -->
   <link rel="icon" href="fevison.png" type="image/x-icon">
-  
+
+  <!-- Prevent theme flash on initial load -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("vedant-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.backgroundColor = "#000000";
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Lottie Player -->
   <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
 </head>
+
 <body>
-   
+
   <!-- Preloader (Light Theme Clean) -->
   <div id="preloader">
-    <dotlottie-wc
-      src="https://lottie.host/230d6c5d-cb0b-43af-a18a-a5705427fbd4/AiSWo2q9ZA.lottie"
-      style="width: 250px; height: 250px;"
-      speed="1" autoplay loop>
+    <dotlottie-wc src="https://lottie.host/230d6c5d-cb0b-43af-a18a-a5705427fbd4/AiSWo2q9ZA.lottie"
+      style="width: 250px; height: 250px;" speed="1" autoplay loop>
     </dotlottie-wc>
 
   </div>
-
-  <!-- Particle Canvas Background -->
-  <canvas id="particle-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
 
   <!-- Navigation Header -->
   <header class="main-nav">
@@ -59,26 +71,41 @@
         <span>Download CV</span>
       </a>
     </nav>
+    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to Dark Mode" aria-pressed="false" title="Toggle Dark Mode">
+      <span class="theme-toggle-track">
+        <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
+        <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
+        <span class="theme-toggle-thumb"></span>
+      </span>
+    </button>
     <div class="menu-icon" onclick="toggleMenu()" aria-label="Toggle Navigation">
       <span></span>
-      <span></span>   
+      <span></span>
       <span></span>
     </div>
   </header>
 
   <!-- ============================================================ -->
-  <!-- 1. HERO SECTION (EXACT MOCKUP RECREATION) -->
+  <!-- 1 & 2. PINNED HERO -> SPLIT-MERGE ABOUT RUNWAY              -->
   <!-- ============================================================ -->
-  <section class="hero-section fade-in" id="home">
-    <!-- Particles.js Interactive Hero Background -->
-    <div id="particles-js"></div>
-    
+  <div class="hero-about-runway" id="heroAboutRunway">
+    <div class="hero-pin-stage" id="heroPinStage">
+      <!-- ============================================================ -->
+      <!-- 1. HERO SECTION (EXACT MOCKUP RECREATION) -->
+      <!-- ============================================================ -->
+      <section class="hero-section fade-in" id="home">
+    <!-- Full-Hero Smooth Bottom-to-Top Rising Atmospheric Animation -->
+    <canvas class="hero-rising-bg-canvas" id="heroRisingBgCanvas" aria-hidden="true"></canvas>
+
+    <!-- Top-Left Interactive Halftone Wave Canvas (Hero-Only) -->
+    <canvas class="hero-halftone-canvas" id="heroHalftoneCanvas" aria-hidden="true"></canvas>
+
     <!-- Background Ambient Lighting & Subtle Grid Texture -->
     <div class="hero-bg-glow glow-left"></div>
     <div class="hero-bg-glow glow-right"></div>
     <div class="hero-edge-dots dots-left"></div>
     <div class="hero-edge-dots dots-right"></div>
-    
+
     <div class="hero-container-exact">
       <!-- Left Column: Intro, Headings, CTAs, Socials & Stats -->
       <div class="hero-left">
@@ -96,17 +123,26 @@
 
         <!-- Main Title -->
         <h1 class="hero-headline">
-          Hi, I'm <span class="name-gradient">Vedant</span>
+          <span class="hero-hi">Hi, I'm</span>
+          <span class="hero-name-wrap">
+            <span class="name-gradient">Vedant</span>
+            <svg class="hero-name-swoosh" viewBox="0 0 220 18" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M3 13.5C56 4.2 142 2.4 217 9.2" stroke="currentColor" stroke-width="3.2"
+                stroke-linecap="round" />
+            </svg>
+          </span>
         </h1>
 
-        <!-- Sub-headline with Live Typewriter -->
+        <!-- Sub-headline with Smooth Kinetic Font Animation -->
         <h2 class="hero-subheadline">
-          <span class="typing-role"></span><span class="typewriter-cursor">|</span>
+          <span class="typing-role">Software Development Engineer</span><span class="typewriter-cursor">|</span>
         </h2>
 
         <!-- Description -->
         <p class="hero-description">
-          Full-Stack Software Development Engineer building scalable web &amp; mobile applications with React, Next.js, Node.js, Express, MongoDB, and AWS. SDE Intern at Hashebit Innovations with a 9.5 CGPA in BCA.
+          Full-Stack Software Development Engineer building scalable web &amp; mobile applications with React, Next.js,
+          Node.js, Express, MongoDB, and AWS. SDE Intern at Hashebit Innovations with a 9.5 CGPA in BCA.
         </p>
 
         <!-- CTA Buttons & Scroll Indicator Row -->
@@ -131,19 +167,24 @@
 
         <!-- Social Media Circular Icons Row -->
         <div class="hero-social-circles-row hero-social-pills-row">
-          <a href="https://github.com/VedantWagh123" target="_blank" rel="noopener noreferrer" class="social-circle github-circle social-pill github-pill" aria-label="GitHub" title="GitHub">
+          <a href="https://github.com/VedantWagh123" target="_blank" rel="noopener noreferrer"
+            class="social-circle github-circle social-pill github-pill" aria-label="GitHub" title="GitHub">
             <i class="fab fa-github"></i>
           </a>
-          <a href="https://linkedin.com/in/vedant-wagh" target="_blank" rel="noopener noreferrer" class="social-circle linkedin-circle social-pill linkedin-pill" aria-label="LinkedIn" title="LinkedIn">
+          <a href="https://linkedin.com/in/vedant-wagh" target="_blank" rel="noopener noreferrer"
+            class="social-circle linkedin-circle social-pill linkedin-pill" aria-label="LinkedIn" title="LinkedIn">
             <i class="fab fa-linkedin-in"></i>
           </a>
-          <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer" class="social-circle twitter-circle social-pill twitter-pill" aria-label="Twitter" title="Twitter">
+          <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer"
+            class="social-circle twitter-circle social-pill twitter-pill" aria-label="Twitter" title="Twitter">
             <i class="fab fa-x-twitter"></i>
           </a>
-          <a href="https://instagram.com/vedant_wagh_79" target="_blank" rel="noopener noreferrer" class="social-circle instagram-circle social-pill instagram-pill" aria-label="Instagram" title="Instagram">
+          <a href="https://instagram.com/vedant_wagh_79" target="_blank" rel="noopener noreferrer"
+            class="social-circle instagram-circle social-pill instagram-pill" aria-label="Instagram" title="Instagram">
             <i class="fab fa-instagram"></i>
           </a>
-          <a href="mailto:waghvedant29@gmail.com" class="social-circle email-circle social-pill email-pill" aria-label="Email" title="Email">
+          <a href="mailto:waghvedant29@gmail.com" class="social-circle email-circle social-pill email-pill"
+            aria-label="Email" title="Email">
             <i class="fas fa-envelope"></i>
           </a>
         </div>
@@ -173,45 +214,267 @@
       <!-- Right Column: Visual Stage with Seamless Photo & Floating Cards -->
       <div class="hero-right">
         <div class="hero-stage">
+          <!-- Dark Studio Volumetric Spotlight & Arching Floor Lamp System -->
+          <div class="hero-lamp-system" id="heroLampSystem" data-lamp="on">
+            <!-- Volumetric Warm Light Beam Behind Portrait (z-index: 2, Crisp Portrait Stays Unclouded) -->
+            <svg class="hero-lamp-svg hero-lamp-beam-svg" viewBox="0 0 700 630" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <!-- Clean Pure White Studio Cone Spotlight Gradients -->
+                <linearGradient id="lampBeamOuterGrad" x1="410" y1="54" x2="298" y2="578" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
+                  <stop offset="18%" stop-color="#ffffff" stop-opacity="0.28" />
+                  <stop offset="56%" stop-color="#f4f4f5" stop-opacity="0.11" />
+                  <stop offset="88%" stop-color="#e4e4e7" stop-opacity="0.03" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                </linearGradient>
+
+                <linearGradient id="lampBeamCoreGrad" x1="410" y1="54" x2="316" y2="570" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68" />
+                  <stop offset="22%" stop-color="#ffffff" stop-opacity="0.34" />
+                  <stop offset="58%" stop-color="#fafafa" stop-opacity="0.12" />
+                  <stop offset="88%" stop-color="#f4f4f5" stop-opacity="0.025" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                </linearGradient>
+
+                <linearGradient id="lampBeamSideFadeMask" x1="130" y1="554" x2="510" y2="584" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="22%" stop-color="#ffffff" stop-opacity="0.72" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop offset="78%" stop-color="#ffffff" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+
+                <radialGradient id="lampAmbientHaloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
+                  <stop offset="48%" stop-color="#f4f4f5" stop-opacity="0.09" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                </radialGradient>
+
+                <mask id="lampBeamFeatherMask">
+                  <polygon id="heroLampFeatherPoly" points="418,38 486,84 510,584 130,554" fill="url(#lampBeamSideFadeMask)" />
+                </mask>
+              </defs>
+
+              <!-- Volumetric Spotlight Cone, Halo & Animated Dust Motes -->
+              <g class="hero-lamp-beam-group" id="heroLampBeamGroup">
+                <ellipse id="heroLampAmbientHalo" cx="445" cy="64" rx="84" ry="54" transform="rotate(34 445 64)" fill="url(#lampAmbientHaloGrad)" />
+                <g mask="url(#lampBeamFeatherMask)">
+                  <polygon id="heroLampBeamOuterPoly" points="418,38 486,84 510,584 130,554" fill="url(#lampBeamOuterGrad)" />
+                  <polygon id="heroLampBeamCorePoly" points="424,44 478,78 432,570 198,548" fill="url(#lampBeamCoreGrad)" />
+                  <polygon id="heroLampShaft1" class="hero-lamp-shaft-1" points="430,48 460,68 374,562 262,548" fill="url(#lampBeamCoreGrad)" opacity="0.34" />
+                  <polygon id="heroLampShaft2" class="hero-lamp-shaft-2" points="446,54 472,74 446,574 342,562" fill="url(#lampBeamCoreGrad)" opacity="0.22" />
+                </g>
+                <g class="hero-lamp-motes-layer" id="heroLampMotesLayer"></g>
+              </g>
+            </svg>
+
+            <!-- Metallic Arching Floor Lamp Frame & Glowing Bulb Shade (z-index: 4) -->
+            <svg class="hero-lamp-svg hero-lamp-fixture-svg" viewBox="0 0 700 630" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="lampBulbMouthGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop offset="52%" stop-color="#ffffff" stop-opacity="0.96" />
+                  <stop offset="84%" stop-color="#e4e4e7" stop-opacity="0.68" />
+                  <stop offset="100%" stop-color="#d4d4d8" stop-opacity="0" />
+                </radialGradient>
+
+                <linearGradient id="lampPoleMetalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#52525b" />
+                  <stop offset="45%" stop-color="#27272a" />
+                  <stop offset="100%" stop-color="#09090b" />
+                </linearGradient>
+
+                <linearGradient id="lampShadeOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#52525b" />
+                  <stop offset="38%" stop-color="#27272a" />
+                  <stop offset="75%" stop-color="#141417" />
+                  <stop offset="100%" stop-color="#09090b" />
+                </linearGradient>
+
+                <radialGradient id="lampBaseGrad" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#3f3f46" />
+                  <stop offset="60%" stop-color="#18181b" />
+                  <stop offset="100%" stop-color="#09090b" />
+                </radialGradient>
+              </defs>
+
+              <g class="hero-lamp-structure">
+                <ellipse cx="644" cy="603" rx="48" ry="10" fill="#000000" fill-opacity="0.72" />
+                <ellipse cx="644" cy="600" rx="42" ry="7.8" fill="url(#lampBaseGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                <ellipse cx="644" cy="598.5" rx="34" ry="5.5" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8" />
+
+                <path id="heroLampArmPath" d="M 644 598 L 644 214 C 644 48, 562 -12, 478 14"
+                  stroke="url(#lampPoleMetalGrad)" stroke-width="4" stroke-linecap="round" fill="none" />
+                <path id="heroLampArmHighlight" d="M 643 598 L 643 214 C 643 49, 562 -11, 479 15"
+                  stroke="rgba(255,255,255,0.26)" stroke-width="1" stroke-linecap="round" fill="none" />
+
+                <g class="hero-lamp-pullcord" id="heroLampPullCord" transform="translate(490, 56)" style="pointer-events: auto; cursor: pointer;">
+                  <line x1="0" y1="0" x2="0" y2="52" stroke="rgba(255,255,255,0.48)" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                  <circle cx="0" cy="55" r="3.6" fill="#d4d4d8" stroke="#27272a" stroke-width="1" />
+                  <rect x="-12" y="-6" width="24" height="70" fill="transparent" />
+                </g>
+
+                <g class="hero-lamp-head" id="heroLampHeadHitbox" transform="translate(454, 48) rotate(34)" style="pointer-events: auto; cursor: grab;">
+                  <circle cx="0" cy="-6" r="56" fill="transparent" />
+                  <rect x="-8" y="-44" width="16" height="14" rx="4" fill="#27272a" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" />
+                  <path d="M -12 -32 C -24 -28, -42 -8, -48 16 L 48 16 C 42 -8, 24 -28, 12 -32 Z"
+                    fill="url(#lampShadeOuterGrad)" stroke="rgba(255,255,255,0.3)" stroke-width="1.15" />
+                  <path d="M -36 -2 C -24 -20, -14 -28, -5 -30" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+                  <ellipse cx="0" cy="16" rx="47" ry="11.5" fill="#18181b" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                  <ellipse class="hero-lamp-bulb-mouth" id="heroLampBulbMouth" cx="0" cy="16" rx="43" ry="9.5" fill="url(#lampBulbMouthGrad)" />
+                </g>
+              </g>
+            </svg>
+
+            <!-- Sleek Illuminated Dark Stage Podium Under Vedant's Feet -->
+            <div class="hero-podium-wrap" id="heroPodiumWrap" aria-hidden="true">
+              <svg class="hero-podium-svg" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="podiumSkirtGrad" x1="34" y1="36" x2="326" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0d0d10" />
+                    <stop offset="22%" stop-color="#222227" />
+                    <stop offset="50%" stop-color="#141418" />
+                    <stop offset="78%" stop-color="#27272d" />
+                    <stop offset="100%" stop-color="#09090b" />
+                  </linearGradient>
+                  <radialGradient id="podiumTopBaseGrad" cx="50%" cy="46%" r="54%">
+                    <stop offset="0%" stop-color="#1c1c21" />
+                    <stop offset="72%" stop-color="#0d0d10" />
+                    <stop offset="100%" stop-color="#050507" />
+                  </radialGradient>
+                  <radialGradient id="podiumTopSpotlightGrad" cx="52%" cy="48%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68" />
+                    <stop offset="34%" stop-color="#f4f4f5" stop-opacity="0.34" />
+                    <stop offset="68%" stop-color="#d4d4d8" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="podiumRimLitGrad" x1="36" y1="34" x2="324" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#d4d4d8" stop-opacity="0.65" />
+                    <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#d4d4d8" stop-opacity="0.65" />
+                  </linearGradient>
+                </defs>
+                <!-- Soft Ground Cast Shadow -->
+                <ellipse cx="180" cy="68" rx="158" ry="15" fill="#000000" fill-opacity="0.88" />
+                <!-- Metallic Cylindrical Base Skirt -->
+                <path d="M 36 34 L 36 56 A 144 20 0 0 0 324 56 L 324 34 Z" fill="url(#podiumSkirtGrad)" />
+                <path d="M 36 56 A 144 20 0 0 0 324 56" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none" />
+                <!-- Matte Top Surface + Shoe Contact Shadow -->
+                <ellipse cx="180" cy="34" rx="144" ry="20" fill="url(#podiumTopBaseGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+                <!-- Illuminated Spotlight Pool + Glowing White Perimeter Ring (Modulated Smoothly by lampIntensity) -->
+                <g class="hero-podium-glow-layer" id="heroPodiumGlowLayer">
+                  <ellipse id="heroPodiumTopSpot" cx="180" cy="34" rx="141" ry="19" fill="url(#podiumTopSpotlightGrad)" />
+                  <ellipse cx="180" cy="34" rx="144" ry="20" stroke="url(#podiumRimLitGrad)" stroke-width="4.8" stroke-opacity="0.22" fill="none" />
+                  <ellipse cx="180" cy="34" rx="144" ry="20" stroke="url(#podiumRimLitGrad)" stroke-width="1.9" fill="none" />
+                </g>
+                <!-- Crisp Natural Shoe Contact Shadow -->
+                <ellipse cx="176" cy="35" rx="38" ry="6.5" fill="#000000" fill-opacity="0.58" />
+              </svg>
+            </div>
+
+            <!-- Interactive Studio Light ON / OFF Switch Pill -->
+            <button type="button" class="hero-lamp-toggle-btn" id="heroLampToggleBtn" aria-pressed="true"
+              title="Toggle Studio Lamp Light">
+              <span class="lamp-btn-dot" aria-hidden="true"></span>
+              <i class="fas fa-lightbulb lamp-btn-icon" aria-hidden="true"></i>
+              <span class="lamp-btn-label" id="heroLampToggleLabel">Light ON</span>
+            </button>
+          </div>
+
           <!-- Soft Circular Sky-Blue Backdrop Aura -->
           <div class="hero-aura-blob"></div>
 
-          <!-- Orbit Curve Path with Blue Accent Particles -->
+          <!-- Orbit Curve Path with Studio Light Inside Circle Behind Person -->
           <svg class="hero-orbit-svg" viewBox="0 0 710 610" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="orbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.8"/>
-                <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.8"/>
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.85" />
+                <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.85" />
+              </linearGradient>
+
+              <radialGradient id="heroCircleSpotlightLight" cx="50%" cy="46%" r="50%">
+                <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.38" />
+                <stop offset="58%" stop-color="#bfdbfe" stop-opacity="0.16" />
+                <stop offset="88%" stop-color="#93c5fd" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="heroCircleSpotlightDark" cx="50%" cy="44%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09" />
+                <stop offset="36%" stop-color="#e4e4e7" stop-opacity="0.05" />
+                <stop offset="72%" stop-color="#a1a1aa" stop-opacity="0.02" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+
+              <linearGradient id="heroCircleRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+                <stop offset="50%" stop-color="#a1a1aa" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45" />
               </linearGradient>
 
               <!-- Subtle Soft Glow Filter for Traveling Highlight -->
               <filter id="heroOrbitGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="coloredBlur"/>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="coloredBlur" />
                 <feMerge>
-                  <feMergeNode in="coloredBlur"/>
-                  <feMergeNode in="SourceGraphic"/>
+                  <feMergeNode in="coloredBlur" />
+                  <feMergeNode in="SourceGraphic" />
                 </feMerge>
+              </filter>
+
+              <filter id="heroCircleRimBlur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="8" />
               </filter>
 
               <!-- One-Time Progressive Reveal Mask for Dotted Circle -->
               <mask id="heroOrbitRevealMask">
-                <circle class="hero-orbit-mask-circle" cx="355" cy="275" r="240" fill="none" stroke="#ffffff" stroke-width="12" stroke-dasharray="1508 1508" stroke-dashoffset="1508" transform="rotate(-90 355 275)" />
+                <circle class="hero-orbit-mask-circle" cx="355" cy="275" r="240" fill="none" stroke="#ffffff"
+                  stroke-width="12" stroke-dasharray="1508 1508" stroke-dashoffset="1508"
+                  transform="rotate(-90 355 275)" />
               </mask>
             </defs>
 
+            <!-- Studio Light Glow Inside the Circle Behind Person -->
+            <circle class="hero-circle-light-fill hero-circle-light-only-light" cx="355" cy="275" r="238"
+              fill="url(#heroCircleSpotlightLight)" />
+            <circle class="hero-circle-light-fill hero-circle-light-only-dark" cx="355" cy="275" r="239"
+              fill="url(#heroCircleSpotlightDark)" />
+            <circle class="hero-circle-rim-halo" cx="355" cy="275" r="240" fill="none"
+              stroke="url(#heroCircleRimGrad)" stroke-width="5.5" filter="url(#heroCircleRimBlur)" />
+            <circle class="hero-circle-rim-crisp" cx="355" cy="275" r="240" fill="none"
+              stroke="url(#heroCircleRimGrad)" stroke-width="1.3" />
+
             <!-- The Dotted Base Circle (Revealed progressively once, permanently preserved) -->
-            <circle class="hero-orbit-base" cx="355" cy="275" r="240" stroke="url(#orbitGradient)" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.6" mask="url(#heroOrbitRevealMask)"/>
+            <circle class="hero-orbit-base" cx="355" cy="275" r="240" stroke="url(#orbitGradient)" stroke-width="1.8"
+              stroke-dasharray="6 6" opacity="0.6" mask="url(#heroOrbitRevealMask)" />
+
+            <!-- Gentle Continuous Shimmer Sweep on Circle Perimeter (Zero-Blur GPU Composited) -->
+            <g class="hero-orbit-ambient-sweep" id="heroOrbitAmbientSweep" transform="rotate(-90 355 275)">
+              <circle class="hero-orbit-sweep-halo" cx="355" cy="275" r="240" fill="none" stroke="#ffffff"
+                stroke-width="7.5" stroke-opacity="0.18" stroke-linecap="round" stroke-dasharray="122 1386" />
+              <circle class="hero-orbit-sweep-arc" cx="355" cy="275" r="240" fill="none" stroke="#ffffff"
+                stroke-width="2.4" stroke-opacity="0.92" stroke-linecap="round" stroke-dasharray="112 1396" />
+            </g>
 
             <!-- One-Time Traveling Glowing Blue Highlight (Single 360-degree revolution) -->
             <g class="hero-orbit-highlight-group" transform="rotate(-90 355 275)">
-              <circle class="hero-orbit-glow-arc" cx="355" cy="275" r="240" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="140 1368" stroke-dashoffset="0" filter="url(#heroOrbitGlowFilter)" opacity="0" />
-              <circle class="hero-orbit-core-arc" cx="355" cy="275" r="240" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="90 1418" stroke-dashoffset="0" opacity="0" />
+              <circle class="hero-orbit-glow-arc" cx="355" cy="275" r="240" fill="none" stroke="#38bdf8"
+                stroke-width="5" stroke-linecap="round" stroke-dasharray="140 1368" stroke-dashoffset="0"
+                filter="url(#heroOrbitGlowFilter)" opacity="0" />
+              <circle class="hero-orbit-core-arc" cx="355" cy="275" r="240" fill="none" stroke="#93c5fd"
+                stroke-width="2.2" stroke-linecap="round" stroke-dasharray="90 1418" stroke-dashoffset="0"
+                opacity="0" />
             </g>
 
-            <!-- Accent Particles (Preserved from original) -->
-            <circle class="hero-orbit-dot-1" cx="595" cy="195" r="4" fill="#3b82f6" />
-            <circle class="hero-orbit-dot-2" cx="115" cy="355" r="4" fill="#3b82f6" />
+            <!-- Smoothly Orbiting Accent Particles -->
+            <g class="hero-orbit-particle-1" id="heroOrbitParticle1">
+              <circle class="hero-orbit-dot-halo" cx="595" cy="275" r="8.5" fill="#3b82f6" fill-opacity="0.22" />
+              <circle class="hero-orbit-dot-1" cx="595" cy="275" r="3.8" fill="#3b82f6" />
+            </g>
+            <g class="hero-orbit-particle-2" id="heroOrbitParticle2">
+              <circle class="hero-orbit-dot-halo" cx="115" cy="275" r="8.5" fill="#3b82f6" fill-opacity="0.22" />
+              <circle class="hero-orbit-dot-2" cx="115" cy="275" r="3.8" fill="#3b82f6" />
+            </g>
           </svg>
 
           <!-- Decorative Subtle Tech Dots -->
@@ -227,15 +490,16 @@
             </div>
             <pre class="code-body"><code id="heroCodeBody"><span class="kw">const</span> <span class="var">developer</span> = {
   <span class="prop">name</span>: <span class="str">"Vedant Wagh"</span>,
-  <span class="prop">role</span>: <span class="str">"</span><span class="code-typed-role" id="codeTypedRole">Software Dev</span><span class="code-caret" id="codeCaret"></span><span class="str">"</span>,
-  <span class="prop">skills</span>: [<span id="codeTypedSkills"><span class="str">"Web"</span>, <span class="str">"Mobile"</span>, <span class="str">"AI"</span></span>],
-  <span class="prop">mindset</span>: <span class="str">"</span><span class="code-typed-mindset" id="codeTypedMindset">Build</span><span class="str">"</span>,
-  <span class="prop">goal</span>: <span class="str">"Create real impact"</span>,
+  <span class="prop">role</span>: <span class="str">"</span><span class="code-typed-role" id="codeTypedRole">Full-Stack Engineer</span><span class="code-caret" id="codeCaret"></span><span class="str">"</span>,
+  <span class="prop">skills</span>: [<span id="codeTypedSkills"><span class="str">"React"</span>, <span class="str">"Node.js"</span>, <span class="str">"AWS"</span></span>],
+  <span class="prop">mindset</span>: <span class="str">"</span><span class="code-typed-mindset" id="codeTypedMindset">Impact</span><span class="str">"</span>,
+  <span class="prop">goal</span>: <span class="str">"Create real impact"</span>
 };</code></pre>
             <!-- Integrated Terminal Run Status Pill -->
             <div class="code-terminal-status" id="heroCodeTerminal">
-              <span class="terminal-cmd" id="heroTerminalCmd">&gt; <span id="termCmdText">npm run dev</span><span class="terminal-caret" id="termCaret"></span></span>
-              <span class="terminal-success" id="heroTerminalStatus">Compiled in 0.2s <i class="fas fa-check"></i></span>
+              <span class="terminal-cmd" id="heroTerminalCmd">// <span id="termCmdText">app start</span><span
+                  class="terminal-caret" id="termCaret"></span></span>
+              <span class="terminal-success" id="heroTerminalStatus">ready to build &#8594;</span>
             </div>
           </div>
 
@@ -246,8 +510,10 @@
               <span>into real products</span>
             </div>
             <svg class="doodle-arrow" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 12 6 C 36 16, 46 38, 22 58" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
-              <path d="M 18 50 L 22 58 L 30 55" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 12 6 C 36 16, 46 38, 22 58" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="3 3"
+                stroke-linecap="round" />
+              <path d="M 18 50 L 22 58 L 30 55" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
             </svg>
           </div>
 
@@ -299,10 +565,115 @@
             <span class="card-live-dot" title="Live"></span>
           </div>
 
-          <!-- User's Real Photo with Zero Border & Seamless Blend -->
-          <div class="hero-person-wrap">
-            <img src="vedant-suit.png" alt="Vedant Wagh" class="hero-person-img" />
+          <!-- 3D Tilted Luminous Orbital Ring (Back Arc Passing Behind Vedant) -->
+          <svg class="hero-tilt-orbit-svg hero-tilt-orbit-back" viewBox="0 0 710 610" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroTiltBackFadeGrad" x1="143" y1="352" x2="567" y2="352"
+                gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.58" />
+                <stop offset="50%" stop-color="currentColor" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0.62" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-25 355 352)">
+              <path class="hero-tilt-arc-back-glow" d="M 567 352 A 212 64 0 0 0 143 352"
+                stroke="url(#heroTiltBackFadeGrad)" stroke-width="5" stroke-linecap="round" opacity="0.28" />
+              <path class="hero-tilt-arc-back-core" d="M 567 352 A 212 64 0 0 0 143 352"
+                stroke="url(#heroTiltBackFadeGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+              <g id="heroTiltSparkBack" opacity="0">
+                <circle cx="0" cy="0" r="7" fill="currentColor" fill-opacity="0.22" />
+                <circle cx="0" cy="0" r="2.8" fill="currentColor" fill-opacity="0.78" />
+              </g>
+            </g>
+          </svg>
+
+          <!-- User's Exact Original Reference Photo (Zero Cutout Fringe, Zero Blur Ghost Shadow) -->
+          <div class="hero-person-wrap" id="heroPersonWrap">
+            <img src="vedant-suit.png" alt="Vedant Wagh" class="hero-person-img" id="heroPersonImg" />
+            <!-- Tight Face-Only Hover Trigger Region -->
+            <div class="hero-face-hitbox" id="heroFaceHitbox" aria-hidden="true"></div>
+            <!-- Kala Chashma (Black Sunglasses) SVG Overlay appearing smoothly over eyes on face hover -->
+            <div class="hero-shades-overlay" id="heroShadesOverlay" aria-hidden="true">
+              <svg class="hero-shades-svg" id="heroShadesSvg" viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="shadesFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1e222d" />
+                    <stop offset="50%" stop-color="#0a0c10" />
+                    <stop offset="100%" stop-color="#141820" />
+                  </linearGradient>
+                  <linearGradient id="shadesLensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0f1218" stop-opacity="0.96" />
+                    <stop offset="55%" stop-color="#050608" stop-opacity="0.97" />
+                    <stop offset="100%" stop-color="#141822" stop-opacity="0.95" />
+                  </linearGradient>
+                  <linearGradient id="shadesGlintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                    <stop offset="42%" stop-color="#ffffff" stop-opacity="0.34" />
+                    <stop offset="56%" stop-color="#e0f2fe" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                  <clipPath id="shadesLeftLensClip">
+                    <path d="M12 10 H50 C52 10, 53 12, 52 18 C50 29, 44 35, 32 35 C20 35, 13 28, 11 17 C10 12, 10 10, 12 10 Z" />
+                  </clipPath>
+                  <clipPath id="shadesRightLensClip">
+                    <path d="M70 10 H108 C110 10, 110 12, 109 17 C107 28, 100 35, 88 35 C76 35, 70 29, 68 18 C67 12, 68 10, 70 10 Z" />
+                  </clipPath>
+                </defs>
+                <!-- Subtle temple arm hints fading neatly behind temples -->
+                <path d="M4 11 L12 11 L11 16 L4 15 Z" fill="#0b0d12" />
+                <path d="M108 11 L116 11 L116 15 L109 16 Z" fill="#0b0d12" />
+                <!-- Sculpted Classic Matte/Gloss Black Wayfarer Frame -->
+                <path d="M6 8 C12 6, 32 6, 48 8 C54 9, 56 12, 60 12 C64 12, 66 9, 72 8 C88 6, 108 6, 114 8 C117 9, 118 12, 116 16 L114 18 C111 32, 103 39, 88 39 C74 39, 66 32, 64 20 C63.5 16, 62 15, 60 15 C58 15, 56.5 16, 56 20 C54 32, 46 39, 32 39 C17 39, 9 32, 6 18 L4 16 C2 12, 3 9, 6 8 Z" fill="url(#shadesFrameGrad)" />
+                <!-- Dark Black Lenses -->
+                <path d="M12 10 H50 C52 10, 53 12, 52 18 C50 29, 44 35, 32 35 C20 35, 13 28, 11 17 C10 12, 10 10, 12 10 Z" fill="url(#shadesLensGrad)" />
+                <path d="M70 10 H108 C110 10, 110 12, 109 17 C107 28, 100 35, 88 35 C76 35, 70 29, 68 18 C67 12, 68 10, 70 10 Z" fill="url(#shadesLensGrad)" />
+                <!-- Subtle Diagonal Glass Reflections + Dynamic Gleam Layer -->
+                <g clip-path="url(#shadesLeftLensClip)">
+                  <polygon points="15,6 24,6 15,38 7,38" fill="#ffffff" opacity="0.11" />
+                  <polygon id="shadesGlintLeft" points="-20,4 -4,4 -16,40 -32,40" fill="url(#shadesGlintGrad)" />
+                </g>
+                <g clip-path="url(#shadesRightLensClip)">
+                  <polygon points="73,6 82,6 73,38 65,38" fill="#ffffff" opacity="0.11" />
+                  <polygon id="shadesGlintRight" points="38,4 54,4 42,40 26,40" fill="url(#shadesGlintGrad)" />
+                </g>
+                <!-- Classic Silver Metallic Rivets on Outer Corners -->
+                <rect x="8.5" y="10.5" width="3.4" height="1.5" rx="0.7" fill="#cbd5e1" opacity="0.85" />
+                <rect x="108.1" y="10.5" width="3.4" height="1.5" rx="0.7" fill="#cbd5e1" opacity="0.85" />
+                <!-- Crisp Upper Rim Specular Edge -->
+                <path d="M12 7.5 C26 6.8, 42 7.2, 52 9.2" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.22" stroke-linecap="round" />
+                <path d="M68 9.2 C78 7.2, 94 6.8, 108 7.5" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.22" stroke-linecap="round" />
+              </svg>
+            </div>
           </div>
+
+          <!-- 3D Tilted Luminous Orbital Ring (Front Arc Wrapping Cleanly Over Vedant) -->
+          <svg class="hero-tilt-orbit-svg hero-tilt-orbit-front" viewBox="0 0 710 610" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroTiltFrontFadeGrad" x1="143" y1="352" x2="567" y2="352"
+                gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.48" />
+                <stop offset="18%" stop-color="currentColor" stop-opacity="0.96" />
+                <stop offset="52%" stop-color="currentColor" stop-opacity="1" />
+                <stop offset="84%" stop-color="currentColor" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0.48" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-25 355 352)">
+              <path class="hero-tilt-arc-front-bloom" d="M 143 352 A 212 64 0 0 0 567 352"
+                stroke="url(#heroTiltFrontFadeGrad)" stroke-width="13" stroke-linecap="round" opacity="0.14" />
+              <path class="hero-tilt-arc-front-glow" d="M 143 352 A 212 64 0 0 0 567 352"
+                stroke="url(#heroTiltFrontFadeGrad)" stroke-width="5.6" stroke-linecap="round" opacity="0.34" />
+              <path class="hero-tilt-arc-front-core" d="M 143 352 A 212 64 0 0 0 567 352"
+                stroke="url(#heroTiltFrontFadeGrad)" stroke-width="2.3" stroke-linecap="round" opacity="0.96" />
+              <g id="heroTiltSparkFront" opacity="0">
+                <circle cx="0" cy="0" r="10" fill="currentColor" fill-opacity="0.22" />
+                <circle cx="0" cy="0" r="4.8" fill="currentColor" fill-opacity="0.55" />
+                <circle cx="0" cy="0" r="2.2" fill="#ffffff" />
+              </g>
+            </g>
+          </svg>
 
           <!-- Automatic Virtual Cursor Demo -->
           <div class="virtual-cursor-layer" id="virtualCursorLayer" style="display: none;">
@@ -310,38 +681,42 @@
               <svg class="vc-arrow" viewBox="0 0 28 28" width="28" height="28" fill="none">
                 <defs>
                   <filter id="cursorShadow" x="-20%" y="-20%" width="160%" height="160%">
-                    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.35"/>
+                    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.35" />
                   </filter>
                 </defs>
-                <path d="M4 2 L4 22 L10 16 L14.5 25 L18 23.5 L13.5 14.5 L21 14.5 Z" fill="#0f172a" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" filter="url(#cursorShadow)"/>
+                <path d="M4 2 L4 22 L10 16 L14.5 25 L18 23.5 L13.5 14.5 L21 14.5 Z" fill="#0f172a" stroke="#ffffff"
+                  stroke-width="2" stroke-linejoin="round" filter="url(#cursorShadow)" />
               </svg>
               <div class="vc-ripple" id="vcRipple"></div>
             </div>
           </div>
 
           <!-- Bottom Floating Tech Stack Pills Arc (5 Icons Under Vedant's Feet) -->
-          <div class="hero-tech-arc">
-            <!-- 1. React -->
-            <div class="tech-orb tech-react" title="React">
-              <i class="fab fa-react" style="color: #00d8ff;"></i>
-            </div>
-            <!-- 2. Node.js -->
-            <div class="tech-orb tech-node" title="Node.js">
-              <i class="fab fa-node-js" style="color: #539E43;"></i>
-            </div>
-            <!-- 3. Python -->
-            <div class="tech-orb tech-python" title="Python">
-              <i class="fab fa-python" style="color: #3776AB;"></i>
-            </div>
-            <!-- 4. MongoDB -->
-            <div class="tech-orb tech-mongo" title="MongoDB">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#47A248">
-                <path d="M12.001 0C12.001 0 11.458.077 10.942.508C8.98 2.148 5.433 6.643 5.433 11.83C5.433 17.017 8.704 20.89 11.378 22.378C11.583 22.493 11.802 22.548 12.001 22.548C12.2 22.548 12.419 22.493 12.624 22.378C15.298 20.89 18.569 17.017 18.569 11.83C18.569 6.643 15.022 2.148 13.06.508C12.544.077 12.001 0 12.001 0ZM11.603 1.942C11.737 1.832 11.87 1.765 12.001 1.765C12.132 1.765 12.265 1.832 12.399 1.942C14.072 3.336 17.078 7.184 17.078 11.83C17.078 16.035 14.394 19.349 12.203 20.73V13.883C12.203 13.774 12.113 13.684 12.001 13.684C11.889 13.684 11.799 13.774 11.799 13.883V20.73C9.608 19.349 6.924 16.035 6.924 11.83C6.924 7.184 9.93 3.336 11.603 1.942Z"/>
-              </svg>
-            </div>
-            <!-- 5. Cloud / Deploy -->
-            <div class="tech-orb tech-cloud" title="Cloud Solutions">
-              <i class="fas fa-cloud" style="color: #0284c7;"></i>
+          <div class="hero-tech-arc" id="heroTechArc">
+            <div class="hero-tech-track" id="heroTechTrack">
+              <!-- 1. React -->
+              <div class="tech-orb tech-react" title="React">
+                <i class="fab fa-react" style="color: #00d8ff;"></i>
+              </div>
+              <!-- 2. Node.js -->
+              <div class="tech-orb tech-node" title="Node.js">
+                <i class="fab fa-node-js" style="color: #539E43;"></i>
+              </div>
+              <!-- 3. Python -->
+              <div class="tech-orb tech-python" title="Python">
+                <i class="fab fa-python" style="color: #3776AB;"></i>
+              </div>
+              <!-- 4. MongoDB -->
+              <div class="tech-orb tech-mongo" title="MongoDB">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#47A248">
+                  <path
+                    d="M12.001 0C12.001 0 11.458.077 10.942.508C8.98 2.148 5.433 6.643 5.433 11.83C5.433 17.017 8.704 20.89 11.378 22.378C11.583 22.493 11.802 22.548 12.001 22.548C12.2 22.548 12.419 22.493 12.624 22.378C15.298 20.89 18.569 17.017 18.569 11.83C18.569 6.643 15.022 2.148 13.06.508C12.544.077 12.001 0 12.001 0ZM11.603 1.942C11.737 1.832 11.87 1.765 12.001 1.765C12.132 1.765 12.265 1.832 12.399 1.942C14.072 3.336 17.078 7.184 17.078 11.83C17.078 16.035 14.394 19.349 12.203 20.73V13.883C12.203 13.774 12.113 13.684 12.001 13.684C11.889 13.684 11.799 13.774 11.799 13.883V20.73C9.608 19.349 6.924 16.035 6.924 11.83C6.924 7.184 9.93 3.336 11.603 1.942Z" />
+                </svg>
+              </div>
+              <!-- 5. Cloud / Deploy -->
+              <div class="tech-orb tech-cloud" title="Cloud Solutions">
+                <i class="fas fa-cloud" style="color: #0284c7;"></i>
+              </div>
             </div>
           </div>
         </div>
@@ -356,27 +731,33 @@
           <button class="close-btn" id="closePopup">&times;</button>
         </div>
         <div class="social-links-grid">
-          <a href="https://instagram.com/vedant_wagh_79" target="_blank" rel="noopener noreferrer" class="social-link-item instagram">
+          <a href="https://instagram.com/vedant_wagh_79" target="_blank" rel="noopener noreferrer"
+            class="social-link-item instagram">
             <i class="fab fa-instagram"></i>
             <span>Instagram</span>
           </a>
-          <a href="https://facebook.com/yourusername" target="_blank" rel="noopener noreferrer" class="social-link-item facebook">
+          <a href="https://facebook.com/yourusername" target="_blank" rel="noopener noreferrer"
+            class="social-link-item facebook">
             <i class="fab fa-facebook"></i>
             <span>Facebook</span>
           </a>
-          <a href="https://wa.me/918766455628" target="_blank" rel="noopener noreferrer" class="social-link-item whatsapp">
+          <a href="https://wa.me/918766455628" target="_blank" rel="noopener noreferrer"
+            class="social-link-item whatsapp">
             <i class="fab fa-whatsapp"></i>
             <span>WhatsApp</span>
           </a>
-          <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer" class="social-link-item twitter">
+          <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer"
+            class="social-link-item twitter">
             <i class="fab fa-twitter"></i>
             <span>Twitter</span>
           </a>
-          <a href="https://linkedin.com/in/vedant-wagh" target="_blank" rel="noopener noreferrer" class="social-link-item linkedin">
+          <a href="https://linkedin.com/in/vedant-wagh" target="_blank" rel="noopener noreferrer"
+            class="social-link-item linkedin">
             <i class="fab fa-linkedin"></i>
             <span>LinkedIn</span>
           </a>
-          <a href="https://github.com/VedantWagh123" target="_blank" rel="noopener noreferrer" class="social-link-item github">
+          <a href="https://github.com/VedantWagh123" target="_blank" rel="noopener noreferrer"
+            class="social-link-item github">
             <i class="fab fa-github"></i>
             <span>GitHub</span>
           </a>
@@ -385,11 +766,21 @@
     </div>
   </section>
 
+      <!-- Sticky Split-Merge Curtains (Left & Right Halves Closing Over Pinned Hero) -->
+      <div class="about-split-curtains" id="aboutSplitCurtains" aria-hidden="true">
+        <div class="about-split-curtain about-split-curtain-left" id="aboutSplitLeft">
+          <div class="about-split-sheet about-split-sheet-left" id="aboutSplitSheetLeft"></div>
+        </div>
+        <div class="about-split-curtain about-split-curtain-right" id="aboutSplitRight">
+          <div class="about-split-sheet about-split-sheet-right" id="aboutSplitSheetRight"></div>
+        </div>
+      </div>
+    </div>
+
   <!-- ============================================================ -->
-  <!-- 2. ABOUT ME SECTION -->
+  <!-- 2. ABOUT ME SECTION (PINNED BEHIND RISING SERVICES STAGE)    -->
   <!-- ============================================================ -->
-  <!-- 2. ABOUT ME SECTION (ANIMATED APPLE DESKTOP WORKSPACE & BG)  -->
-  <!-- ============================================================ -->
+  <div class="about-pin-stage" id="aboutPinStage">
   <section class="about scroll-reveal" id="about">
     <!-- Scoped Attractive Animated Background strictly inside #about -->
     <div class="about-bg-canvas" aria-hidden="true">
@@ -410,243 +801,294 @@
     </div>
 
     <div class="about-container-exact">
-      
+
       <!-- Top 3-Column Grid: Left Animation, Center Bio, Right Metric Cards -->
       <div class="about-top-grid-exact">
-        
+
         <!-- Left Column: Animated Developer behind White Apple iMac -->
         <div class="about-person-col" data-aos="fade-right">
           <!-- Ambient Radial Halo & Dot Grid -->
           <div class="about-anim-halo"></div>
           <div class="about-anim-dots"></div>
-          
+
           <!-- Doodle rays near head -->
           <svg class="about-doodle-rays" width="55" height="55" viewBox="0 0 55 55" fill="none">
-            <path d="M12 12L4 4M24 8L24 0M36 12L44 4M8 24L0 24M38 24L48 24" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+            <path d="M12 12L4 4M24 8L24 0M36 12L44 4M8 24L0 24M38 24L48 24" stroke="#60a5fa" stroke-width="2.5"
+              stroke-linecap="round" opacity="0.75" />
           </svg>
 
           <!-- Top-Left Note Card with Arrow -->
           <div class="about-note-card">
             <span>Always learning and building something new! 🚀</span>
             <svg class="about-doodle-arrow" width="34" height="42" viewBox="0 0 34 42" fill="none">
-              <path d="M10 2C6 16 4 28 14 36M14 36L8 34M14 36L18 30" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 2C6 16 4 28 14 36M14 36L8 34M14 36L18 30" stroke="#60a5fa" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
 
           <!-- Interactive Animated Developer & White Apple Desktop Stage -->
-          <div class="about-developer-stage">
+          <div class="about-developer-stage" id="aboutDevStage">
             <svg class="developer-svg" viewBox="0 65 360 282" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <!-- White / Pearl Silver Apple iMac Back Panel -->
                 <linearGradient id="appleBackGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="55%" stop-color="#f8fafc"/>
-                  <stop offset="100%" stop-color="#e2e8f0"/>
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="55%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
                 </linearGradient>
 
                 <linearGradient id="appleEdgeRim" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="50%" stop-color="#cbd5e1"/>
-                  <stop offset="100%" stop-color="#94a3b8"/>
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#94a3b8" />
                 </linearGradient>
 
                 <linearGradient id="appleStandGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f8fafc"/>
-                  <stop offset="45%" stop-color="#e2e8f0"/>
-                  <stop offset="100%" stop-color="#94a3b8"/>
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="45%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#94a3b8" />
                 </linearGradient>
 
                 <linearGradient id="appleLogoMetallic" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#cbd5e1"/>
-                  <stop offset="50%" stop-color="#94a3b8"/>
-                  <stop offset="100%" stop-color="#cbd5e1"/>
+                  <stop offset="0%" stop-color="#cbd5e1" />
+                  <stop offset="50%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#cbd5e1" />
                 </linearGradient>
 
                 <!-- Dynamic Screen Light Spill from Developer's Side (Hidden Front Screen) -->
                 <radialGradient id="screenSpillRad" cx="50%" cy="62%" r="54%">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
-                  <stop offset="48%" stop-color="#60a5fa" stop-opacity="0.24"/>
-                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58" />
+                  <stop offset="48%" stop-color="#60a5fa" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
                 </radialGradient>
 
                 <!-- Front-Screen Light Cast Upward Onto Developer Face & Chin -->
                 <linearGradient id="faceScreenLightGrad" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.52"/>
-                  <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.52" />
+                  <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
                 </linearGradient>
 
                 <linearGradient id="chestScreenLightGrad" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
-                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
                 </linearGradient>
 
                 <!-- Cast Shadow Under Apple iMac on Desk -->
                 <radialGradient id="imacDeskShadow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
-                  <stop offset="65%" stop-color="#334155" stop-opacity="0.1"/>
-                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22" />
+                  <stop offset="65%" stop-color="#334155" stop-opacity="0.1" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
                 </radialGradient>
 
                 <linearGradient id="deskTopGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="100%" stop-color="#f1f5f9"/>
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#f1f5f9" />
                 </linearGradient>
 
                 <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1e293b"/>
-                  <stop offset="100%" stop-color="#0f172a"/>
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
                 </linearGradient>
 
                 <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1e1b4b"/>
-                  <stop offset="100%" stop-color="#090d16"/>
+                  <stop offset="0%" stop-color="#1e1b4b" />
+                  <stop offset="100%" stop-color="#090d16" />
                 </linearGradient>
 
                 <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fed7aa"/>
-                  <stop offset="100%" stop-color="#fdba74"/>
+                  <stop offset="0%" stop-color="#fed7aa" />
+                  <stop offset="100%" stop-color="#fdba74" />
                 </linearGradient>
 
                 <linearGradient id="pearlShineGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75"/>
-                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
                 </linearGradient>
 
                 <!-- ClipPaths for Facial Glow & Glasses Reflected Animation -->
                 <clipPath id="clipFaceShape">
-                  <ellipse cx="180" cy="140" rx="22" ry="25"/>
+                  <ellipse cx="180" cy="140" rx="22" ry="25" />
                 </clipPath>
                 <clipPath id="clipLeftLens">
-                  <rect x="163" y="133" width="14" height="10" rx="3.2"/>
+                  <rect x="163" y="133" width="14" height="10" rx="3.2" />
                 </clipPath>
                 <clipPath id="clipRightLens">
-                  <rect x="183" y="133" width="14" height="10" rx="3.2"/>
+                  <rect x="183" y="133" width="14" height="10" rx="3.2" />
                 </clipPath>
                 <clipPath id="clipIMacBack">
-                  <rect x="103" y="185" width="154" height="86" rx="11"/>
+                  <rect x="103" y="185" width="154" height="86" rx="11" />
                 </clipPath>
 
                 <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
-                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
                   <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
                   </feMerge>
                 </filter>
 
                 <filter id="appleDropShadow" x="-15%" y="-15%" width="130%" height="135%">
-                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14"/>
+                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14" />
                 </filter>
               </defs>
 
               <!-- 1. Ambient Screen Light Radiating from Hidden Front Screen Around Apple iMac -->
               <ellipse class="anim-screen-spill" cx="180" cy="202" rx="135" ry="74" fill="url(#screenSpillRad)" />
               <!-- Subtle Upward Cone Light Beams Around iMac Sides/Top (Never Blocking Face Skin) -->
-              <polygon class="anim-screen-beams" points="104,190 256,190 236,158 124,158" fill="url(#faceScreenLightGrad)" opacity="0.38" />
+              <polygon class="anim-screen-beams" points="104,190 256,190 236,158 124,158"
+                fill="url(#faceScreenLightGrad)" opacity="0.38" />
 
               <!-- 2. Ergonomic Chair Backrest (Deep navy & cobalt blue) -->
               <g class="anim-chair-sway" id="chair">
-                <path d="M128 175 C128 145 140 135 180 135 C220 135 232 145 232 175 L236 265 C236 274 230 280 220 280 L140 280 C130 280 124 274 124 265 Z" fill="#2563eb" opacity="0.92" />
-                <path d="M136 155 C136 145 144 140 180 140 C216 140 224 145 224 155 L227 262 L133 262 Z" fill="#1d4ed8" opacity="0.65" />
+                <path
+                  d="M128 175 C128 145 140 135 180 135 C220 135 232 145 232 175 L236 265 C236 274 230 280 220 280 L140 280 C130 280 124 274 124 265 Z"
+                  fill="#2563eb" opacity="0.92" />
+                <path d="M136 155 C136 145 144 140 180 140 C216 140 224 145 224 155 L227 262 L133 262 Z" fill="#1d4ed8"
+                  opacity="0.65" />
                 <rect x="155" y="102" width="50" height="22" rx="10" fill="#1e293b" />
                 <rect x="177" y="122" width="6" height="14" fill="#64748b" />
               </g>
 
-              <!-- 3. Developer Character Torso & Subtle Focus/Breath Posture -->
-              <g class="anim-dev-body" id="developerBody">
-                <path d="M128 278 L133 206 C134 185 150 173 168 171 L192 171 C210 173 226 185 227 206 L232 278 Z" fill="url(#bodyGrad)" />
-                <!-- Hoodie Collar & Strings -->
-                <path d="M161 171 C166 186 194 186 199 171 Z" fill="#3b82f6" />
-                <path d="M171 171 C173 179 187 179 189 171 Z" fill="url(#skinGrad)" />
-                <line x1="172" y1="181" x2="171" y2="195" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
-                <line x1="188" y1="181" x2="189" y2="195" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
-                <!-- Subtle Cyan/Blue Rim Light Bounce Along Hoodie Collar & Chest -->
-                <path class="anim-chest-glow" d="M138 176 C154 170 206 170 222 176 L225 215 L135 215 Z" fill="url(#chestScreenLightGrad)" />
+              <!-- 3. Developer Character Torso & Hover Alert Posture -->
+              <g class="dev-hover-posture" style="transform-origin: 180px 265px;">
+                <g class="anim-dev-body" id="developerBody">
+                  <path d="M128 278 L133 206 C134 185 150 173 168 171 L192 171 C210 173 226 185 227 206 L232 278 Z"
+                    fill="url(#bodyGrad)" />
+                  <!-- Hoodie Collar & Strings -->
+                  <path d="M161 171 C166 186 194 186 199 171 Z" fill="#3b82f6" />
+                  <path d="M171 171 C173 179 187 179 189 171 Z" fill="url(#skinGrad)" />
+                  <line x1="172" y1="181" x2="171" y2="195" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"
+                    opacity="0.7" />
+                  <line x1="188" y1="181" x2="189" y2="195" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"
+                    opacity="0.7" />
+                  <!-- Subtle Cyan/Blue Rim Light Bounce Along Hoodie Collar & Chest -->
+                  <path class="anim-chest-glow" d="M138 176 C154 170 206 170 222 176 L225 215 L135 215 Z"
+                    fill="url(#chestScreenLightGrad)" />
+                </g>
               </g>
 
-              <!-- 4. Developer Head, Natural Warm Face, Glasses Reflecting Live Code & Subtle Cheek Rim Light -->
-              <g class="anim-dev-head" id="developerHead">
-                <!-- Neck -->
-                <rect x="173" y="158" width="14" height="17" fill="url(#skinGrad)" rx="3" />
-                <!-- Ears -->
-                <ellipse cx="157" cy="141" rx="3.8" ry="6" fill="#fdba74" />
-                <ellipse cx="203" cy="141" rx="3.8" ry="6" fill="#fdba74" />
-                <!-- Natural Warm Skin Head Oval -->
-                <ellipse cx="180" cy="140" rx="22" ry="25" fill="url(#skinGrad)" />
+              <!-- 4. Developer Head, Natural Warm Face, Glasses Reflecting Live Code & Hover Caught Reaction -->
+              <g class="dev-hover-head" style="transform-origin: 180px 158px;">
+                <g class="anim-dev-head" id="developerHead">
+                  <!-- Neck -->
+                  <rect x="173" y="158" width="14" height="17" fill="url(#skinGrad)" rx="3" />
+                  <!-- Ears -->
+                  <ellipse cx="157" cy="141" rx="3.8" ry="6" fill="#fdba74" />
+                  <ellipse cx="203" cy="141" rx="3.8" ry="6" fill="#fdba74" />
+                  <!-- Natural Warm Skin Head Oval -->
+                  <ellipse cx="180" cy="140" rx="22" ry="25" fill="url(#skinGrad)" />
 
-                <!-- Smooth Lower-Face & Jawline Screen Light Bounce (Ultra-clean translucent wash) -->
-                <g clip-path="url(#clipFaceShape)">
-                  <rect class="anim-face-glow" x="155" y="148" width="50" height="22" fill="url(#faceScreenLightGrad)" opacity="0.28" />
-                  <path class="anim-face-glow" d="M159 149 Q165 163 180 165 Q195 163 201 149" stroke="#7dd3fc" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.45" />
-                </g>
-
-                <!-- Modern Layered Haircut -->
-                <path d="M155 137 C155 115 166 107 180 107 C194 107 205 115 205 137 C205 125 196 119 180 119 C164 119 155 125 155 137 Z" fill="url(#hairGrad)" />
-                <path d="M158 122 C163 111 172 108 182 109 C193 110 202 115 204 123 C201 117 192 114 181 114 C170 114 162 117 158 122 Z" fill="#312e81" opacity="0.65" />
-
-                <!-- Eyebrows (Expressive subtle lift) -->
-                <g class="anim-eyebrows">
-                  <path d="M167 130 Q171 128 175 130" stroke="#0f172a" stroke-width="1.3" fill="none" stroke-linecap="round" />
-                  <path d="M185 130 Q189 128 193 130" stroke="#0f172a" stroke-width="1.3" fill="none" stroke-linecap="round" />
-                </g>
-
-                <!-- Eyes (Blinking + Scanning Code Across Hidden Screen) -->
-                <g class="anim-eyes-blink" style="transform-origin: 180px 138px;">
-                  <g class="anim-pupils-scan">
-                    <circle cx="171" cy="138" r="2.2" fill="#0f172a" />
-                    <circle cx="189" cy="138" r="2.2" fill="#0f172a" />
-                    <!-- Bright Screen Catchlights Inside Eyes -->
-                    <circle cx="171.8" cy="137.3" r="0.9" fill="#7dd3fc" />
-                    <circle cx="189.8" cy="137.3" r="0.9" fill="#7dd3fc" />
+                  <!-- Smooth Lower-Face & Jawline Screen Light Bounce -->
+                  <g clip-path="url(#clipFaceShape)">
+                    <rect class="anim-face-glow" x="155" y="148" width="50" height="22" fill="url(#faceScreenLightGrad)"
+                      opacity="0.28" />
+                    <path class="anim-face-glow" d="M159 149 Q165 163 180 165 Q195 163 201 149" stroke="#7dd3fc"
+                      stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.45" />
                   </g>
-                </g>
 
-                <!-- Sleek Developer Glasses Reflecting Crisp Animated Code Lines -->
-                <g id="developerGlasses">
-                  <!-- Left Lens Glass & Reflected Code -->
-                  <rect x="163" y="133" width="14" height="10" rx="3.2" fill="rgba(15, 23, 42, 0.24)" stroke="#1e293b" stroke-width="1.4" />
-                  <g clip-path="url(#clipLeftLens)">
-                    <g class="anim-glasses-code">
-                      <line x1="164" y1="136" x2="173" y2="136" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
-                      <line x1="165" y1="139" x2="175" y2="139" stroke="#a855f7" stroke-width="1.25" opacity="0.9" />
-                      <line x1="164" y1="142" x2="171" y2="142" stroke="#34d399" stroke-width="1.25" opacity="0.95" />
-                      <line x1="165" y1="145" x2="174" y2="145" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                  <!-- Soft Nervous Cheek Blush (Appears smoothly on hover) -->
+                  <ellipse class="dev-blush" cx="165" cy="147.5" rx="4.2" ry="2.3" fill="#f87171" />
+                  <ellipse class="dev-blush" cx="195" cy="147.5" rx="4.2" ry="2.3" fill="#f87171" />
+
+                  <!-- Modern Layered Haircut -->
+                  <path
+                    d="M155 137 C155 115 166 107 180 107 C194 107 205 115 205 137 C205 125 196 119 180 119 C164 119 155 125 155 137 Z"
+                    fill="url(#hairGrad)" />
+                  <path
+                    d="M158 122 C163 111 172 108 182 109 C193 110 202 115 204 123 C201 117 192 114 181 114 C170 114 162 117 158 122 Z"
+                    fill="#312e81" opacity="0.65" />
+
+                  <!-- Eyebrows (Idle expression + smooth alert raise on hover) -->
+                  <g class="dev-hover-brows" style="transform-origin: 180px 130px;">
+                    <g class="anim-eyebrows">
+                      <path d="M167 130 Q171 128 175 130" stroke="#0f172a" stroke-width="1.3" fill="none"
+                        stroke-linecap="round" />
+                      <path d="M185 130 Q189 128 193 130" stroke="#0f172a" stroke-width="1.3" fill="none"
+                        stroke-linecap="round" />
                     </g>
                   </g>
-                  <!-- Bridge & Temples -->
-                  <line x1="177" y1="137" x2="183" y2="137" stroke="#1e293b" stroke-width="1.4" />
-                  <line x1="158" y1="137" x2="163" y2="137" stroke="#1e293b" stroke-width="1.2" />
-                  <line x1="197" y1="137" x2="202" y2="137" stroke="#1e293b" stroke-width="1.2" />
-                  <!-- Right Lens Glass & Reflected Code -->
-                  <rect x="183" y="133" width="14" height="10" rx="3.2" fill="rgba(15, 23, 42, 0.24)" stroke="#1e293b" stroke-width="1.4" />
-                  <g clip-path="url(#clipRightLens)">
-                    <g class="anim-glasses-code">
-                      <line x1="184" y1="136" x2="193" y2="136" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
-                      <line x1="185" y1="139" x2="195" y2="139" stroke="#a855f7" stroke-width="1.25" opacity="0.9" />
-                      <line x1="184" y1="142" x2="191" y2="142" stroke="#34d399" stroke-width="1.25" opacity="0.95" />
-                      <line x1="185" y1="145" x2="194" y2="145" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+
+                  <!-- Eyes (Blinking + Scanning + subtle wide-eyed startled scale on hover) -->
+                  <g class="dev-hover-eyes" style="transform-origin: 180px 138px;">
+                    <g class="anim-eyes-blink" style="transform-origin: 180px 138px;">
+                      <g class="dev-hover-pupils">
+                        <g class="anim-pupils-scan">
+                          <circle cx="171" cy="138" r="2.2" fill="#0f172a" />
+                          <circle cx="189" cy="138" r="2.2" fill="#0f172a" />
+                          <!-- Bright Screen Catchlights Inside Eyes -->
+                          <circle cx="171.8" cy="137.3" r="0.9" fill="#7dd3fc" />
+                          <circle cx="189.8" cy="137.3" r="0.9" fill="#7dd3fc" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- Sleek Developer Glasses Reflecting Crisp Animated Code Lines -->
+                  <g id="developerGlasses">
+                    <!-- Left Lens Glass & Reflected Code -->
+                    <rect x="163" y="133" width="14" height="10" rx="3.2" fill="rgba(15, 23, 42, 0.24)" stroke="#1e293b"
+                      stroke-width="1.4" />
+                    <g clip-path="url(#clipLeftLens)">
+                      <g class="anim-glasses-code">
+                        <line x1="164" y1="136" x2="173" y2="136" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                        <line x1="165" y1="139" x2="175" y2="139" stroke="#a855f7" stroke-width="1.25" opacity="0.9" />
+                        <line x1="164" y1="142" x2="171" y2="142" stroke="#34d399" stroke-width="1.25" opacity="0.95" />
+                        <line x1="165" y1="145" x2="174" y2="145" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                      </g>
+                    </g>
+                    <!-- Bridge & Temples -->
+                    <line x1="177" y1="137" x2="183" y2="137" stroke="#1e293b" stroke-width="1.4" />
+                    <line x1="158" y1="137" x2="163" y2="137" stroke="#1e293b" stroke-width="1.2" />
+                    <line x1="197" y1="137" x2="202" y2="137" stroke="#1e293b" stroke-width="1.2" />
+                    <!-- Right Lens Glass & Reflected Code -->
+                    <rect x="183" y="133" width="14" height="10" rx="3.2" fill="rgba(15, 23, 42, 0.24)" stroke="#1e293b"
+                      stroke-width="1.4" />
+                    <g clip-path="url(#clipRightLens)">
+                      <g class="anim-glasses-code">
+                        <line x1="184" y1="136" x2="193" y2="136" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                        <line x1="185" y1="139" x2="195" y2="139" stroke="#a855f7" stroke-width="1.25" opacity="0.9" />
+                        <line x1="184" y1="142" x2="191" y2="142" stroke="#34d399" stroke-width="1.25" opacity="0.95" />
+                        <line x1="185" y1="145" x2="194" y2="145" stroke="#38bdf8" stroke-width="1.25" opacity="0.95" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- Subtle Nose & Cross-Fading Mouth (Calm Smile vs Playful Caught Focus Grin) -->
+                  <path d="M179 144 Q180 147 181.5 146" stroke="#c2410c" stroke-width="1.15" fill="none"
+                    stroke-linecap="round" opacity="0.65" />
+                  <path class="dev-smile-normal" d="M175 152 Q180 155.5 185 152" stroke="#9a3412" stroke-width="1.65"
+                    fill="none" stroke-linecap="round" />
+                  <path class="dev-smile-nervous" d="M175.8 152.8 Q177.8 151.3 180 152.8 Q182.2 154.3 184.2 152.5"
+                    stroke="#9a3412" stroke-width="1.6" fill="none" stroke-linecap="round" />
+
+                  <!-- Studio Headphones with Rhythmic Equalizer Glow -->
+                  <path d="M154 141 C151 114 162 103 180 103 C198 103 209 114 206 141" stroke="#0f172a" stroke-width="5"
+                    fill="none" stroke-linecap="round" />
+                  <path d="M159 130 C161 116 171 109 180 109 C189 109 199 116 201 130" stroke="#3b82f6"
+                    stroke-width="1.6" fill="none" opacity="0.9" />
+                  <rect x="150" y="131" width="8.5" height="20" rx="4.2" fill="#0f172a" />
+                  <rect class="anim-headphone-beat" x="155.2" y="135" width="2.4" height="12" rx="1.2" fill="#38bdf8" />
+                  <rect x="201.5" y="131" width="8.5" height="20" rx="4.2" fill="#0f172a" />
+                  <rect class="anim-headphone-beat" x="202.4" y="135" width="2.4" height="12" rx="1.2" fill="#38bdf8" />
+
+                  <!-- Subtle Playful Nervous Sweat Drop (Fades in smoothly beside temple on hover) -->
+                  <g transform="translate(207, 114)">
+                    <g class="dev-sweat-drop">
+                      <path class="anim-sweat-bob"
+                        d="M4 0 C4 0 8 5.2 8 7.8 C8 10 6.2 11.8 4 11.8 C1.8 11.8 0 10 0 7.8 C0 5.2 4 0 4 0 Z"
+                        fill="#38bdf8" stroke="#0284c7" stroke-width="0.9" opacity="0.92" />
+                      <circle cx="2.7" cy="7.2" r="1" fill="#ffffff" opacity="0.85" />
                     </g>
                   </g>
                 </g>
-
-                <!-- Subtle Nose & Clear Friendly Smile -->
-                <path d="M179 144 Q180 147 181.5 146" stroke="#c2410c" stroke-width="1.15" fill="none" stroke-linecap="round" opacity="0.65" />
-                <path d="M175 152 Q180 155.5 185 152" stroke="#9a3412" stroke-width="1.65" fill="none" stroke-linecap="round" />
-
-                <!-- Studio Headphones with Rhythmic Equalizer Glow -->
-                <path d="M154 141 C151 114 162 103 180 103 C198 103 209 114 206 141" stroke="#0f172a" stroke-width="5" fill="none" stroke-linecap="round" />
-                <path d="M159 130 C161 116 171 109 180 109 C189 109 199 116 201 130" stroke="#3b82f6" stroke-width="1.6" fill="none" opacity="0.9" />
-                <rect x="150" y="131" width="8.5" height="20" rx="4.2" fill="#0f172a" />
-                <rect class="anim-headphone-beat" x="155.2" y="135" width="2.4" height="12" rx="1.2" fill="#38bdf8" />
-                <rect x="201.5" y="131" width="8.5" height="20" rx="4.2" fill="#0f172a" />
-                <rect class="anim-headphone-beat" x="202.4" y="135" width="2.4" height="12" rx="1.2" fill="#38bdf8" />
               </g>
 
               <!-- 5. Modern White Minimalist Desk Surface -->
               <g id="deskSetup">
-                <polygon points="28,278 332,278 354,318 6,318" fill="url(#deskTopGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <polygon points="28,278 332,278 354,318 6,318" fill="url(#deskTopGrad)" stroke="#cbd5e1"
+                  stroke-width="1.5" />
                 <!-- Desk Edge Thickness -->
                 <polygon points="6,318 354,318 354,325 6,325" fill="#94a3b8" />
                 <rect x="34" y="325" width="12" height="40" rx="3" fill="#64748b" />
@@ -663,9 +1105,12 @@
                 <ellipse cx="14" cy="25" rx="12" ry="4" fill="rgba(15,23,42,0.12)" />
                 <rect x="5" y="7" width="18" height="18" rx="3.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
                 <ellipse cx="14" cy="7" rx="8.5" ry="3" fill="#78350f" />
-                <path d="M23 10 C28.5 10 28.5 21 23 21" stroke="#cbd5e1" stroke-width="2" fill="none" stroke-linecap="round" />
-                <path class="anim-steam-1" d="M12 3 Q14 -3 11 -9" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" />
-                <path class="anim-steam-2" d="M16 2 Q13 -5 16 -11" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                <path d="M23 10 C28.5 10 28.5 21 23 21" stroke="#cbd5e1" stroke-width="2" fill="none"
+                  stroke-linecap="round" />
+                <path class="anim-steam-1" d="M12 3 Q14 -3 11 -9" stroke="#94a3b8" stroke-width="1.5" fill="none"
+                  stroke-linecap="round" />
+                <path class="anim-steam-2" d="M16 2 Q13 -5 16 -11" stroke="#94a3b8" stroke-width="1.5" fill="none"
+                  stroke-linecap="round" />
               </g>
 
               <g id="succulentPlant" transform="translate(294, 265)">
@@ -681,41 +1126,69 @@
               <!-- 7. Apple Magic Keyboard & Apple Magic Mouse -->
               <g id="applePeripherals">
                 <!-- White Apple Magic Keyboard -->
-                <polygon points="124,284 236,284 242,299 118,299" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
-                <line x1="129" y1="288" x2="231" y2="288" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 2" />
-                <line x1="126" y1="292" x2="234" y2="292" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 2" />
-                <rect x="155" y="294.5" width="50" height="2.4" rx="1.1" fill="#cbd5e1" />
-                <!-- Sleek White Apple Magic Mouse (Clearly Visible on Right Side) -->
+                <polygon points="116,282 244,282 250,298 110,298" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <line x1="122" y1="286" x2="238" y2="286" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 2" />
+                <line x1="119" y1="290" x2="241" y2="290" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 2" />
+                <rect x="152" y="293.5" width="56" height="2.4" rx="1.1" fill="#cbd5e1" />
+                <!-- Subtle Keystroke Feedback Glow Dots Under Fingers -->
+                <ellipse class="anim-key-glow-l" cx="145" cy="289" rx="11" ry="3.2" fill="#38bdf8" opacity="0.22" />
+                <ellipse class="anim-key-glow-r" cx="215" cy="289" rx="11" ry="3.2" fill="#60a5fa" opacity="0.22" />
+                <!-- Sleek White Apple Magic Mouse -->
                 <g transform="translate(262, 286)">
                   <ellipse cx="8" cy="10" rx="8.5" ry="5" fill="rgba(15,23,42,0.08)" />
-                  <rect x="1" y="0" width="14" height="11" rx="5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <rect x="1" y="0" width="14" height="11" rx="5.5" fill="#ffffff" stroke="#cbd5e1"
+                    stroke-width="1.2" />
                   <line x1="8" y1="1.5" x2="8" y2="5" stroke="#94a3b8" stroke-width="0.9" />
                 </g>
               </g>
 
-              <!-- 8. Jointed Articulated Developer Arms & Hands (Zero Detached Shoulders, Varied Natural Choreography!) -->
-              <g id="developerArmsAndHands">
-                <!-- Left Upper Arm + Forearm & Hand: Shoulder glued at (136,208), Elbow at (126,246) -->
-                <g class="anim-left-shoulder" style="transform-origin: 136px 208px;">
-                  <!-- Upper Arm Sleeve -->
-                  <path d="M131 203 C124 220 121 236 121 247 L135 247 C135 235 137 220 142 206 Z" fill="#1e293b" />
-                  <circle cx="128" cy="246" r="7" fill="#1e293b" />
-                  <!-- Left Forearm + Hand pivoting smoothly from Elbow (128, 246) -->
-                  <g class="anim-left-forearm" style="transform-origin: 128px 246px;">
-                    <path d="M121 246 C125 262 135 275 147 284 L156 280 C145 268 138 256 135 244 Z" fill="#1e293b" />
-                    <ellipse cx="152" cy="284" rx="7.5" ry="4.5" fill="url(#skinGrad)" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="0.6" />
+              <!-- 8. Continuous Natural Typing Hands & Articulated Fingers on Keyboard -->
+              <g class="dev-hover-arms" id="developerArmsAndHands" style="transform-origin: 180px 215px;">
+                <!-- Left Arm, Wrist, Palm & Articulated Typing Fingers -->
+                <g class="anim-typing-left-shoulder" style="transform-origin: 135px 206px;">
+                  <path d="M131 203 C124 220 120 235 121 247 L134 246 C135 234 137 220 142 206 Z" fill="#1e293b" />
+                  <circle cx="127.5" cy="245.5" r="6.8" fill="#1e293b" />
+                  <g class="anim-typing-left-arm" style="transform-origin: 127.5px 245.5px;">
+                    <path d="M121 246 C124 260 132 271 138 278 L150 276 C143 267 137 256 134 244 Z" fill="#1e293b" />
+                    <ellipse cx="144" cy="278" rx="6.5" ry="3.4" fill="url(#skinGrad)" />
+                    <ellipse cx="145" cy="281.5" rx="9" ry="4.8" fill="url(#skinGrad)" stroke="#d97706"
+                      stroke-opacity="0.22" stroke-width="0.5" />
+                    <!-- 4 Articulated Left Fingers + Thumb -->
+                    <rect class="anim-finger f-l4" x="134.2" y="282" width="3.1" height="7" rx="1.55"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
+                    <rect class="anim-finger f-l3" x="138.6" y="283" width="3.2" height="8" rx="1.6"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
+                    <rect class="anim-finger f-l2" x="143.2" y="283.4" width="3.3" height="8.5" rx="1.65"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
+                    <rect class="anim-finger f-l1" x="147.8" y="283" width="3.2" height="7.8" rx="1.6"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
+                    <ellipse class="anim-finger-thumb f-l5" cx="154.5" cy="285" rx="4" ry="2.1"
+                      transform="rotate(20 154.5 285)" fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.22"
+                      stroke-width="0.45" />
                   </g>
                 </g>
 
-                <!-- Right Upper Arm + Forearm & Hand: Shoulder glued at (224,208), Elbow at (232,246) -->
-                <g class="anim-right-shoulder" style="transform-origin: 224px 208px;">
-                  <!-- Upper Arm Sleeve -->
-                  <path d="M229 203 C236 220 239 236 239 247 L225 247 C225 235 223 220 218 206 Z" fill="#0f172a" />
-                  <circle cx="232" cy="246" r="7" fill="#0f172a" />
-                  <!-- Right Forearm + Hand pivoting smoothly from Elbow (232, 246) -->
-                  <g class="anim-right-forearm" style="transform-origin: 232px 246px;">
-                    <path d="M239 246 C235 262 225 275 213 284 L204 280 C215 268 222 256 225 244 Z" fill="#0f172a" />
-                    <ellipse cx="208" cy="284" rx="7.5" ry="4.5" fill="url(#skinGrad)" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="0.6" />
+                <!-- Right Arm, Wrist, Palm & Articulated Typing Fingers -->
+                <g class="anim-typing-right-shoulder" style="transform-origin: 225px 206px;">
+                  <path d="M229 203 C236 220 240 235 239 247 L226 246 C225 234 223 220 218 206 Z" fill="#0f172a" />
+                  <circle cx="232.5" cy="245.5" r="6.8" fill="#0f172a" />
+                  <g class="anim-typing-right-arm" style="transform-origin: 232.5px 245.5px;">
+                    <path d="M239 246 C236 260 228 271 222 278 L210 276 C217 267 223 256 226 244 Z" fill="#0f172a" />
+                    <ellipse cx="216" cy="278" rx="6.5" ry="3.4" fill="url(#skinGrad)" />
+                    <ellipse cx="215" cy="281.5" rx="9" ry="4.8" fill="url(#skinGrad)" stroke="#d97706"
+                      stroke-opacity="0.22" stroke-width="0.5" />
+                    <!-- Thumb + 4 Articulated Right Fingers -->
+                    <ellipse class="anim-finger-thumb f-r5" cx="205.5" cy="285" rx="4" ry="2.1"
+                      transform="rotate(-20 205.5 285)" fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.22"
+                      stroke-width="0.45" />
+                    <rect class="anim-finger f-r1" x="209" y="283" width="3.2" height="7.8" rx="1.6"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
+                    <rect class="anim-finger f-r2" x="213.5" y="283.4" width="3.3" height="8.5" rx="1.65"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
+                    <rect class="anim-finger f-r3" x="218.2" y="283" width="3.2" height="8" rx="1.6"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
+                    <rect class="anim-finger f-r4" x="222.7" y="282" width="3.1" height="7" rx="1.55"
+                      fill="url(#skinGrad)" stroke="#b45309" stroke-opacity="0.25" stroke-width="0.45" />
                   </g>
                 </g>
               </g>
@@ -723,22 +1196,27 @@
               <!-- 9. Sleek WHITE Apple Desktop (iMac / Studio Display BACK SIDE Facing Viewer!) -->
               <g id="appleDesktopBack">
                 <!-- Luminous Animated Screen Edge Aura Peeking From Developer's Front Side -->
-                <rect class="anim-imac-rim-glow" x="98" y="180" width="164" height="96" rx="14" fill="none" stroke="#38bdf8" stroke-width="5" opacity="0.22" />
-                <rect class="anim-imac-rim-glow" x="100" y="182" width="160" height="92" rx="13" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55" />
+                <rect class="anim-imac-rim-glow" x="98" y="180" width="164" height="96" rx="14" fill="none"
+                  stroke="#38bdf8" stroke-width="5" opacity="0.22" />
+                <rect class="anim-imac-rim-glow" x="100" y="182" width="160" height="92" rx="13" fill="none"
+                  stroke="#38bdf8" stroke-width="2.5" opacity="0.55" />
 
                 <!-- Brushed Silver Anodized Apple L-Stand -->
-                <path d="M169 266 L191 266 L195 294 L165 294 Z" fill="url(#appleStandGrad)" stroke="#cbd5e1" stroke-width="1" />
+                <path d="M169 266 L191 266 L195 294 L165 294 Z" fill="url(#appleStandGrad)" stroke="#cbd5e1"
+                  stroke-width="1" />
                 <ellipse cx="180" cy="295" rx="28" ry="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2" />
                 <rect x="174" y="274" width="12" height="5" rx="2.5" fill="#94a3b8" opacity="0.55" />
 
                 <!-- Outer Silver Aluminum Rim -->
                 <rect x="102" y="184" width="156" height="88" rx="12" fill="url(#appleEdgeRim)" />
                 <!-- Clean Matte-White Apple Desktop Back Chassis -->
-                <rect x="104" y="186" width="152" height="84" rx="10.5" fill="url(#appleBackGrad)" stroke="#e2e8f0" stroke-width="1" />
+                <rect x="104" y="186" width="152" height="84" rx="10.5" fill="url(#appleBackGrad)" stroke="#e2e8f0"
+                  stroke-width="1" />
 
                 <!-- Animated Pearl Specular Sheen Sweep on White Back Shell -->
                 <g clip-path="url(#clipIMacBack)">
-                  <rect class="anim-apple-shine" x="60" y="170" width="45" height="120" transform="skewX(-22)" fill="url(#pearlShineGrad)" />
+                  <rect class="anim-apple-shine" x="60" y="170" width="45" height="120" transform="skewX(-22)"
+                    fill="url(#pearlShineGrad)" />
                 </g>
 
                 <!-- Minimal Top Rear Mic Pin & Lower Subtle USB-C Ports -->
@@ -751,9 +1229,14 @@
 
                 <!-- Iconic Centered Silver Apple Logo -->
                 <g transform="translate(180, 226) scale(1.05)">
-                  <path d="M1 -10.5 C3 -14.2 6.8 -15.5 9.2 -15.4 C9.5 -11.6 6.6 -8.4 2.8 -8.2 C2.2 -9.1 1.5 -9.9 1 -10.5 Z" fill="url(#appleLogoMetallic)" />
-                  <path d="M0 -6.4 C3.2 -8.2 7.5 -7.9 10 -4.7 C7.7 -3.1 7.4 1.8 10.6 3.6 C9.4 7.1 7 10.6 4 10.6 C2.1 10.6 1.2 9.4 0 9.4 C-1.2 9.4 -2.1 10.6 -4 10.6 C-7.2 10.6 -10.5 6.5 -11 -0.5 C-11.4 -5.8 -7.8 -8.4 -3.8 -8.1 C-2 -8 -1 -6.8 0 -6.4 Z" fill="url(#appleLogoMetallic)" />
-                  <path d="M-7 -4 C-8 -1 -7.5 3 -5.5 6" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+                  <path
+                    d="M1 -10.5 C3 -14.2 6.8 -15.5 9.2 -15.4 C9.5 -11.6 6.6 -8.4 2.8 -8.2 C2.2 -9.1 1.5 -9.9 1 -10.5 Z"
+                    fill="url(#appleLogoMetallic)" />
+                  <path
+                    d="M0 -6.4 C3.2 -8.2 7.5 -7.9 10 -4.7 C7.7 -3.1 7.4 1.8 10.6 3.6 C9.4 7.1 7 10.6 4 10.6 C2.1 10.6 1.2 9.4 0 9.4 C-1.2 9.4 -2.1 10.6 -4 10.6 C-7.2 10.6 -10.5 6.5 -11 -0.5 C-11.4 -5.8 -7.8 -8.4 -3.8 -8.1 C-2 -8 -1 -6.8 0 -6.4 Z"
+                    fill="url(#appleLogoMetallic)" />
+                  <path d="M-7 -4 C-8 -1 -7.5 3 -5.5 6" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"
+                    opacity="0.65" />
                 </g>
               </g>
 
@@ -762,7 +1245,8 @@
                 <g class="anim-float-tag-1" style="transform-origin: 21px 16px;">
                   <rect x="0" y="2" width="42" height="32" rx="10" fill="rgba(15, 23, 42, 0.08)" />
                   <rect x="0" y="0" width="42" height="32" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5" />
-                  <text x="21" y="20" font-family="monospace" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">&lt;/&gt;</text>
+                  <text x="21" y="20" font-family="monospace" font-size="12" font-weight="bold" fill="#2563eb"
+                    text-anchor="middle">&lt;/&gt;</text>
                 </g>
               </g>
 
@@ -770,7 +1254,8 @@
                 <g class="anim-float-tag-2" style="transform-origin: 17px 17px;">
                   <circle cx="17" cy="19" r="17" fill="rgba(15, 23, 42, 0.08)" />
                   <circle cx="17" cy="17" r="17" fill="#ffffff" stroke="#ede9fe" stroke-width="1.5" />
-                  <text x="17" y="22" font-family="monospace" font-size="13" font-weight="bold" fill="#8b5cf6" text-anchor="middle">{ ; }</text>
+                  <text x="17" y="22" font-family="monospace" font-size="13" font-weight="bold" fill="#8b5cf6"
+                    text-anchor="middle">{ ; }</text>
                 </g>
               </g>
 
@@ -782,20 +1267,6 @@
                 </g>
               </g>
             </svg>
-          </div>
-
-          <!-- Bottom-Left Badge: BCA Student / Aspiring Developer -->
-          <div class="about-bca-badge">
-            <div class="bca-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-              </svg>
-            </div>
-            <div class="bca-text-box">
-              <div class="bca-title">BCA - 9.5 CGPA</div>
-              <div class="bca-sub">Software Development Engineer Intern</div>
-            </div>
           </div>
         </div>
 
@@ -810,21 +1281,30 @@
           <!-- Heading with Blue Underline Flourish -->
           <h2 class="about-heading-exact">
             About <span class="highlight-blue">Me</span>
-            <svg class="about-title-swoosh" width="56" height="12" viewBox="0 0 56 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 8C14 2 28 12 42 4C47 1 52 4 54 7" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="about-title-swoosh" width="56" height="12" viewBox="0 0 56 12" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 8C14 2 28 12 42 4C47 1 52 4 54 7" stroke="#2563eb" stroke-width="2.5"
+                stroke-linecap="round" />
             </svg>
           </h2>
 
           <!-- Bio Paragraph -->
           <p class="about-desc-exact">
-            I'm Vedant, a Software Development Engineer and BCA student at <a href="https://www.google.com/maps/place/GH+Raisoni+College+of+Engineering+Nagpur/" target="_blank" class="college-highlight">GH Raisoni College of Engineering</a>, Nagpur (CGPA: 9.5). I specialize in designing high-performance RESTful APIs, scalable microservices, Redis caching, and Qdrant vector search workflows with Docker and AWS CI/CD pipelines. Currently working as an SDE Intern at Hashebit Innovations. <strong>Let's build something amazing together!</strong>
+            I'm Vedant, a Software Development Engineer and BCA student at <a
+              href="https://www.google.com/maps/place/GH+Raisoni+College+of+Engineering+Nagpur/" target="_blank"
+              class="college-highlight">GH Raisoni College of Engineering</a>, Nagpur (CGPA: 9.5). I specialize in
+            designing high-performance RESTful APIs, scalable microservices, Redis caching, and Qdrant vector search
+            workflows with Docker and AWS CI/CD pipelines. Currently working as an SDE Intern at Hashebit Innovations.
+            <strong>Let's build something amazing together!</strong>
           </p>
 
           <!-- Quick Info Box -->
           <div class="about-quick-info-box">
             <div class="info-row-item">
               <i class="fas fa-graduation-cap info-ico ico-edu"></i>
-              <span><strong>Education:</strong> BCA (9.5 CGPA) - <a href="https://www.google.com/maps/place/GH+Raisoni+College+of+Engineering+Nagpur/" target="_blank" class="info-link-blue">GH Raisoni College</a></span>
+              <span><strong>Education:</strong> BCA (9.5 CGPA) - <a
+                  href="https://www.google.com/maps/place/GH+Raisoni+College+of+Engineering+Nagpur/" target="_blank"
+                  class="info-link-blue">GH Raisoni College</a></span>
             </div>
             <div class="info-row-item">
               <i class="fas fa-briefcase info-ico ico-edu"></i>
@@ -832,17 +1312,20 @@
             </div>
             <div class="info-row-item">
               <i class="fas fa-location-dot info-ico ico-loc"></i>
-              <span><strong>Location:</strong> <a href="https://www.google.com/maps/place/Nagpur" target="_blank" class="info-link-red">Nagpur</a>, India</span>
+              <span><strong>Location:</strong> <a href="https://www.google.com/maps/place/Nagpur" target="_blank"
+                  class="info-link-red">Nagpur</a>, India</span>
             </div>
             <div class="info-row-item">
               <i class="fas fa-envelope info-ico ico-mail"></i>
-              <span><strong>Email:</strong> <a href="mailto:waghvedant29@gmail.com" class="info-link-blue">waghvedant29@gmail.com</a></span>
+              <span><strong>Email:</strong> <a href="mailto:waghvedant29@gmail.com"
+                  class="info-link-blue">waghvedant29@gmail.com</a></span>
             </div>
           </div>
 
           <!-- Action Buttons & Social Icons Row -->
           <div class="about-actions-row">
-            <a href="Vedant_Wagh_Resume.pdf" download="Vedant_Wagh_Resume.pdf" class="about-btn-primary" id="cvButtonAbout" title="Download Vedant's Resume">
+            <a href="Vedant_Wagh_Resume.pdf" download="Vedant_Wagh_Resume.pdf" class="about-btn-primary"
+              id="cvButtonAbout" title="Download Vedant's Resume">
               <i class="fas fa-download"></i>
               <span>Download CV</span>
             </a>
@@ -853,27 +1336,38 @@
             </a>
 
             <!-- Blog Modal (Light Theme) -->
-            <div id="blogModal" style="display:none;position:fixed;z-index:9999;top:0;left:0;width:100vw;height:100vh;background:rgba(15,23,42,0.45);backdrop-filter:blur(6px);justify-content:center;align-items:center;">
-              <div style="background:#ffffff;padding:2.2rem 2rem;border-radius:1.2rem;box-shadow:0 20px 50px rgba(0,0,0,0.15);max-width:92vw;width:360px;text-align:center;position:relative;border:1px solid #e2e8f0;">
+            <div id="blogModal"
+              style="display:none;position:fixed;z-index:9999;top:0;left:0;width:100vw;height:100vh;background:rgba(15,23,42,0.45);backdrop-filter:blur(6px);justify-content:center;align-items:center;">
+              <div
+                style="background:#ffffff;padding:2.2rem 2rem;border-radius:1.2rem;box-shadow:0 20px 50px rgba(0,0,0,0.15);max-width:92vw;width:360px;text-align:center;position:relative;border:1px solid #e2e8f0;">
                 <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem;">🚧</span>
-                <h2 style="color:#0f172a;font-size:1.4rem;margin-bottom:0.5rem;letter-spacing:0.3px;font-weight:700;">Blog Coming Soon</h2>
-                <p style="color:#475569;font-size:0.95rem;margin-bottom:1.4rem;line-height:1.6;font-weight:400;">Our blog page is <span style="color:#0284c7;font-weight:600;">coming soon</span>.<br>We are preparing in-depth tech articles.<br><span style="color:#4f46e5;font-weight:600;">Please check back soon!</span></p>
-                <button id="closeBlogModal" style="background:linear-gradient(135deg, #4f46e5, #0284c7);color:#ffffff;border:none;padding:0.7rem 1.6rem;border-radius:2rem;font-size:0.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(79,70,229,0.35);transition:all 0.3s;outline:none;">OK</button>
+                <h2 style="color:#0f172a;font-size:1.4rem;margin-bottom:0.5rem;letter-spacing:0.3px;font-weight:700;">
+                  Blog Coming Soon</h2>
+                <p style="color:#475569;font-size:0.95rem;margin-bottom:1.4rem;line-height:1.6;font-weight:400;">Our
+                  blog page is <span style="color:#0284c7;font-weight:600;">coming soon</span>.<br>We are preparing
+                  in-depth tech articles.<br><span style="color:#4f46e5;font-weight:600;">Please check back soon!</span>
+                </p>
+                <button id="closeBlogModal"
+                  style="background:linear-gradient(135deg, #4f46e5, #0284c7);color:#ffffff;border:none;padding:0.7rem 1.6rem;border-radius:2rem;font-size:0.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(79,70,229,0.35);transition:all 0.3s;outline:none;">OK</button>
               </div>
             </div>
 
             <!-- Circular Social Links -->
             <div class="about-social-circles">
-              <a href="https://github.com/VedantWagh123" target="_blank" rel="noopener noreferrer" class="social-circle github-circle" aria-label="GitHub" title="GitHub">
+              <a href="https://github.com/VedantWagh123" target="_blank" rel="noopener noreferrer"
+                class="social-circle github-circle" aria-label="GitHub" title="GitHub">
                 <i class="fab fa-github"></i>
               </a>
-              <a href="https://linkedin.com/in/vedant-wagh" target="_blank" rel="noopener noreferrer" class="social-circle linkedin-circle" aria-label="LinkedIn" title="LinkedIn">
+              <a href="https://linkedin.com/in/vedant-wagh" target="_blank" rel="noopener noreferrer"
+                class="social-circle linkedin-circle" aria-label="LinkedIn" title="LinkedIn">
                 <i class="fab fa-linkedin-in"></i>
               </a>
-              <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer" class="social-circle twitter-circle" aria-label="Twitter" title="Twitter">
+              <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer"
+                class="social-circle twitter-circle" aria-label="Twitter" title="Twitter">
                 <i class="fab fa-x-twitter"></i>
               </a>
-              <a href="https://instagram.com/vedant_wagh_79" target="_blank" rel="noopener noreferrer" class="social-circle instagram-circle" aria-label="Instagram" title="Instagram">
+              <a href="https://instagram.com/vedant_wagh_79" target="_blank" rel="noopener noreferrer"
+                class="social-circle instagram-circle" aria-label="Instagram" title="Instagram">
                 <i class="fab fa-instagram"></i>
               </a>
             </div>
@@ -918,7 +1412,7 @@
 
       <!-- Bottom Wide Card: Experience / Education / Skills Switcher -->
       <div class="about-tabs-card-exact" data-aos="fade-up">
-        
+
         <!-- Left Vertical Tabs -->
         <div class="about-tab-nav">
           <button class="about-tab-btn tab-btn active" onclick="showTab('experience')">
@@ -937,49 +1431,69 @@
 
         <!-- Right Tab Contents Container -->
         <div class="about-tab-content-area">
-          
+
           <!-- Experience Tab -->
           <div class="tab-content active" id="experience">
             <div class="tab-panel-header">
               <i class="fas fa-briefcase"></i>
               <h3>Work Experience</h3>
             </div>
-            <div class="about-timeline-list">
-              <div class="about-timeline-item">
+            <div class="about-timeline-list" id="expTimelineList">
+              <!-- Unified Smooth Scroll-Animated Progress Line -->
+              <div class="exp-progress-rail" id="expProgressRail" aria-hidden="true">
+                <span class="exp-progress-fill"></span>
+                <span class="exp-progress-tip"></span>
+              </div>
+
+              <div class="about-timeline-item" id="expItemStart">
                 <div class="timeline-marker">
-                  <span class="timeline-dot"></span>
-                  <span class="timeline-line"></span>
+                  <span class="timeline-dot timeline-start-node" id="expStartNode"></span>
                 </div>
                 <div class="timeline-body">
                   <div class="timeline-head">
                     <h4 class="timeline-title">Software Development Engineer Intern — Hashebit Innovations</h4>
                     <span class="timeline-date"><i class="far fa-calendar-alt"></i> June 2026 – Present</span>
                   </div>
-                  <div class="timeline-company-loc" style="font-size: 0.88rem; color: #2563eb; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                  <div class="timeline-company-loc"
+                    style="font-size: 0.88rem; color: #2563eb; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
                     <i class="fas fa-map-marker-alt" style="color: #ef4444;"></i> Gurugram, Haryana
                   </div>
-                  <ul class="timeline-bullets" style="margin: 0; padding-left: 18px; color: #475569; font-size: 0.92rem; line-height: 1.65;">
-                    <li>Developed backend microservices and RESTful API endpoints using Node.js and Express.js for Project Bench, improving API throughput by 30% and reducing latency by 25%.</li>
-                    <li>Containerized services with Docker and automated CI/CD pipelines using GitHub Actions, speeding up deployments and maintaining 99.9% application uptime.</li>
-                    <li>Designed MongoDB schemas and indexing strategies across 10,000+ active records, improving query performance by 35%.</li>
-                    <li>Collaborated in an Agile cross-functional team and wrote automated Jest test suites, reducing post-release issues by 40%.</li>
+                  <ul class="timeline-bullets"
+                    style="margin: 0; padding-left: 18px; color: #475569; font-size: 0.92rem; line-height: 1.65;">
+                    <li>Developed backend microservices and RESTful API endpoints using Node.js and Express.js for
+                      Project Bench, improving API throughput by 30% and reducing latency by 25%.</li>
+                    <li>Containerized services with Docker and automated CI/CD pipelines using GitHub Actions, speeding
+                      up deployments and maintaining 99.9% application uptime.</li>
+                    <li>Designed MongoDB schemas and indexing strategies across 10,000+ active records, improving query
+                      performance by 35%.</li>
+                    <li>Collaborated in an Agile cross-functional team and wrote automated Jest test suites, reducing
+                      post-release issues by 40%.</li>
                   </ul>
                 </div>
               </div>
 
-              <div class="about-timeline-item">
+              <div class="about-timeline-item" id="expItemEnd">
                 <div class="timeline-marker">
-                  <span class="timeline-dot"></span>
+                  <span class="timeline-dot timeline-check-node" id="expEndNode" aria-label="Completed milestone">
+                    <svg class="timeline-check-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path class="timeline-check-path" d="M3.5 8.4L6.6 11.4L12.6 5" stroke="#ffffff" stroke-width="2.1"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
                 </div>
                 <div class="timeline-body">
                   <div class="timeline-head">
                     <h4 class="timeline-title">Full-Stack &amp; Open-Source Developer</h4>
                     <span class="timeline-date"><i class="far fa-calendar-alt"></i> 2026 – Present</span>
                   </div>
-                  <div class="timeline-company-loc" style="font-size: 0.88rem; color: #2563eb; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                  <div class="timeline-company-loc"
+                    style="font-size: 0.88rem; color: #2563eb; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                     <i class="fas fa-globe"></i> Remote / Open Source
                   </div>
-                  <p class="timeline-desc" style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin: 0;">Architected full-stack enterprise portals including InsiderJobs with Qdrant vector database AI matching, FOREVER e-commerce platform with Redis caching &amp; Socket.IO live tracking, and PulseSound mobile audio streaming.</p>
+                  <p class="timeline-desc" style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin: 0;">
+                    Architected full-stack enterprise portals including InsiderJobs with Qdrant vector database AI
+                    matching, FOREVER e-commerce platform with Redis caching &amp; Socket.IO live tracking, and
+                    PulseSound mobile audio streaming.</p>
                 </div>
               </div>
             </div>
@@ -1002,12 +1516,19 @@
                     <h4 class="timeline-title">Bachelor of Computer Applications (BCA)</h4>
                     <span class="timeline-date"><i class="far fa-calendar-alt"></i> October 2024 – May 2027</span>
                   </div>
-                  <p class="timeline-institute" style="color: #0f172a; font-weight: 600; margin-bottom: 6px;">GH Raisoni College of Engineering, Nagpur, Maharashtra</p>
+                  <p class="timeline-institute" style="color: #0f172a; font-weight: 600; margin-bottom: 6px;">GH Raisoni
+                    College of Engineering, Nagpur, Maharashtra</p>
                   <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;">
-                    <span class="timeline-badge-score" style="background: #eff6ff; color: #2563eb; font-weight: 700; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; border: 1px solid #bfdbfe;">CGPA: 9.5</span>
-                    <span class="timeline-badge-status" style="background: #f0fdf4; color: #16a34a; font-weight: 600; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; border: 1px solid #bbf7d0;">● Currently Pursuing</span>
+                    <span class="timeline-badge-score"
+                      style="background: #eff6ff; color: #2563eb; font-weight: 700; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; border: 1px solid #bfdbfe;">CGPA:
+                      9.5</span>
+                    <span class="timeline-badge-status"
+                      style="background: #f0fdf4; color: #16a34a; font-weight: 600; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; border: 1px solid #bbf7d0;">●
+                      Currently Pursuing</span>
                   </div>
-                  <p style="font-size: 0.88rem; color: #64748b; margin: 0; line-height: 1.55;"><strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms (DSA), Database Management Systems (DBMS), Operating Systems, Object-Oriented Programming (OOP), Software Engineering</p>
+                  <p style="font-size: 0.88rem; color: #64748b; margin: 0; line-height: 1.55;"><strong>Relevant
+                      Coursework:</strong> Data Structures &amp; Algorithms (DSA), Database Management Systems (DBMS),
+                    Operating Systems, Object-Oriented Programming (OOP), Software Engineering</p>
                 </div>
               </div>
 
@@ -1020,8 +1541,11 @@
                     <h4 class="timeline-title">11th &amp; 12th Science (HSC)</h4>
                     <span class="timeline-date"><i class="far fa-calendar-alt"></i> Completed 2022</span>
                   </div>
-                  <p class="timeline-institute" style="color: #0f172a; font-weight: 600; margin-bottom: 6px;">Mother Teresa College, Anjangaon Surji</p>
-                  <span class="timeline-badge-score" style="background: #eff6ff; color: #2563eb; font-weight: 700; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; border: 1px solid #bfdbfe;">Percentage: 72%</span>
+                  <p class="timeline-institute" style="color: #0f172a; font-weight: 600; margin-bottom: 6px;">Mother
+                    Teresa College, Anjangaon Surji</p>
+                  <span class="timeline-badge-score"
+                    style="background: #eff6ff; color: #2563eb; font-weight: 700; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; border: 1px solid #bfdbfe;">Percentage:
+                    72%</span>
                 </div>
               </div>
             </div>
@@ -1097,7 +1621,8 @@
               <div class="about-skill-group">
                 <div class="skill-group-title"><i class="fas fa-graduation-cap"></i> CS Fundamentals</div>
                 <div class="skill-tag-pills">
-                  <span><i class="fas fa-sitemap" style="color: #4f46e5;"></i> Data Structures &amp; Algorithms (DSA)</span>
+                  <span><i class="fas fa-sitemap" style="color: #4f46e5;"></i> Data Structures &amp; Algorithms
+                    (DSA)</span>
                   <span><i class="fas fa-layer-group" style="color: #0284c7;"></i> OOP</span>
                   <span><i class="fas fa-database" style="color: #059669;"></i> DBMS</span>
                   <span><i class="fas fa-microchip" style="color: #d97706;"></i> Operating Systems</span>
@@ -1113,36 +1638,74 @@
 
     </div>
   </section>
+  </div>
+
+  <!-- Holds merged About cleanly on screen, then reveals bottom before Services rises over it -->
+  <div class="about-post-spacer" id="aboutPostSpacer" aria-hidden="true"></div>
 
   <!-- ============================================================ -->
-  <!-- 3. SERVICES SECTION -->
+  <!-- 3. SERVICES SECTION (PINNED OVER ABOUT + 1-BY-1 CARD ENTRY)  -->
   <!-- ============================================================ -->
-  <!-- 3. SERVICES SECTION (REFERENCE DESIGN EXACT RECREATION) -->
-  <!-- ============================================================ -->
+  <div class="services-runway-wrap" id="servicesRunwayWrap">
+  <div class="services-pin-stage" id="servicesPinStage">
   <section class="services-section-exact" id="services">
+    <canvas class="services-wave-canvas" id="servicesWaveCanvas" aria-hidden="true"></canvas>
     <div class="services-container-exact">
 
       <!-- Top Section Header -->
-      <div class="services-header-exact" data-aos="fade-up">
-        <div class="services-pill-badge">WHAT I OFFER</div>
+      <div class="services-header-exact">
+        <div class="services-pill-badge">
+          <span class="srv-light-only">WHAT I OFFER</span>
+          <span class="srv-dark-only"><i class="fas fa-cube"></i> Our Services</span>
+        </div>
         <h2 class="services-main-title">
-          Our <span class="title-highlight-gradient">Services</span>
+          <span class="srv-light-only">Our <span class="title-highlight-gradient">Services</span></span>
+          <span class="srv-dark-only">Services I <em class="srv-serif-offer">Offer</em></span>
         </h2>
-        <div class="services-title-underline"></div>
+        <div class="services-title-underline srv-light-only"></div>
         <p class="services-lead-desc">
-          I help businesses and individuals turn their ideas into real, scalable digital products<br class="services-desc-br"> with modern technology and clean design.
+          <span class="srv-light-only">I help businesses and individuals turn their ideas into real, scalable digital products<br
+            class="services-desc-br"> with modern technology and clean design.</span>
+          <span class="srv-dark-only">End-to-end digital solutions to build, scale, and grow your business.</span>
         </p>
+        <div class="services-title-underline srv-dark-only"></div>
       </div>
 
       <!-- Main Grid: Left Developer Column + Right 3x2 Service Cards Grid -->
       <div class="services-grid-layout-exact">
 
-        <!-- LEFT COLUMN: Developer Workspace Image (Ref Image 2) + Project CTA Card -->
-        <div class="services-left-col" data-aos="fade-right">
+        <!-- LEFT COLUMN: Developer Workspace Image + Dark Stats Bar + Project CTA Card -->
+        <div class="services-left-col">
 
-          <!-- Developer Workspace Card (High Quality Image 2) -->
+          <!-- Developer Workspace Card -->
           <div class="services-workspace-card">
-            <img src="images/services-developer.png" alt="Developer Workspace - 6+ Service Areas, 100% Client Focus, Modern Tech Stack, Scalable Solutions" class="services-workspace-img" width="974" height="752" loading="eager" decoding="async" />
+            <img src="images/services-developer.png"
+              alt="Developer Workspace - 6+ Service Areas, 100% Client Focus, Modern Tech Stack, Scalable Solutions"
+              class="services-workspace-img" width="974" height="752" loading="eager" decoding="async" />
+          </div>
+
+          <!-- Dark Mode Monochrome Stats Row (hidden in Light Mode) -->
+          <div class="services-dark-stats" aria-hidden="true">
+            <div class="srv-stat-cell">
+              <i class="fas fa-code"></i>
+              <strong>6+</strong>
+              <span>Service Areas</span>
+            </div>
+            <div class="srv-stat-cell">
+              <i class="fas fa-layer-group"></i>
+              <strong>100%</strong>
+              <span>Client Focus</span>
+            </div>
+            <div class="srv-stat-cell">
+              <i class="fas fa-bolt"></i>
+              <strong>Modern</strong>
+              <span>Tech Stack</span>
+            </div>
+            <div class="srv-stat-cell">
+              <i class="fas fa-signal"></i>
+              <strong>Scalable</strong>
+              <span>Solutions</span>
+            </div>
           </div>
 
           <!-- Project CTA Card: Have a Project in Mind? -->
@@ -1178,7 +1741,7 @@
         <div class="services-cards-grid-exact">
 
           <!-- 01: Web Development -->
-          <div class="service-card-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-card-item">
             <div class="service-card-top">
               <div class="service-icon-box icon-blue">
                 <i class="fas fa-code"></i>
@@ -1187,7 +1750,7 @@
               <span class="service-card-num">01</span>
             </div>
             <h3 class="service-card-title">Web Development</h3>
-            <p class="service-card-desc">Modern, responsive and high-performance websites and web applications.</p>
+            <p class="service-card-desc"><span class="srv-tw-text" data-srv-idx="0">Modern, responsive and high-performance websites and web applications.</span><span class="srv-tw-cursor" aria-hidden="true"></span></p>
             <ul class="service-checklist">
               <li><i class="fas fa-check-circle"></i><span>Business websites</span></li>
               <li><i class="fas fa-check-circle"></i><span>Portfolio websites</span></li>
@@ -1203,7 +1766,7 @@
           </div>
 
           <!-- 02: Mobile App Development -->
-          <div class="service-card-item" data-aos="fade-up" data-aos-delay="150">
+          <div class="service-card-item">
             <div class="service-card-top">
               <div class="service-icon-box icon-green">
                 <i class="fas fa-mobile-screen-button"></i>
@@ -1212,7 +1775,7 @@
               <span class="service-card-num">02</span>
             </div>
             <h3 class="service-card-title">Mobile App Development</h3>
-            <p class="service-card-desc">Native and cross-platform mobile applications for Android and iOS.</p>
+            <p class="service-card-desc"><span class="srv-tw-text" data-srv-idx="1">Native and cross-platform mobile applications for Android and iOS.</span><span class="srv-tw-cursor" aria-hidden="true"></span></p>
             <ul class="service-checklist">
               <li><i class="fas fa-check-circle"></i><span>Android applications</span></li>
               <li><i class="fas fa-check-circle"></i><span>iOS applications</span></li>
@@ -1228,7 +1791,7 @@
           </div>
 
           <!-- 03: AI & Machine Learning Solutions -->
-          <div class="service-card-item" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-card-item">
             <div class="service-card-top">
               <div class="service-icon-box icon-purple">
                 <i class="fas fa-brain"></i>
@@ -1237,7 +1800,7 @@
               <span class="service-card-num">03</span>
             </div>
             <h3 class="service-card-title">AI &amp; Machine Learning Solutions</h3>
-            <p class="service-card-desc">Smart solutions to automate, analyze and improve your business.</p>
+            <p class="service-card-desc"><span class="srv-tw-text" data-srv-idx="2">Smart solutions to automate, analyze and improve your business.</span><span class="srv-tw-cursor" aria-hidden="true"></span></p>
             <ul class="service-checklist">
               <li><i class="fas fa-check-circle"></i><span>AI chatbots</span></li>
               <li><i class="fas fa-check-circle"></i><span>Resume screening systems</span></li>
@@ -1253,7 +1816,7 @@
           </div>
 
           <!-- 04: Backend & API Development -->
-          <div class="service-card-item" data-aos="fade-up" data-aos-delay="250">
+          <div class="service-card-item">
             <div class="service-card-top">
               <div class="service-icon-box icon-orange">
                 <i class="fas fa-database"></i>
@@ -1262,7 +1825,7 @@
               <span class="service-card-num">04</span>
             </div>
             <h3 class="service-card-title">Backend &amp; API Development</h3>
-            <p class="service-card-desc">Robust and secure backend systems with scalable architecture.</p>
+            <p class="service-card-desc"><span class="srv-tw-text" data-srv-idx="3">Robust and secure backend systems with scalable architecture.</span><span class="srv-tw-cursor" aria-hidden="true"></span></p>
             <ul class="service-checklist">
               <li><i class="fas fa-check-circle"></i><span>REST API development</span></li>
               <li><i class="fas fa-check-circle"></i><span>Database architecture</span></li>
@@ -1278,7 +1841,7 @@
           </div>
 
           <!-- 05: Cloud & Deployment Solutions -->
-          <div class="service-card-item" data-aos="fade-up" data-aos-delay="300">
+          <div class="service-card-item">
             <div class="service-card-top">
               <div class="service-icon-box icon-red">
                 <i class="fas fa-cloud"></i>
@@ -1287,7 +1850,7 @@
               <span class="service-card-num">05</span>
             </div>
             <h3 class="service-card-title">Cloud &amp; Deployment Solutions</h3>
-            <p class="service-card-desc">Reliable deployment and cloud solutions for better performance and scalability.</p>
+            <p class="service-card-desc"><span class="srv-tw-text" data-srv-idx="4">Reliable deployment and cloud solutions for better performance and scalability.</span><span class="srv-tw-cursor" aria-hidden="true"></span></p>
             <ul class="service-checklist">
               <li><i class="fas fa-check-circle"></i><span>Website hosting</span></li>
               <li><i class="fas fa-check-circle"></i><span>Cloud integration (AWS, GCP, etc.)</span></li>
@@ -1303,7 +1866,7 @@
           </div>
 
           <!-- 06: UI/UX & Software Solutions -->
-          <div class="service-card-item" data-aos="fade-up" data-aos-delay="350">
+          <div class="service-card-item">
             <div class="service-card-top">
               <div class="service-icon-box icon-violet">
                 <i class="fas fa-layer-group"></i>
@@ -1312,7 +1875,7 @@
               <span class="service-card-num">06</span>
             </div>
             <h3 class="service-card-title">UI/UX &amp; Software Solutions</h3>
-            <p class="service-card-desc">Clean, modern and user-friendly designs for better user experience.</p>
+            <p class="service-card-desc"><span class="srv-tw-text" data-srv-idx="5">Clean, modern and user-friendly designs for better user experience.</span><span class="srv-tw-cursor" aria-hidden="true"></span></p>
             <ul class="service-checklist">
               <li><i class="fas fa-check-circle"></i><span>Website redesign</span></li>
               <li><i class="fas fa-check-circle"></i><span>Responsive UI development</span></li>
@@ -1331,9 +1894,12 @@
       </div>
     </div>
   </section>
+  </div>
+  <div class="services-post-spacer" id="servicesPostSpacer" aria-hidden="true"></div>
+  </div>
 
   <!-- ============================================================ -->
-  
+
   <!-- ============================================================ -->
   <section class="projects-section-exact" id="projects">
     <div class="projects-container-exact">
@@ -1350,7 +1916,8 @@
 
       <!-- Subtitle -->
       <p class="projects-subtitle-text" data-aos="fade-up" data-aos-delay="150">
-        Explore my projects, from full-stack web applications and intelligent AI solutions to scalable software platforms.
+        Explore my projects, from full-stack web applications and intelligent AI solutions to scalable software
+        platforms.
       </p>
 
       <!-- Stats Bar (4 Metrics) -->
@@ -1411,13 +1978,10 @@
       <div class="projects-featured-grid" data-aos="fade-up" data-aos-delay="300">
 
         <!-- 1. InsiderJobs -->
-        <div class="featured-project-card" data-category="fullstack web"
-             data-title="InsiderJobs Platform"
-             data-img="images/project-insiderjobs.png"
-             data-live="https://job-portal-insiders.vercel.app/"
-             data-github="https://github.com/VedantWagh123/jobportal.git"
-             data-tag="Full Stack"
-             data-desc="A centralized job portal with AI-powered resume analysis, smart job matching, and skill development.">
+        <div class="featured-project-card" data-category="fullstack web" data-title="InsiderJobs Platform"
+          data-img="images/project-insiderjobs.png" data-live="https://job-portal-insiders.vercel.app/"
+          data-github="https://github.com/VedantWagh123/jobportal.git" data-tag="Full Stack"
+          data-desc="A centralized job portal with AI-powered resume analysis, smart job matching, and skill development.">
           <div class="card-preview-area">
             <div class="featured-badge"><i class="fas fa-star"></i></div>
             <img src="images/project-insiderjobs.png" alt="InsiderJobs Platform" class="featured-img" />
@@ -1455,13 +2019,10 @@
         </div>
 
         <!-- 2. FOREVER -->
-        <div class="featured-project-card" data-category="ecommerce"
-             data-title="FOREVER Fashion &amp; E-Commerce"
-             data-img="images/project-forever.png"
-             data-live="https://forever2-one.vercel.app/"
-             data-github="https://github.com/VedantWagh123/New_Ecommerce.git"
-             data-tag="E-Commerce"
-             data-desc="An enterprise e-commerce &amp; supply chain platform with multi-warehouse inventory and smart order routing.">
+        <div class="featured-project-card" data-category="ecommerce" data-title="FOREVER Fashion &amp; E-Commerce"
+          data-img="images/project-forever.png" data-live="https://forever2-one.vercel.app/"
+          data-github="https://github.com/VedantWagh123/New_Ecommerce.git" data-tag="E-Commerce"
+          data-desc="An enterprise e-commerce &amp; supply chain platform with multi-warehouse inventory and smart order routing.">
           <div class="card-preview-area">
             <div class="featured-badge"><i class="fas fa-star"></i></div>
             <img src="images/project-forever.png" alt="FOREVER E-Commerce" class="featured-img" />
@@ -1476,7 +2037,8 @@
               <span class="category-pill-tag green">E-Commerce</span>
             </div>
             <p class="card-desc">
-              An enterprise e-commerce &amp; supply chain platform with multi-warehouse inventory and smart order routing.
+              An enterprise e-commerce &amp; supply chain platform with multi-warehouse inventory and smart order
+              routing.
             </p>
             <div class="tech-tags-list">
               <span class="tech-badge"><i class="fab fa-react" style="color: #61dafb;"></i> React</span>
@@ -1500,12 +2062,10 @@
 
         <!-- 3. SkillSet India -->
         <div class="featured-project-card" data-category="ai fullstack"
-             data-title="SkillSet India Intelligence Platform"
-             data-img="images/project-skillset.png"
-             data-live="https://admin-insidersskillsetindia-lake.vercel.app/login"
-             data-github="https://github.com/VedantWagh123"
-             data-tag="GovTech / AI"
-             data-desc="A national AI-driven platform to bridge the skill demand-supply gap with district-level insights and training integration.">
+          data-title="SkillSet India Intelligence Platform" data-img="images/project-skillset.png"
+          data-live="https://admin-insidersskillsetindia-lake.vercel.app/login"
+          data-github="https://github.com/VedantWagh123" data-tag="GovTech / AI"
+          data-desc="A national AI-driven platform to bridge the skill demand-supply gap with district-level insights and training integration.">
           <div class="card-preview-area">
             <div class="featured-badge"><i class="fas fa-star"></i></div>
             <img src="images/project-skillset.png" alt="SkillSet India Platform" class="featured-img" />
@@ -1520,7 +2080,8 @@
               <span class="category-pill-tag blue">GovTech / AI</span>
             </div>
             <p class="card-desc">
-              A national AI-driven platform to bridge the skill demand-supply gap with district-level insights and training integration.
+              A national AI-driven platform to bridge the skill demand-supply gap with district-level insights and
+              training integration.
             </p>
             <div class="tech-tags-list">
               <span class="tech-badge"><i class="fab fa-react" style="color: #000000;"></i> Next.js</span>
@@ -1529,10 +2090,12 @@
               <span class="tech-badge"><i class="fas fa-sparkles" style="color: #3b82f6;"></i> Gemini AI</span>
             </div>
             <div class="card-actions-row">
-              <a href="https://admin-insidersskillsetindia-lake.vercel.app/login" target="_blank" class="btn-action primary">
+              <a href="https://admin-insidersskillsetindia-lake.vercel.app/login" target="_blank"
+                class="btn-action primary">
                 View Project <i class="fas fa-arrow-right"></i>
               </a>
-              <a href="https://admin-insidersskillsetindia-lake.vercel.app/login" target="_blank" class="btn-action secondary">
+              <a href="https://admin-insidersskillsetindia-lake.vercel.app/login" target="_blank"
+                class="btn-action secondary">
                 Live Demo <i class="fas fa-external-link-alt"></i>
               </a>
               <a href="https://github.com/VedantWagh123" target="_blank" class="btn-action secondary">
@@ -1548,7 +2111,10 @@
       <div class="projects-compact-grid" data-aos="fade-up" data-aos-delay="350">
 
         <!-- 4. PulseSound -->
-        <div class="compact-project-card" data-category="other" data-title="PulseSound Music" data-img="images/project-pulsesound.png" data-live="https://pulsesound-app.vercel.app" data-github="https://github.com/VedantWagh123/pulseSound.git" data-tag="Mobile App" data-desc="Offline music app with smart search, playlists, and audio customization.">
+        <div class="compact-project-card" data-category="other" data-title="PulseSound Music"
+          data-img="images/project-pulsesound.png" data-live="https://pulsesound-app.vercel.app"
+          data-github="https://github.com/VedantWagh123/pulseSound.git" data-tag="Mobile App"
+          data-desc="Offline music app with smart search, playlists, and audio customization.">
           <div class="compact-thumb-wrap">
             <img src="images/project-pulsesound.png" alt="PulseSound" class="compact-thumb" />
           </div>
@@ -1564,13 +2130,17 @@
               <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123/pulseSound.git" target="_blank" class="compact-arrow-btn" title="View PulseSound Repository">
+          <a href="https://github.com/VedantWagh123/pulseSound.git" target="_blank" class="compact-arrow-btn"
+            title="View PulseSound Repository">
             <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <!-- 5. Warehouse Management -->
-        <div class="compact-project-card" data-category="fullstack" data-title="Warehouse Management System" data-img="images/project-warehouse.png" data-live="https://warehouse-mgmt-system.vercel.app" data-github="https://github.com/VedantWagh123" data-tag="Full Stack" data-desc="Multi-city warehouse inventory and order management system.">
+        <div class="compact-project-card" data-category="fullstack" data-title="Warehouse Management System"
+          data-img="images/project-warehouse.png" data-live="https://warehouse-mgmt-system.vercel.app"
+          data-github="https://github.com/VedantWagh123" data-tag="Full Stack"
+          data-desc="Multi-city warehouse inventory and order management system.">
           <div class="compact-thumb-wrap">
             <img src="images/project-warehouse.png" alt="Warehouse Management" class="compact-thumb" />
           </div>
@@ -1586,13 +2156,17 @@
               <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn" title="View Warehouse Management">
+          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
+            title="View Warehouse Management">
             <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <!-- 6. AI Resume Analyzer -->
-        <div class="compact-project-card" data-category="ai" data-title="AI Resume Analyzer" data-img="images/project-resume.png" data-live="https://ai-resume-analyzer-web.streamlit.app" data-github="https://github.com/VedantWagh123" data-tag="AI / ML" data-desc="AI-powered resume parsing, skill extraction, and job matching.">
+        <div class="compact-project-card" data-category="ai" data-title="AI Resume Analyzer"
+          data-img="images/project-resume.png" data-live="https://ai-resume-analyzer-web.streamlit.app"
+          data-github="https://github.com/VedantWagh123" data-tag="AI / ML"
+          data-desc="AI-powered resume parsing, skill extraction, and job matching.">
           <div class="compact-thumb-wrap">
             <img src="images/project-resume.png" alt="AI Resume Analyzer" class="compact-thumb" />
           </div>
@@ -1608,13 +2182,17 @@
               <span class="tech-badge"><i class="fas fa-brain"></i> Gemini AI</span>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn" title="View AI Resume Analyzer">
+          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
+            title="View AI Resume Analyzer">
             <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <!-- 7. QuickStay Platform -->
-        <div class="compact-project-card extra-project" data-category="web fullstack" data-title="QuickStay Platform" data-img="images/project-quickstay.png" data-live="https://quickstay-booking.vercel.app" data-github="https://github.com/VedantWagh123" data-tag="Web Development" data-desc="Full-stack Airbnb-style property booking and hospitality management platform.">
+        <div class="compact-project-card extra-project" data-category="web fullstack" data-title="QuickStay Platform"
+          data-img="images/project-quickstay.png" data-live="https://quickstay-booking.vercel.app"
+          data-github="https://github.com/VedantWagh123" data-tag="Web Development"
+          data-desc="Full-stack Airbnb-style property booking and hospitality management platform.">
           <div class="compact-thumb-wrap">
             <img src="images/project-quickstay.png" alt="QuickStay Platform" class="compact-thumb" />
           </div>
@@ -1630,13 +2208,17 @@
               <span class="tech-badge"><i class="fas fa-leaf"></i> MongoDB</span>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn" title="View QuickStay Platform">
+          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
+            title="View QuickStay Platform">
             <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <!-- 8. CarRenter Fleet -->
-        <div class="compact-project-card extra-project" data-category="fullstack web" data-title="CarRenter Fleet" data-img="images/project-carrental.png" data-live="https://carrenter-web.vercel.app" data-github="https://github.com/VedantWagh123" data-tag="Full Stack" data-desc="Car rental system with fleet tracking, daily rates, and instant reservation.">
+        <div class="compact-project-card extra-project" data-category="fullstack web" data-title="CarRenter Fleet"
+          data-img="images/project-carrental.png" data-live="https://carrenter-web.vercel.app"
+          data-github="https://github.com/VedantWagh123" data-tag="Full Stack"
+          data-desc="Car rental system with fleet tracking, daily rates, and instant reservation.">
           <div class="compact-thumb-wrap">
             <img src="images/project-carrental.png" alt="CarRenter Fleet" class="compact-thumb" />
           </div>
@@ -1652,13 +2234,17 @@
               <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn" title="View CarRenter Fleet">
+          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
+            title="View CarRenter Fleet">
             <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <!-- 9. Prescripto Health -->
-        <div class="compact-project-card extra-project" data-category="web" data-title="Prescripto Health" data-img="images/project-prescripto.png" data-live="https://prescripto-medical.vercel.app" data-github="https://github.com/VedantWagh123" data-tag="Web Development" data-desc="Doctor appointment booking portal with specialist directory and schedule management.">
+        <div class="compact-project-card extra-project" data-category="web" data-title="Prescripto Health"
+          data-img="images/project-prescripto.png" data-live="https://prescripto-medical.vercel.app"
+          data-github="https://github.com/VedantWagh123" data-tag="Web Development"
+          data-desc="Doctor appointment booking portal with specialist directory and schedule management.">
           <div class="compact-thumb-wrap">
             <img src="images/project-prescripto.png" alt="Prescripto Health" class="compact-thumb" />
           </div>
@@ -1668,19 +2254,24 @@
               <h4 class="compact-title">Prescripto Health</h4>
               <span class="category-pill-tag blue">Web Development</span>
             </div>
-            <p class="compact-desc">Doctor appointment booking portal with specialist directory and schedule management.</p>
+            <p class="compact-desc">Doctor appointment booking portal with specialist directory and schedule management.
+            </p>
             <div class="compact-tech-list">
               <span class="tech-badge"><i class="fab fa-react"></i> React</span>
               <span class="tech-badge"><i class="fab fa-node-js"></i> Express.js</span>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn" title="View Prescripto Health">
+          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
+            title="View Prescripto Health">
             <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <!-- 10. GreenCart Grocery -->
-        <div class="compact-project-card extra-project" data-category="ecommerce" data-title="GreenCart Grocery" data-img="images/project-greencart.png" data-live="https://greencart-delivery.vercel.app" data-github="https://github.com/VedantWagh123" data-tag="E-Commerce" data-desc="Fresh grocery delivery e-commerce platform with real-time cart and payment gateway.">
+        <div class="compact-project-card extra-project" data-category="ecommerce" data-title="GreenCart Grocery"
+          data-img="images/project-greencart.png" data-live="https://greencart-delivery.vercel.app"
+          data-github="https://github.com/VedantWagh123" data-tag="E-Commerce"
+          data-desc="Fresh grocery delivery e-commerce platform with real-time cart and payment gateway.">
           <div class="compact-thumb-wrap">
             <img src="images/project-greencart.png" alt="GreenCart Grocery" class="compact-thumb" />
           </div>
@@ -1690,13 +2281,15 @@
               <h4 class="compact-title">GreenCart Grocery</h4>
               <span class="category-pill-tag green">E-Commerce</span>
             </div>
-            <p class="compact-desc">Fresh grocery delivery e-commerce platform with real-time cart and payment gateway.</p>
+            <p class="compact-desc">Fresh grocery delivery e-commerce platform with real-time cart and payment gateway.
+            </p>
             <div class="compact-tech-list">
               <span class="tech-badge"><i class="fab fa-react"></i> React</span>
               <span class="tech-badge"><i class="fab fa-stripe"></i> Stripe</span>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn" title="View GreenCart Grocery">
+          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
+            title="View GreenCart Grocery">
             <i class="fas fa-arrow-right"></i>
           </a>
         </div>
@@ -1706,7 +2299,8 @@
       <!-- View All Projects Button -->
       <div class="projects-view-all-wrap" data-aos="fade-up">
         <button class="btn-view-all-projects" id="toggleAllProjectsBtn">
-          <i class="fas fa-th-large"></i> <span id="toggleProjectsText">View All Projects (10+)</span> <i class="fas fa-arrow-right" id="toggleProjectsArrow"></i>
+          <i class="fas fa-th-large"></i> <span id="toggleProjectsText">View All Projects (10+)</span> <i
+            class="fas fa-arrow-right" id="toggleProjectsArrow"></i>
         </button>
       </div>
 
@@ -1718,7 +2312,8 @@
           </div>
           <div class="cta-banner-text">
             <h3 class="cta-banner-title">Have an Idea? Let's Build Something Amazing.</h3>
-            <p class="cta-banner-desc">Have a project in mind? Let's collaborate and turn your ideas into powerful digital solutions.</p>
+            <p class="cta-banner-desc">Have a project in mind? Let's collaborate and turn your ideas into powerful
+              digital solutions.</p>
           </div>
         </div>
         <div class="cta-banner-right">
@@ -1742,7 +2337,8 @@
       </h2>
       <div class="services-title-underline"></div>
       <p class="services-lead-desc">
-        Read genuine feedback and real experiences from founders, product teams, and collaborators across recent projects.
+        Read genuine feedback and real experiences from founders, product teams, and collaborators across recent
+        projects.
       </p>
     </div>
 
@@ -1758,7 +2354,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This isn't just a tool; it's a creative partner. The clean UI and seamless performance have revolutionized my workflow."</p>
+          <p class="testimonial-text">"This isn't just a tool; it's a creative partner. The clean UI and seamless
+            performance have revolutionized my workflow."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1770,7 +2367,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"The performance and features of this tool have exceeded my expectations. It's a game-changer for the gaming industry."</p>
+          <p class="testimonial-text">"The performance and features of this tool have exceeded my expectations. It's a
+            game-changer for the gaming industry."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1782,7 +2380,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"I'm blown away by the intuitive interface and seamless workflow. This tool has taken my design skills to the next level."</p>
+          <p class="testimonial-text">"I'm blown away by the intuitive interface and seamless workflow. This tool has
+            taken my design skills to the next level."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1794,7 +2393,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has opened up new creative possibilities for me. The clean UI and features are truly inspiring."</p>
+          <p class="testimonial-text">"This tool has opened up new creative possibilities for me. The clean UI and
+            features are truly inspiring."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1806,7 +2406,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"I've never seen a tool like this before. The performance, features, and UI are all top-notch. It's a must-have for any web developer."</p>
+          <p class="testimonial-text">"I've never seen a tool like this before. The performance, features, and UI are
+            all top-notch. It's a must-have for any web developer."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1818,7 +2419,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has streamlined my social media workflow and increased my productivity. The features and UI are amazing."</p>
+          <p class="testimonial-text">"This tool has streamlined my social media workflow and increased my productivity.
+            The features and UI are amazing."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1830,7 +2432,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"I'm impressed by the performance and features of this tool. It's a game-changer for the video editing industry."</p>
+          <p class="testimonial-text">"I'm impressed by the performance and features of this tool. It's a game-changer
+            for the video editing industry."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1842,7 +2445,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has taken my photography skills to the next level. The features and UI are truly amazing."</p>
+          <p class="testimonial-text">"This tool has taken my photography skills to the next level. The features and UI
+            are truly amazing."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1854,7 +2458,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"I've been using this tool for a few months now and I'm blown away by the results. It's a must-have for any content creator."</p>
+          <p class="testimonial-text">"I've been using this tool for a few months now and I'm blown away by the results.
+            It's a must-have for any content creator."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1866,7 +2471,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has helped me grow my business and reach new customers. I can't imagine running my business without it."</p>
+          <p class="testimonial-text">"This tool has helped me grow my business and reach new customers. I can't imagine
+            running my business without it."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1878,7 +2484,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has helped me with my studies and improved my grades. It's a must-have for any student."</p>
+          <p class="testimonial-text">"This tool has helped me with my studies and improved my grades. It's a must-have
+            for any student."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1890,7 +2497,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has made my teaching job easier and more efficient. I highly recommend it to all teachers."</p>
+          <p class="testimonial-text">"This tool has made my teaching job easier and more efficient. I highly recommend
+            it to all teachers."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1902,7 +2510,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has helped me with my medical practice and improved patient care. It's a must-have for any doctor."</p>
+          <p class="testimonial-text">"This tool has helped me with my medical practice and improved patient care. It's
+            a must-have for any doctor."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1914,7 +2523,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has helped me with my legal practice and improved client outcomes. It's a must-have for any lawyer."</p>
+          <p class="testimonial-text">"This tool has helped me with my legal practice and improved client outcomes. It's
+            a must-have for any lawyer."</p>
         </div>
 
         <div class="testimonial-card">
@@ -1926,7 +2536,8 @@
             </div>
           </div>
           <div class="star-rating" data-rating="5"></div>
-          <p class="testimonial-text">"This tool has helped me with my accounting practice and improved client satisfaction. It's a must-have for any accountant."</p>
+          <p class="testimonial-text">"This tool has helped me with my accounting practice and improved client
+            satisfaction. It's a must-have for any accountant."</p>
         </div>
       </div>
       <div class="carousel-controls">
@@ -1941,9 +2552,10 @@
         <div class="feedback-header">
           <div class="feedback-mini-badge"><i class="fas fa-star"></i> COMMUNITY FEEDBACK</div>
           <h2 class="feedback-title">Share Your <span class="title-highlight-gradient">Experience</span></h2>
-          <p class="feedback-subtitle">Your thoughts help me continuously elevate quality and craft higher standard software solutions.</p>
+          <p class="feedback-subtitle">Your thoughts help me continuously elevate quality and craft higher standard
+            software solutions.</p>
         </div>
-        
+
         <div class="feedback-form-container">
           <form class="feedback-form" id="feedbackForm">
             <div class="form-row">
@@ -1956,12 +2568,12 @@
                 <input type="email" id="feedbackEmail" name="email" required placeholder="john@example.com">
               </div>
             </div>
-            
+
             <div class="form-group">
               <label for="feedbackCompany">Company/Role</label>
               <input type="text" id="feedbackCompany" name="company" placeholder="CEO at Tech Corp">
             </div>
-            
+
             <div class="form-group">
               <label>Rate Your Experience *</label>
               <div class="star-rating-input" id="starRating">
@@ -1973,12 +2585,13 @@
               </div>
               <input type="hidden" id="ratingValue" name="rating" value="5" required>
             </div>
-            
+
             <div class="form-group">
               <label for="feedbackTestimonial">Your Testimonial *</label>
-              <textarea id="feedbackTestimonial" name="testimonial" rows="4" required placeholder="Share your experience working with me..."></textarea>
+              <textarea id="feedbackTestimonial" name="testimonial" rows="4" required
+                placeholder="Share your experience working with me..."></textarea>
             </div>
-            
+
             <div class="form-group checkbox-group">
               <label class="checkbox-label">
                 <input type="checkbox" id="permission" name="permission" required checked>
@@ -1986,13 +2599,13 @@
                 I grant permission to display this testimonial on the portfolio
               </label>
             </div>
-            
+
             <button type="submit" class="submit-btn">
               <span>Submit Testimonial</span>
               <i class="fas fa-paper-plane"></i>
             </button>
           </form>
-          
+
           <div class="success-message" id="successMessage">
             <i class="fas fa-check-circle"></i>
             <h3>Thank you for your feedback!</h3>
@@ -2015,7 +2628,8 @@
         </h2>
         <div class="services-title-underline"></div>
         <p class="services-lead-desc">
-          Have an exciting project idea, a job opportunity, or a technical inquiry? Send a message and let's create something extraordinary.
+          Have an exciting project idea, a job opportunity, or a technical inquiry? Send a message and let's create
+          something extraordinary.
         </p>
       </div>
 
@@ -2026,8 +2640,10 @@
             <i class="fas fa-map-marker-alt"></i>
           </div>
           <h3>Location</h3>
-          <p>Nagpur, Maharashtra, India<br><span style="font-size: 0.85rem; color: #10b981; font-weight: 600;">● Available for Global Remote Work</span></p>
-          <a href="https://www.google.com/maps/place/Nagpur" target="_blank" class="card-link">View On Maps <i class="fas fa-external-link-alt"></i></a>
+          <p>Nagpur, Maharashtra, India<br><span style="font-size: 0.85rem; color: #10b981; font-weight: 600;">●
+              Available for Global Remote Work</span></p>
+          <a href="https://www.google.com/maps/place/Nagpur" target="_blank" class="card-link">View On Maps <i
+              class="fas fa-external-link-alt"></i></a>
         </div>
         <div class="contact-card">
           <div class="card-icon">
@@ -2052,7 +2668,8 @@
         <div class="form-content">
           <h2>Send Us a Message</h2>
           <p>Fill out the form below and we'll get back to you within 24 hours.</p>
-          <form class="contact-form" id="contactForm" action="https://formsubmit.co/waghvedant28@gmail.com" method="POST">
+          <form class="contact-form" id="contactForm" action="https://formsubmit.co/waghvedant28@gmail.com"
+            method="POST">
             <!-- Simple & secure FormSubmit integration (no mailer needed) -->
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
@@ -2107,7 +2724,8 @@
         <div class="form-image">
           <div class="contact-showcase-card">
             <div class="contact-showcase-visual">
-              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="Software Development Setup" class="contact-showcase-img">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80"
+                alt="Software Development Setup" class="contact-showcase-img">
               <div class="contact-visual-overlay"></div>
               <div class="contact-showcase-badge">
                 <div class="badge-icon"><i class="fas fa-bolt"></i></div>
@@ -2143,13 +2761,9 @@
             <h3 class="map-title">Available for Global Remote Work & Collaborations</h3>
           </div>
           <div class="map-wrapper">
-            <iframe 
+            <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.504873778698!2d79.0582658148257!3d21.145952785923356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c0a5a3a3a3a3%3A0x3a3a3a3a3a3a3a3a!2sVasudev%20Nagar%2C%20Nagpur%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890"
-              width="100%" 
-              height="280" 
-              style="border:0; border-radius: 16px;" 
-              allowfullscreen="" 
-              loading="lazy">
+              width="100%" height="280" style="border:0; border-radius: 16px;" allowfullscreen="" loading="lazy">
             </iframe>
           </div>
         </div>
@@ -2178,16 +2792,18 @@
       <div class="wave wave-2"></div>
       <div class="wave wave-3"></div>
     </div>
-    
+
     <div class="footer-content">
       <div class="footer-top">
         <div class="footer-grid">
           <div class="footer-column footer-about" data-aos="fade-up" data-aos-delay="100">
             <div class="footer-logo">
-              <a href="#home" class="logo-link"><span class="logo-text" style="color: #0f172a; font-weight: 800; font-size: 1.8rem; text-decoration: none;">Vedant</span><span class="logo-dot" style="color: #2563eb; font-weight: 800; font-size: 1.8rem;">.</span></a>
+              <a href="#home" class="logo-link"><span class="logo-text"
+                  style="color: #0f172a; font-weight: 800; font-size: 1.8rem; text-decoration: none;">Vedant</span><span
+                  class="logo-dot" style="color: #2563eb; font-weight: 800; font-size: 1.8rem;">.</span></a>
             </div>
             <p class="footer-description">
-              Passionate web developer crafting digital experiences with creativity and innovation. 
+              Passionate web developer crafting digital experiences with creativity and innovation.
               Transforming ideas into powerful, user-friendly solutions.
             </p>
             <div class="footer-social">
@@ -2248,7 +2864,8 @@
             </div>
             <div class="newsletter">
               <p>Subscribe for latest updates & launch news</p>
-              <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+              <form class="newsletter-form"
+                onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
                 <input type="email" placeholder="Your email" required>
                 <button type="submit" aria-label="Subscribe">
                   <i class="fas fa-paper-plane"></i>
@@ -2261,7 +2878,9 @@
 
       <div class="footer-bottom">
         <div class="footer-bottom-content">
-          <p>&copy; <span id="currentYear">2026</span> Vedant Wagh. All rights reserved. Made with <i class="fas fa-heart" style="color: #06b6d4;"></i> and lots of <i class="fas fa-coffee" style="color: #6366f1;"></i></p>
+          <p>&copy; <span id="currentYear">2026</span> Vedant Wagh. All rights reserved. Made with <i
+              class="fas fa-heart" style="color: #06b6d4;"></i> and lots of <i class="fas fa-coffee"
+              style="color: #6366f1;"></i></p>
           <div class="footer-bottom-links">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>
@@ -2271,6 +2890,7 @@
       </div>
     </div>
   </footer>
+  </div>
 
   <!-- Floating Back to Top Button -->
   <button class="back-to-top" id="backToTop" aria-label="Back to Top">
@@ -2278,11 +2898,10 @@
   </button>
 
   <!-- JavaScript Files -->
-  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="script.js"></script>
-  
+
   <script>
     // Initialize AOS — Premium cubic-bezier easing, once:true for zero-replay performance
     if (window.AOS) {
@@ -2293,73 +2912,6 @@
         once: true,
         mirror: false,
         disable: false
-      });
-    }
-
-    // Particles.js Interactive Hero Background Configuration
-    if (window.particlesJS) {
-      particlesJS("particles-js", {
-        "particles": {
-          "number": {
-            "value": 45,
-            "density": {
-              "enable": true,
-              "value_area": 800
-            }
-          },
-          "color": {
-            "value": ["#4f46e5", "#0284c7", "#6366f1"]
-          },
-          "shape": {
-            "type": "circle",
-            "stroke": {
-              "width": 0,
-              "color": "#000000"
-            }
-          },
-          "opacity": {
-            "value": 0.35,
-            "random": true
-          },
-          "size": {
-            "value": 4,
-            "random": true
-          },
-          "line_linked": {
-            "enable": true,
-            "distance": 120,
-            "color": "#ffffff",
-            "opacity": 0.2,
-            "width": 1
-          },
-          "move": {
-            "enable": true,
-            "speed": 2,
-            "direction": "none",
-            "out_mode": "bounce"
-          }
-        },
-        "interactivity": {
-          "events": {
-            "onhover": {
-              "enable": true,
-              "mode": "grab"
-            },
-            "onclick": {
-              "enable": false
-            },
-            "resize": true
-          },
-          "modes": {
-            "grab": {
-              "distance": 140,
-              "line_linked": {
-                "opacity": 0.4
-              }
-            }
-          }
-        },
-        "retina_detect": true
       });
     }
   </script>
@@ -2412,4 +2964,5 @@
   </div>
 
 </body>
+
 </html>
