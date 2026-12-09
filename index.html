@@ -4,10 +4,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Vedant Wagh | Software Development Engineer &amp; Full-Stack Developer</title>
   <meta name="description"
-    content="Vedant - Web Designer & Developer. Crafting futuristic websites with animation, performance, and creativity." />
+    content="Vedant Wagh — Full-Stack Software Development Engineer from Nagpur, India. Building scalable web and mobile applications with React, Next.js, Node.js, Express, MongoDB, Docker, and AWS." />
+  <meta name="keywords"
+    content="Vedant Wagh, Software Development Engineer, Full-Stack Developer, React Developer, Next.js, Node.js, MongoDB, AWS, Web Developer Nagpur, Portfolio" />
+  <meta name="author" content="Vedant Wagh" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0b0c11" />
-  <title>Vedant | Web Designer</title>
+  <link rel="canonical" href="https://vedantwagh123.github.io/personalPortfolio/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vedant Wagh Portfolio" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://vedantwagh123.github.io/personalPortfolio/" />
+  <meta property="og:title" content="Vedant Wagh | Software Development Engineer &amp; Full-Stack Developer" />
+  <meta property="og:description"
+    content="Full-Stack Software Development Engineer building scalable web &amp; mobile apps with React, Next.js, Node.js, MongoDB, Docker, and AWS." />
+  <meta property="og:image" content="https://vedantwagh123.github.io/personalPortfolio/vedant-suit.png" />
+  <meta property="og:image:alt" content="Vedant Wagh - Software Development Engineer" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vedant Wagh | Software Development Engineer &amp; Full-Stack Developer" />
+  <meta name="twitter:description"
+    content="Full-Stack Software Development Engineer building scalable web &amp; mobile apps with React, Next.js, Node.js, MongoDB, Docker, and AWS." />
+  <meta name="twitter:image" content="https://vedantwagh123.github.io/personalPortfolio/vedant-suit.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vedantwagh123.github.io/personalPortfolio/#person",
+          "name": "Vedant Wagh",
+          "url": "https://vedantwagh123.github.io/personalPortfolio/",
+          "image": "https://vedantwagh123.github.io/personalPortfolio/vedant-suit.png",
+          "jobTitle": "Software Development Engineer",
+          "email": "mailto:waghvedant29@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Nagpur",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "GH Raisoni College of Engineering"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Hashebit Innovations"
+          },
+          "knowsAbout": [
+            "React",
+            "Next.js",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Redis",
+            "Docker",
+            "AWS",
+            "Full-Stack Web Development",
+            "Mobile App Development"
+          ],
+          "sameAs": [
+            "https://github.com/VedantWagh123",
+            "https://linkedin.com/in/vedant-wagh",
+            "https://instagram.com/vedant_wagh_79"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vedantwagh123.github.io/personalPortfolio/#website",
+          "url": "https://vedantwagh123.github.io/personalPortfolio/",
+          "name": "Vedant Wagh Portfolio",
+          "publisher": {
+            "@id": "https://vedantwagh123.github.io/personalPortfolio/#person"
+          }
+        }
+      ]
+    }
+  </script>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="style.css" />
@@ -71,13 +152,43 @@
         <span>Download CV</span>
       </a>
     </nav>
-    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to Dark Mode" aria-pressed="false" title="Toggle Dark Mode">
-      <span class="theme-toggle-track">
-        <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
-        <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
-        <span class="theme-toggle-thumb"></span>
-      </span>
-    </button>
+    <div class="theme-toggle-wrap" id="themeToggleWrap">
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to Dark Mode" aria-pressed="false" title="Toggle Dark Mode">
+        <span class="theme-toggle-track">
+          <svg class="theme-icon-svg theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.2v2.1M12 19.7v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"></path>
+          </svg>
+          <svg class="theme-icon-svg theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>
+          </svg>
+          <span class="theme-toggle-thumb">
+            <svg class="thumb-icon thumb-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <path d="M12 2.2v2.1M12 19.7v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"></path>
+            </svg>
+            <svg class="thumb-icon thumb-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="theme-nudge-pill" id="darkModeNudge" aria-label="Switch to Dark Mode experience">
+        <span class="theme-nudge-caret" aria-hidden="true"></span>
+        <span class="theme-nudge-spark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"></path>
+            <path d="M18.2 4.4v2.6M16.9 5.7h2.6" stroke-width="2"></path>
+          </svg>
+        </span>
+        <span class="theme-nudge-text">Click for <strong>Dark Mode</strong></span>
+        <span class="theme-nudge-chevron" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3.5L10.5 8L6 12.5"></path>
+          </svg>
+        </span>
+      </button>
+    </div>
     <div class="menu-icon" onclick="toggleMenu()" aria-label="Toggle Navigation">
       <span></span>
       <span></span>
@@ -215,7 +326,7 @@
       <div class="hero-right">
         <div class="hero-stage">
           <!-- Dark Studio Volumetric Spotlight & Arching Floor Lamp System -->
-          <div class="hero-lamp-system" id="heroLampSystem" data-lamp="on">
+          <div class="hero-lamp-system" id="heroLampSystem" data-lamp="off">
             <!-- Volumetric Warm Light Beam Behind Portrait (z-index: 2, Crisp Portrait Stays Unclouded) -->
             <svg class="hero-lamp-svg hero-lamp-beam-svg" viewBox="0 0 700 630" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
@@ -373,11 +484,24 @@
             </div>
 
             <!-- Interactive Studio Light ON / OFF Switch Pill -->
-            <button type="button" class="hero-lamp-toggle-btn" id="heroLampToggleBtn" aria-pressed="true"
+            <button type="button" class="hero-lamp-toggle-btn" id="heroLampToggleBtn" aria-pressed="false"
               title="Toggle Studio Lamp Light">
               <span class="lamp-btn-dot" aria-hidden="true"></span>
               <i class="fas fa-lightbulb lamp-btn-icon" aria-hidden="true"></i>
-              <span class="lamp-btn-label" id="heroLampToggleLabel">Light ON</span>
+              <span class="lamp-btn-label" id="heroLampToggleLabel">Light OFF</span>
+            </button>
+
+            <!-- Animated Hand Gesture Cue to Turn Studio Light ON -->
+            <button type="button" class="hero-lamp-hand-cue" id="heroLampHandCue" aria-label="Tap to turn on studio light">
+              <span class="lamp-hand-ripple" aria-hidden="true"></span>
+              <span class="lamp-hand-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 4.5C14 2.84 15.34 1.5 17 1.5C18.66 1.5 20 2.84 20 4.5V16.5L22.1 15.3C23.38 14.57 25.01 15.02 25.74 16.3L26.2 17.1L27.9 16.3C29.18 15.69 30.71 16.22 31.34 17.48L31.7 18.2C32.78 17.85 33.98 18.42 34.42 19.5C34.86 20.58 35 21.9 35 24.1C35 30.8 30.2 37.2 22.8 39.2C16.2 41 10.6 38.4 7.8 32.5L4.4 25.3C3.65 23.72 4.35 21.84 5.95 21.12C7.42 20.46 9.16 21.02 9.95 22.42L14 27.6V4.5Z"
+                    fill="#ffffff" stroke="#0a0a0f" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M17 7.5V14.5" stroke="#18181b" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
+                </svg>
+              </span>
+              <span class="lamp-hand-label">Tap to light ON</span>
             </button>
           </div>
 

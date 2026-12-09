@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vedantwagh123.github.io/personalPortfolio/sitemap.xml

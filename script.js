@@ -226,7 +226,8 @@ function initScrollspy() {
 
   let sectionBounds = [];
   function cacheSectionBounds() {
-    const splitSt = window.__heroAboutSplitState;
+    const isDarkMode = document.documentElement.getAttribute("data-theme") === "dark";
+    const splitSt = isDarkMode ? window.__heroAboutSplitState : null;
     const curY = window.pageYOffset || document.documentElement.scrollTop || 0;
     sectionBounds = sections.map(sec => {
       const id = sec.getAttribute("id");
@@ -3091,7 +3092,48 @@ function initThemeToggle() {
   btn.dataset.themeBound = "1";
   const root = document.documentElement;
   const thumb = btn.querySelector(".theme-toggle-thumb");
+  const wrap = document.getElementById("themeToggleWrap");
+  const nudge = document.getElementById("darkModeNudge");
   let isTransitioning = false;
+  let nudgeTimer = null;
+
+  function syncNudge(isDark) {
+    if (!nudge || !wrap) return;
+    if (nudgeTimer) {
+      clearTimeout(nudgeTimer);
+      nudgeTimer = null;
+    }
+    const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (isDark || y > 120) {
+      nudge.classList.remove("nudge-visible");
+      wrap.classList.remove("nudge-active");
+    } else {
+      nudgeTimer = setTimeout(() => {
+        const curY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (root.getAttribute("data-theme") !== "dark" && curY <= 120) {
+          nudge.classList.add("nudge-visible");
+          wrap.classList.add("nudge-active");
+        }
+      }, 420);
+    }
+  }
+
+  let lastNudgeScrollHidden = false;
+  window.addEventListener("scroll", () => {
+    if (!nudge || !wrap || root.getAttribute("data-theme") === "dark") return;
+    const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    const shouldHide = y > 120;
+    if (shouldHide !== lastNudgeScrollHidden) {
+      lastNudgeScrollHidden = shouldHide;
+      if (shouldHide) {
+        nudge.classList.remove("nudge-visible");
+        wrap.classList.remove("nudge-active");
+      } else {
+        nudge.classList.add("nudge-visible");
+        wrap.classList.add("nudge-active");
+      }
+    }
+  }, { passive: true });
 
   function applyThemeState(isDark) {
     if (isDark) {
@@ -3103,6 +3145,7 @@ function initThemeToggle() {
     }
     btn.setAttribute("aria-pressed", isDark ? "true" : "false");
     btn.setAttribute("aria-label", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+    syncNudge(isDark);
     try {
       localStorage.setItem("vedant-theme", isDark ? "dark" : "light");
     } catch (e) { }
@@ -3111,6 +3154,10 @@ function initThemeToggle() {
 
   // Sync UI state with early-loaded attribute
   applyThemeState(root.getAttribute("data-theme") === "dark");
+
+  if (nudge) {
+    nudge.addEventListener("click", () => btn.click());
+  }
 
   btn.addEventListener("click", (e) => {
     if (isTransitioning) return;
@@ -3125,8 +3172,8 @@ function initThemeToggle() {
     );
 
     if (thumb && typeof thumb.animate === "function") {
-      const fromX = nextDark ? "0px" : "26px";
-      const toX = nextDark ? "26px" : "0px";
+      const fromX = nextDark ? "0px" : "28px";
+      const toX = nextDark ? "28px" : "0px";
       thumb.animate(
         [{ transform: `translateX(${fromX})` }, { transform: `translateX(${toX})` }],
         { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
@@ -3152,7 +3199,7 @@ function initThemeToggle() {
               ]
             },
             {
-              duration: 460,
+              duration: 500,
               easing: "cubic-bezier(0.22, 1, 0.36, 1)",
               pseudoElement: "::view-transition-new(root)"
             }
@@ -3164,7 +3211,9 @@ function initThemeToggle() {
             root.classList.remove("vt-active");
             window.__themeVtActive = false;
             isTransitioning = false;
-            window.dispatchEvent(new CustomEvent("vedantThemeSettled", { detail: { isDark: nextDark } }));
+            requestAnimationFrame(() => {
+              window.dispatchEvent(new CustomEvent("vedantThemeSettled", { detail: { isDark: nextDark } }));
+            });
           });
         });
     } else {
@@ -3174,6 +3223,7 @@ function initThemeToggle() {
       setTimeout(() => {
         root.classList.remove("theme-transitioning");
         isTransitioning = false;
+        window.dispatchEvent(new CustomEvent("vedantThemeSettled", { detail: { isDark: nextDark } }));
       }, 450);
     }
   });
@@ -3633,6 +3683,7 @@ function initHeroStageSmoothMotion() {
   const lampSvgEl = heroStage.querySelector(".hero-lamp-fixture-svg") || heroStage.querySelector(".hero-lamp-svg");
   const lampToggleBtn = document.getElementById("heroLampToggleBtn");
   const lampToggleLabel = document.getElementById("heroLampToggleLabel");
+  const lampHandCue = document.getElementById("heroLampHandCue");
   const lampHeadHitbox = document.getElementById("heroLampHeadHitbox");
   const lampPullCord = document.getElementById("heroLampPullCord");
   const lampArmPath = document.getElementById("heroLampArmPath");
@@ -3653,14 +3704,11 @@ function initHeroStageSmoothMotion() {
   const podiumTopSpotGrad = document.getElementById("podiumTopSpotlightGrad");
   const personWarmRim = document.getElementById("heroPersonWarmRim");
 
-  let lampIsOn = true;
-  try {
-    lampIsOn = localStorage.getItem("vedant-lamp") !== "off";
-  } catch (e) { }
-  let targetLamp = lampIsOn ? 1 : 0;
-  let lampIntensity = lampIsOn ? 0.12 : 0;
-  let animPower = lampIsOn ? 0.12 : 0;
-  let animFrom = animPower;
+  let lampIsOn = false;
+  let targetLamp = 0;
+  let lampIntensity = 0;
+  let animPower = 0;
+  let animFrom = 0;
   let animStartTs = performance.now();
   let animDuration = 1550;
   let lastBeamApplied = -1;
@@ -3895,10 +3943,16 @@ function initHeroStageSmoothMotion() {
   }
 
   syncLampUiState();
+  if (!lampIsOn) {
+    if (lampBeamGroup) lampBeamGroup.style.opacity = "0";
+    if (lampBulbMouth) lampBulbMouth.style.opacity = "0.08";
+    if (podiumGlowLayer) podiumGlowLayer.style.opacity = "0";
+  }
   updateLampGeometry(curLampX, curLampY, curLampRot, 0, 0);
 
   if (lampToggleBtn) lampToggleBtn.addEventListener("click", toggleStudioLamp);
   if (lampPullCord) lampPullCord.addEventListener("click", toggleStudioLamp);
+  if (lampHandCue) lampHandCue.addEventListener("click", () => { if (!lampIsOn) toggleStudioLamp(); });
 
   // Smooth Flexible Lamp Dome Pointer Dragging (Click toggles ON/OFF, Drag aims freely anywhere)
   if (lampHeadHitbox) {
@@ -4578,7 +4632,46 @@ function initHeroAboutSplitMerge() {
   let servicesReleaseY = 2765;
   let servicesRevealY = 1865;
 
+  const isDarkMode = () => document.documentElement.getAttribute("data-theme") === "dark";
+
+  function clearLightModeRunwayState() {
+    if (animRaf) {
+      cancelAnimationFrame(animRaf);
+      animRaf = null;
+    }
+    if (servicesSettleTimer) {
+      clearTimeout(servicesSettleTimer);
+      servicesSettleTimer = null;
+    }
+    wasMerged = false;
+    window.__heroSplitMerged = false;
+    servicesCardsActive = false;
+    window.__heroAboutSplitState = null;
+
+    pinStage.style.removeProperty("--hero-sticky-top");
+    aboutPinStage.style.removeProperty("--about-merge-pull");
+    aboutPinStage.classList.remove("about-split-hidden");
+    aboutPinStage.style.visibility = "";
+    aboutSection.classList.add("is-revealed", "section-visible");
+    if (postSpacer) postSpacer.style.removeProperty("--about-post-spacer");
+    if (servicesSpacer) servicesSpacer.style.removeProperty("--services-post-spacer");
+    if (servicesSection) {
+      servicesSection.classList.remove("services-cards-entered", "services-cards-settled");
+    }
+    curtains.style.visibility = "hidden";
+    curtains.style.opacity = "0";
+    applyAboutInnerY(0);
+    applyServicesInnerY(0);
+  }
+
   function recalcLayout() {
+    if (!isDarkMode()) {
+      clearLightModeRunwayState();
+      if (typeof window.__refreshScrollspyBounds === "function") {
+        window.__refreshScrollspyBounds();
+      }
+      return;
+    }
     const vh = window.innerHeight || 900;
     const pinH = Math.max(vh, pinStage.offsetHeight || vh);
     const stickyTop = Math.min(0, vh - pinH);
@@ -4782,6 +4875,13 @@ function initHeroAboutSplitMerge() {
   }
 
   function handleScrollOrSync(instant) {
+    if (!isDarkMode()) {
+      if (animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = null;
+      }
+      return;
+    }
     const y = window.pageYOffset || document.documentElement.scrollTop || 0;
     const nextTargetP = splitDist > 0 ? Math.max(0, Math.min(1, (y - splitStartY) / splitDist)) : 1;
     const nextInnerY = preAboutScroll > 0
@@ -4832,8 +4932,20 @@ function initHeroAboutSplitMerge() {
     handleScrollOrSync(true);
   }, { passive: true });
 
+  window.addEventListener("vedantThemeChanged", (e) => {
+    if (!(e && e.detail && e.detail.isDark)) {
+      clearLightModeRunwayState();
+    }
+  });
+
+  window.addEventListener("vedantThemeSettled", () => {
+    recalcLayout();
+    handleScrollOrSync(true);
+  });
+
   if ("ResizeObserver" in window) {
     const ro = new ResizeObserver(() => {
+      if (window.__themeVtActive || !isDarkMode()) return;
       recalcLayout();
       handleScrollOrSync(true);
     });
