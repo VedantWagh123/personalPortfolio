@@ -1801,11 +1801,26 @@
         <!-- LEFT COLUMN: Developer Workspace Image + Dark Stats Bar + Project CTA Card -->
         <div class="services-left-col">
 
-          <!-- Developer Workspace Card -->
+          <!-- Developer Workspace Video Card -->
           <div class="services-workspace-card">
-            <img src="images/services-developer.png"
-              alt="Developer Workspace - 6+ Service Areas, 100% Client Focus, Modern Tech Stack, Scalable Solutions"
-              class="services-workspace-img" width="974" height="752" loading="eager" decoding="async" />
+            <video
+              id="servicesWorkspaceVideo"
+              class="services-workspace-img services-workspace-video"
+              poster="images/services-developer.png"
+              width="736"
+              height="414"
+              autoplay
+              loop
+              muted
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              disablepictureinpicture
+              disableremoteplayback
+              controlslist="nodownload nofullscreen noremoteplayback"
+              aria-label="Developer Workspace - 6+ Service Areas, 100% Client Focus, Modern Tech Stack, Scalable Solutions">
+              <source src="images/services-workspace.mp4" type="video/mp4" />
+            </video>
           </div>
 
           <!-- Dark Mode Monochrome Stats Row (hidden in Light Mode) -->
@@ -2025,430 +2040,221 @@
   <!-- ============================================================ -->
 
   <!-- ============================================================ -->
+  <div class="projects-runway-wrap" id="projectsRunwayWrap">
+  <div class="projects-pin-stage" id="projectsPinStage">
   <section class="projects-section-exact" id="projects">
-    <div class="projects-container-exact">
+    <!-- Top 2-Column Hero-Style Project Showcase Split (Exact Reference Copy) -->
+    <div class="projects-hero-split" id="projectsHeroSplit">
+      <canvas class="projects-wave-canvas" id="projectsWaveCanvas" aria-hidden="true"></canvas>
 
-      <!-- Top Pill Badge -->
-      <div class="projects-pill-badge" data-aos="fade-up">
-        <i class="fas fa-layer-group"></i> MY WORK / SELECTED PROJECTS
-      </div>
-
-      <!-- Main Title -->
-      <h2 class="projects-main-title" data-aos="fade-up" data-aos-delay="100">
-        Building Digital Products That <span class="projects-highlight-gradient">Make an Impact.</span>
-      </h2>
-
-      <!-- Subtitle -->
-      <p class="projects-subtitle-text" data-aos="fade-up" data-aos-delay="150">
-        Explore my projects, from full-stack web applications and intelligent AI solutions to scalable software
-        platforms.
-      </p>
-
-      <!-- Stats Bar (4 Metrics) -->
-      <div class="projects-stats-bar" data-aos="fade-up" data-aos-delay="200">
-        <div class="project-stat-item">
-          <div class="stat-icon-box"><i class="fas fa-code"></i></div>
-          <div class="stat-info">
-            <div class="stat-num" data-count="10">0</div>
-            <div class="stat-lbl">Projects Built</div>
-          </div>
+      <!-- Top Architectural 3D Transparent Projects Section Heading -->
+      <header class="projects-section-heading-wrap" id="projectsSectionHeader" aria-label="Projects Section Heading">
+        <div class="projects-3d-stage">
+          <span class="projects-3d-ghost" aria-hidden="true">PORTFOLIO WORK</span>
+          <h2 class="projects-3d-headline">
+            <span class="proj-3d-solid">Featured</span>
+            <span class="proj-3d-glass" data-text="Projects">Projects</span>
+          </h2>
         </div>
-        <div class="project-stat-item">
-          <div class="stat-icon-box"><i class="fas fa-star"></i></div>
-          <div class="stat-info">
-            <div class="stat-num" data-count="95">0%</div>
-            <div class="stat-lbl">Client Satisfaction</div>
-          </div>
-        </div>
-        <div class="project-stat-item">
-          <div class="stat-icon-box"><i class="fas fa-user-tie"></i></div>
-          <div class="stat-info">
-            <div class="stat-num" data-count="1">0</div>
-            <div class="stat-lbl">Years Experience</div>
-          </div>
-        </div>
-        <div class="project-stat-item">
-          <div class="stat-icon-box"><i class="fas fa-cubes"></i></div>
-          <div class="stat-info">
-            <div class="stat-num" data-count="6">0</div>
-            <div class="stat-lbl">Technologies &amp; Tools</div>
-          </div>
-        </div>
-      </div>
+        <div class="projects-3d-underline" aria-hidden="true"></div>
+      </header>
 
-      <!-- Category Filter Tabs -->
-      <div class="projects-filter-nav" data-aos="fade-up" data-aos-delay="250">
-        <button class="filter-pill active" data-filter="all">
-          <i class="fas fa-th-large"></i> All Projects (10+)
-        </button>
-        <button class="filter-pill" data-filter="fullstack">
-          <i class="fas fa-code"></i> Full Stack
-        </button>
-        <button class="filter-pill" data-filter="web">
-          <i class="fas fa-laptop-code"></i> Web Development
-        </button>
-        <button class="filter-pill" data-filter="ai">
-          <i class="fas fa-robot"></i> AI &amp; Machine Learning
-        </button>
-        <button class="filter-pill" data-filter="ecommerce">
-          <i class="fas fa-shopping-cart"></i> E-Commerce
-        </button>
-        <button class="filter-pill" data-filter="other">
-          <i class="fas fa-cube"></i> Other Solutions
-        </button>
-      </div>
+      <div class="projects-split-inner">
 
-      <!-- Top 3 Large Featured Projects Grid (Row 1) -->
-      <div class="projects-featured-grid" data-aos="fade-up" data-aos-delay="300">
+        <!-- LEFT COLUMN: Badge, Dynamic Per-Project Heading, Role, Description, Tech Tiles, CTAs, 3-Stat Bar -->
+        <div class="projects-left-col" id="projectsLeftCol" data-aos="fade-right">
+          <div class="projects-pill-badge">
+            <i class="fas fa-layer-group" aria-hidden="true"></i>
+            <span id="projectsBadgeText">E-Commerce &bull; Featured Build</span>
+          </div>
 
-        <!-- 1. InsiderJobs -->
-        <div class="featured-project-card" data-category="fullstack web" data-title="InsiderJobs Platform"
-          data-img="images/project-insiderjobs.png" data-live="https://job-portal-insiders.vercel.app/"
-          data-github="https://github.com/VedantWagh123/jobportal.git" data-tag="Full Stack"
-          data-desc="A centralized job portal with AI-powered resume analysis, smart job matching, and skill development.">
-          <div class="card-preview-area">
-            <div class="featured-badge"><i class="fas fa-star"></i></div>
-            <img src="images/project-insiderjobs.png" alt="InsiderJobs Platform" class="featured-img" />
-            <div class="card-hover-preview-overlay">
-              <span class="hover-preview-pill"><i class="fas fa-expand"></i> Click to Open Preview</span>
+          <h2 class="projects-main-title projects-split-title" id="projectsLeftTitle">
+            <span class="proj-title-strong">FOREVER</span><br><span class="proj-title-accent">Smart Fashion.</span>
+          </h2>
+
+          <div class="projects-split-role" aria-live="polite">
+            <span id="projectsTypedRole">Multi-Role Marketplace &amp; Visual AI</span><span class="projects-role-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="projects-subtitle-text projects-split-desc" id="projectsLeftDesc">
+            Fashion-only marketplace uniting Customer, Seller, Admin &amp; Delivery apps with CLIP + Qdrant visual search and NLP shopping.
+          </p>
+
+          <!-- 5 Square Dark Glass Tech / Stack Tiles -->
+          <div class="projects-tech-tiles" aria-label="Core project technologies">
+            <button type="button" class="proj-tech-tile" data-slide-target="0" title="React &amp; Next.js">
+              <i class="fab fa-react" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="proj-tech-tile" data-slide-target="1" title="Node.js &amp; JavaScript">
+              <i class="fab fa-node-js" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="proj-tech-tile" data-slide-target="1" title="MongoDB &amp; Vector DB">
+              <i class="fas fa-leaf" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="proj-tech-tile" data-slide-target="2" title="Python &amp; ML">
+              <i class="fab fa-python" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="proj-tech-tile" data-slide-target="3" title="AI &amp; Mobile Apps">
+              <i class="fas fa-brain" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- 2 Action Buttons -->
+          <div class="projects-split-cta">
+            <button type="button" class="proj-cta-primary" id="exploreProjectsBtn">
+              <span>View Projects</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <a href="#contact" class="proj-cta-secondary">
+              <i class="far fa-envelope" aria-hidden="true"></i>
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <!-- 3-Column Inline Stats Bar with Vertical Dividers -->
+          <div class="projects-split-stats">
+            <div class="proj-split-stat">
+              <div class="proj-split-stat-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+              <div class="proj-split-stat-text">
+                <strong class="stat-num" data-count="10">10+</strong>
+                <span>Projects</span>
+              </div>
             </div>
-          </div>
-          <div class="card-body">
-            <div class="card-header-row">
-              <div class="card-type-icon blue"><i class="fas fa-briefcase"></i></div>
-              <h3 class="card-title">InsiderJobs</h3>
-              <span class="category-pill-tag blue">Full Stack</span>
+            <div class="proj-split-divider" aria-hidden="true"></div>
+            <div class="proj-split-stat">
+              <div class="proj-split-stat-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+              <div class="proj-split-stat-text">
+                <strong class="stat-num" data-count="1">1+</strong>
+                <span>Years Building</span>
+              </div>
             </div>
-            <p class="card-desc">
-              A centralized job portal with AI-powered resume analysis, smart job matching, and skill development.
-            </p>
-            <div class="tech-tags-list">
-              <span class="tech-badge"><i class="fab fa-react" style="color: #61dafb;"></i> React</span>
-              <span class="tech-badge"><i class="fab fa-node-js" style="color: #68a063;"></i> Node.js</span>
-              <span class="tech-badge"><i class="fas fa-leaf" style="color: #47a248;"></i> MongoDB</span>
-              <span class="tech-badge"><i class="fas fa-sparkles" style="color: #3b82f6;"></i> Gemini AI</span>
-            </div>
-            <div class="card-actions-row">
-              <a href="https://job-portal-insiders.vercel.app/" target="_blank" class="btn-action primary">
-                View Project <i class="fas fa-arrow-right"></i>
-              </a>
-              <a href="https://job-portal-insiders.vercel.app/" target="_blank" class="btn-action secondary">
-                Live Demo <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/VedantWagh123/jobportal.git" target="_blank" class="btn-action secondary">
-                <i class="fab fa-github"></i> GitHub
-              </a>
+            <div class="proj-split-divider" aria-hidden="true"></div>
+            <div class="proj-split-stat">
+              <div class="proj-split-stat-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+              <div class="proj-split-stat-text">
+                <strong>Full Stack</strong>
+                <span>Web &bull; AI &bull; Cloud</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. FOREVER -->
-        <div class="featured-project-card" data-category="ecommerce" data-title="FOREVER Fashion &amp; E-Commerce"
-          data-img="images/project-forever.png" data-live="https://forever2-one.vercel.app/"
-          data-github="https://github.com/VedantWagh123/New_Ecommerce.git" data-tag="E-Commerce"
-          data-desc="An enterprise e-commerce &amp; supply chain platform with multi-warehouse inventory and smart order routing.">
-          <div class="card-preview-area">
-            <div class="featured-badge"><i class="fas fa-star"></i></div>
-            <img src="images/project-forever.png" alt="FOREVER E-Commerce" class="featured-img" />
-            <div class="card-hover-preview-overlay">
-              <span class="hover-preview-pill"><i class="fas fa-expand"></i> Click to Open Preview</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-header-row">
-              <div class="card-type-icon purple"><i class="fas fa-shopping-cart"></i></div>
-              <h3 class="card-title">FOREVER</h3>
-              <span class="category-pill-tag green">E-Commerce</span>
-            </div>
-            <p class="card-desc">
-              An enterprise e-commerce &amp; supply chain platform with multi-warehouse inventory and smart order
-              routing.
-            </p>
-            <div class="tech-tags-list">
-              <span class="tech-badge"><i class="fab fa-react" style="color: #61dafb;"></i> React</span>
-              <span class="tech-badge"><i class="fab fa-node-js" style="color: #68a063;"></i> Node.js</span>
-              <span class="tech-badge"><i class="fas fa-leaf" style="color: #47a248;"></i> MongoDB</span>
-              <span class="tech-badge"><i class="fas fa-database" style="color: #dc2626;"></i> Redis</span>
-            </div>
-            <div class="card-actions-row">
-              <a href="https://forever2-one.vercel.app/" target="_blank" class="btn-action primary">
-                View Project <i class="fas fa-arrow-right"></i>
-              </a>
-              <a href="https://forever2-one.vercel.app/" target="_blank" class="btn-action secondary">
-                Live Demo <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/VedantWagh123/New_Ecommerce.git" target="_blank" class="btn-action secondary">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
+        <!-- RIGHT COLUMN: 3D Perspective Luminous Glass Featured Project Showcase Card -->
+        <div class="projects-right-col" data-aos="fade-left" data-aos-delay="120">
+          <div class="project-showcase-stage" id="projectShowcaseStage">
+            <div class="project-showcase-card" id="projectShowcaseCard" data-construct="idle">
+              <!-- Progressive UI Construction: Stage 1 Clean Rectangular Card Perimeter Trace (0->1.4s), then Stage 2 Inner UI Build (1.5->4.8s) -->
+              <svg class="showcase-construct-svg" id="showcaseConstructSvg" viewBox="0 0 1000 580" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="showcaseBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                    <stop offset="35%" stop-color="#c4b5fd" stop-opacity="0.9" />
+                    <stop offset="70%" stop-color="#7dd3fc" stop-opacity="0.86" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.96" />
+                  </linearGradient>
+                  <linearGradient id="showcaseCometGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                    <stop offset="55%" stop-color="#e0e7ff" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.88" />
+                  </linearGradient>
+                  <filter id="showcaseTraceGlow" x="-6%" y="-6%" width="112%" height="112%">
+                    <feGaussianBlur stdDeviation="2.8" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <rect class="sc-svg-halo" id="scSvgHalo" x="2" y="2" width="996" height="576" rx="30" ry="30" pathLength="1" />
+                <rect class="sc-svg-perimeter" id="scSvgPerimeter" x="2" y="2" width="996" height="576" rx="30" ry="30" pathLength="1" />
+                <rect class="sc-svg-comet" id="scSvgComet" x="2" y="2" width="996" height="576" rx="30" ry="30" pathLength="1" />
+              </svg>
+              <div class="showcase-construct-sweep" aria-hidden="true"></div>
+              <div class="project-showcase-topbar">
+                <span class="showcase-featured-pill">
+                  <i class="fas fa-star" aria-hidden="true"></i>
+                  <span>Featured Project</span>
+                </span>
+                <div class="showcase-nav-arrows">
+                  <button type="button" class="showcase-arrow-btn" id="showcasePrevBtn" aria-label="Previous project">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="showcase-arrow-btn" id="showcaseNextBtn" aria-label="Next project">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
 
-        <!-- 3. SkillSet India -->
-        <div class="featured-project-card" data-category="ai fullstack"
-          data-title="SkillSet India Intelligence Platform" data-img="images/project-skillset.png"
-          data-live="https://admin-insidersskillsetindia-lake.vercel.app/login"
-          data-github="https://github.com/VedantWagh123" data-tag="GovTech / AI"
-          data-desc="A national AI-driven platform to bridge the skill demand-supply gap with district-level insights and training integration.">
-          <div class="card-preview-area">
-            <div class="featured-badge"><i class="fas fa-star"></i></div>
-            <img src="images/project-skillset.png" alt="SkillSet India Platform" class="featured-img" />
-            <div class="card-hover-preview-overlay">
-              <span class="hover-preview-pill"><i class="fas fa-expand"></i> Click to Open Preview</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-header-row">
-              <div class="card-type-icon cyan"><i class="fas fa-layer-group"></i></div>
-              <h3 class="card-title">SkillSet India</h3>
-              <span class="category-pill-tag blue">GovTech / AI</span>
-            </div>
-            <p class="card-desc">
-              A national AI-driven platform to bridge the skill demand-supply gap with district-level insights and
-              training integration.
-            </p>
-            <div class="tech-tags-list">
-              <span class="tech-badge"><i class="fab fa-react" style="color: #000000;"></i> Next.js</span>
-              <span class="tech-badge"><i class="fab fa-python" style="color: #3776ab;"></i> Python</span>
-              <span class="tech-badge"><i class="fas fa-leaf" style="color: #47a248;"></i> MongoDB</span>
-              <span class="tech-badge"><i class="fas fa-sparkles" style="color: #3b82f6;"></i> Gemini AI</span>
-            </div>
-            <div class="card-actions-row">
-              <a href="https://admin-insidersskillsetindia-lake.vercel.app/login" target="_blank"
-                class="btn-action primary">
-                View Project <i class="fas fa-arrow-right"></i>
-              </a>
-              <a href="https://admin-insidersskillsetindia-lake.vercel.app/login" target="_blank"
-                class="btn-action secondary">
-                Live Demo <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/VedantWagh123" target="_blank" class="btn-action secondary">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
+              <div class="project-showcase-viewport" id="projectShowcaseViewport">
+                <div class="project-showcase-slide is-active" id="projectShowcaseSlide">
+                  <div class="showcase-info-col">
+                    <div class="showcase-title-row">
+                      <div class="showcase-app-icon" id="showcaseIconBox">
+                        <i class="fas fa-shopping-cart" id="showcaseIconEl" aria-hidden="true"></i>
+                      </div>
+                      <h3 class="showcase-project-title" id="showcaseTitle">FOREVER E-Commerce</h3>
+                    </div>
+                    <p class="showcase-project-desc" id="showcaseDesc">
+                      Fashion-only marketplace with Customer, Seller, Admin &amp; Delivery (Wishmaster) apps, featuring AI Visual Search &amp; Smart Shopping.
+                    </p>
+                    <div class="showcase-highlights-grid" id="showcaseHighlights">
+                      <div class="showcase-chip"><i class="far fa-image"></i><span>Visual Search (CLIP + Qdrant)</span></div>
+                      <div class="showcase-chip"><i class="fas fa-sparkles"></i><span>AI Shopping (NLP)</span></div>
+                      <div class="showcase-chip"><i class="fas fa-layer-group"></i><span>Multi-Role Marketplace</span></div>
+                      <div class="showcase-chip"><i class="fas fa-route"></i><span>Warehouse &amp; Hub Routing</span></div>
+                    </div>
+                    <div class="showcase-cta-row">
+                      <a href="https://forever2-one.vercel.app/" target="_blank" rel="noopener noreferrer"
+                        class="showcase-btn-primary" id="showcaseLiveLink">
+                        <span>View Project</span>
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://github.com/VedantWagh123/New_Ecommerce.git" target="_blank" rel="noopener noreferrer"
+                        class="showcase-btn-secondary showcase-btn-icon" id="showcaseGithubLink" aria-label="View Source on GitHub" title="View Source on GitHub">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
 
-      </div>
+                  <div class="showcase-mockup-col" id="showcaseMockupTrigger" aria-label="Featured website preview">
+                    <div class="showcase-device-rig">
+                      <div class="showcase-laptop-frame">
+                        <div class="showcase-laptop-bezel">
+                          <span class="laptop-cam-dot" aria-hidden="true"></span>
+                          <img src="images/project-forever.png" alt="FOREVER E-Commerce Preview"
+                            class="showcase-laptop-img" id="showcaseLaptopImg" />
+                        </div>
+                        <div class="showcase-laptop-base" aria-hidden="true"></div>
+                      </div>
+                      <div class="showcase-phone-frame">
+                        <div class="showcase-phone-notch" aria-hidden="true"></div>
+                        <img src="images/project-forever.png" alt="FOREVER Mobile Preview"
+                          class="showcase-phone-img" id="showcasePhoneImg" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-      <!-- Remaining Projects Grid (Row 2 & 3: Compact / Horizontal Cards) -->
-      <div class="projects-compact-grid" data-aos="fade-up" data-aos-delay="350">
-
-        <!-- 4. PulseSound -->
-        <div class="compact-project-card" data-category="other" data-title="PulseSound Music"
-          data-img="images/project-pulsesound.png" data-live="https://pulsesound-app.vercel.app"
-          data-github="https://github.com/VedantWagh123/pulseSound.git" data-tag="Mobile App"
-          data-desc="Offline music app with smart search, playlists, and audio customization.">
-          <div class="compact-thumb-wrap">
-            <img src="images/project-pulsesound.png" alt="PulseSound" class="compact-thumb" />
-          </div>
-          <div class="compact-body">
-            <div class="compact-top-row">
-              <div class="compact-icon pink"><i class="fas fa-music"></i></div>
-              <h4 class="compact-title">PulseSound</h4>
-              <span class="category-pill-tag purple">Mobile App</span>
-            </div>
-            <p class="compact-desc">Offline music app with smart search, playlists, and audio customization.</p>
-            <div class="compact-tech-list">
-              <span class="tech-badge"><i class="fab fa-react"></i> React Native</span>
-              <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
+              <div class="showcase-bottom-bar">
+                <div class="showcase-dots" id="showcaseDots" role="tablist" aria-label="Featured projects">
+                  <button type="button" class="showcase-dot active" data-slide="0" aria-label="Show FOREVER E-Commerce" aria-selected="true"></button>
+                  <button type="button" class="showcase-dot" data-slide="1" aria-label="Show InsiderJobs" aria-selected="false"></button>
+                  <button type="button" class="showcase-dot" data-slide="2" aria-label="Show SkillSet India" aria-selected="false"></button>
+                  <button type="button" class="showcase-dot" data-slide="3" aria-label="Show PulseSound Music" aria-selected="false"></button>
+                </div>
+              </div>
             </div>
           </div>
-          <a href="https://github.com/VedantWagh123/pulseSound.git" target="_blank" class="compact-arrow-btn"
-            title="View PulseSound Repository">
-            <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <!-- 5. Warehouse Management -->
-        <div class="compact-project-card" data-category="fullstack" data-title="Warehouse Management System"
-          data-img="images/project-warehouse.png" data-live="https://warehouse-mgmt-system.vercel.app"
-          data-github="https://github.com/VedantWagh123" data-tag="Full Stack"
-          data-desc="Multi-city warehouse inventory and order management system.">
-          <div class="compact-thumb-wrap">
-            <img src="images/project-warehouse.png" alt="Warehouse Management" class="compact-thumb" />
-          </div>
-          <div class="compact-body">
-            <div class="compact-top-row">
-              <div class="compact-icon blue"><i class="fas fa-boxes"></i></div>
-              <h4 class="compact-title">Warehouse Management</h4>
-              <span class="category-pill-tag blue">Full Stack</span>
-            </div>
-            <p class="compact-desc">Multi-city warehouse inventory and order management system.</p>
-            <div class="compact-tech-list">
-              <span class="tech-badge"><i class="fab fa-react"></i> React</span>
-              <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
-            </div>
-          </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
-            title="View Warehouse Management">
-            <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <!-- 6. AI Resume Analyzer -->
-        <div class="compact-project-card" data-category="ai" data-title="AI Resume Analyzer"
-          data-img="images/project-resume.png" data-live="https://ai-resume-analyzer-web.streamlit.app"
-          data-github="https://github.com/VedantWagh123" data-tag="AI / ML"
-          data-desc="AI-powered resume parsing, skill extraction, and job matching.">
-          <div class="compact-thumb-wrap">
-            <img src="images/project-resume.png" alt="AI Resume Analyzer" class="compact-thumb" />
-          </div>
-          <div class="compact-body">
-            <div class="compact-top-row">
-              <div class="compact-icon violet"><i class="fas fa-file-alt"></i></div>
-              <h4 class="compact-title">AI Resume Analyzer</h4>
-              <span class="category-pill-tag purple">AI / ML</span>
-            </div>
-            <p class="compact-desc">AI-powered resume parsing, skill extraction, and job matching.</p>
-            <div class="compact-tech-list">
-              <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
-              <span class="tech-badge"><i class="fas fa-brain"></i> Gemini AI</span>
-            </div>
-          </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
-            title="View AI Resume Analyzer">
-            <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <!-- 7. QuickStay Platform -->
-        <div class="compact-project-card extra-project" data-category="web fullstack" data-title="QuickStay Platform"
-          data-img="images/project-quickstay.png" data-live="https://quickstay-booking.vercel.app"
-          data-github="https://github.com/VedantWagh123" data-tag="Web Development"
-          data-desc="Full-stack Airbnb-style property booking and hospitality management platform.">
-          <div class="compact-thumb-wrap">
-            <img src="images/project-quickstay.png" alt="QuickStay Platform" class="compact-thumb" />
-          </div>
-          <div class="compact-body">
-            <div class="compact-top-row">
-              <div class="compact-icon orange"><i class="fas fa-hotel"></i></div>
-              <h4 class="compact-title">QuickStay Platform</h4>
-              <span class="category-pill-tag orange">Web Development</span>
-            </div>
-            <p class="compact-desc">Full-stack Airbnb-style property booking and hospitality management platform.</p>
-            <div class="compact-tech-list">
-              <span class="tech-badge"><i class="fab fa-react"></i> React</span>
-              <span class="tech-badge"><i class="fas fa-leaf"></i> MongoDB</span>
-            </div>
-          </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
-            title="View QuickStay Platform">
-            <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <!-- 8. CarRenter Fleet -->
-        <div class="compact-project-card extra-project" data-category="fullstack web" data-title="CarRenter Fleet"
-          data-img="images/project-carrental.png" data-live="https://carrenter-web.vercel.app"
-          data-github="https://github.com/VedantWagh123" data-tag="Full Stack"
-          data-desc="Car rental system with fleet tracking, daily rates, and instant reservation.">
-          <div class="compact-thumb-wrap">
-            <img src="images/project-carrental.png" alt="CarRenter Fleet" class="compact-thumb" />
-          </div>
-          <div class="compact-body">
-            <div class="compact-top-row">
-              <div class="compact-icon teal"><i class="fas fa-car"></i></div>
-              <h4 class="compact-title">CarRenter Fleet</h4>
-              <span class="category-pill-tag green">Full Stack</span>
-            </div>
-            <p class="compact-desc">Car rental system with fleet tracking, daily rates, and instant reservation.</p>
-            <div class="compact-tech-list">
-              <span class="tech-badge"><i class="fab fa-react"></i> React</span>
-              <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
-            </div>
-          </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
-            title="View CarRenter Fleet">
-            <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <!-- 9. Prescripto Health -->
-        <div class="compact-project-card extra-project" data-category="web" data-title="Prescripto Health"
-          data-img="images/project-prescripto.png" data-live="https://prescripto-medical.vercel.app"
-          data-github="https://github.com/VedantWagh123" data-tag="Web Development"
-          data-desc="Doctor appointment booking portal with specialist directory and schedule management.">
-          <div class="compact-thumb-wrap">
-            <img src="images/project-prescripto.png" alt="Prescripto Health" class="compact-thumb" />
-          </div>
-          <div class="compact-body">
-            <div class="compact-top-row">
-              <div class="compact-icon indigo"><i class="fas fa-user-md"></i></div>
-              <h4 class="compact-title">Prescripto Health</h4>
-              <span class="category-pill-tag blue">Web Development</span>
-            </div>
-            <p class="compact-desc">Doctor appointment booking portal with specialist directory and schedule management.
-            </p>
-            <div class="compact-tech-list">
-              <span class="tech-badge"><i class="fab fa-react"></i> React</span>
-              <span class="tech-badge"><i class="fab fa-node-js"></i> Express.js</span>
-            </div>
-          </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
-            title="View Prescripto Health">
-            <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <!-- 10. GreenCart Grocery -->
-        <div class="compact-project-card extra-project" data-category="ecommerce" data-title="GreenCart Grocery"
-          data-img="images/project-greencart.png" data-live="https://greencart-delivery.vercel.app"
-          data-github="https://github.com/VedantWagh123" data-tag="E-Commerce"
-          data-desc="Fresh grocery delivery e-commerce platform with real-time cart and payment gateway.">
-          <div class="compact-thumb-wrap">
-            <img src="images/project-greencart.png" alt="GreenCart Grocery" class="compact-thumb" />
-          </div>
-          <div class="compact-body">
-            <div class="compact-top-row">
-              <div class="compact-icon emerald"><i class="fas fa-shopping-basket"></i></div>
-              <h4 class="compact-title">GreenCart Grocery</h4>
-              <span class="category-pill-tag green">E-Commerce</span>
-            </div>
-            <p class="compact-desc">Fresh grocery delivery e-commerce platform with real-time cart and payment gateway.
-            </p>
-            <div class="compact-tech-list">
-              <span class="tech-badge"><i class="fab fa-react"></i> React</span>
-              <span class="tech-badge"><i class="fab fa-stripe"></i> Stripe</span>
-            </div>
-          </div>
-          <a href="https://github.com/VedantWagh123" target="_blank" class="compact-arrow-btn"
-            title="View GreenCart Grocery">
-            <i class="fas fa-arrow-right"></i>
-          </a>
         </div>
 
       </div>
-
-      <!-- View All Projects Button -->
-      <div class="projects-view-all-wrap" data-aos="fade-up">
-        <button class="btn-view-all-projects" id="toggleAllProjectsBtn">
-          <i class="fas fa-th-large"></i> <span id="toggleProjectsText">View All Projects (10+)</span> <i
-            class="fas fa-arrow-right" id="toggleProjectsArrow"></i>
-        </button>
-      </div>
-
-      <!-- Bottom Collaboration CTA Banner -->
-      <div class="projects-cta-banner-exact" data-aos="fade-up">
-        <div class="cta-banner-left">
-          <div class="cta-banner-rocket">
-            <i class="fas fa-rocket"></i>
-          </div>
-          <div class="cta-banner-text">
-            <h3 class="cta-banner-title">Have an Idea? Let's Build Something Amazing.</h3>
-            <p class="cta-banner-desc">Have a project in mind? Let's collaborate and turn your ideas into powerful
-              digital solutions.</p>
-          </div>
-        </div>
-        <div class="cta-banner-right">
-          <a href="#contact" class="btn-cta-work">
-            Let's Work Together <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-
     </div>
+
   </section>
+  </div>
+  <div class="projects-post-spacer" id="projectsPostSpacer" aria-hidden="true"></div>
+  </div>
 
   <!-- ============================================================ -->
   <!-- 5. TESTIMONIALS SECTION -->
@@ -3027,17 +2833,28 @@
   <script src="script.js"></script>
 
   <script>
-    // Initialize AOS — Premium cubic-bezier easing, once:true for zero-replay performance
-    if (window.AOS) {
-      AOS.init({
-        offset: 50,
-        duration: 800,
-        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        once: true,
-        mirror: false,
-        disable: false
-      });
-    }
+    // IntersectionObserver-driven AOS compatibility layer: preserves identical aos.css reveals with zero scroll layout polling
+    (function initZeroReflowAOS() {
+      const els = Array.from(document.querySelectorAll('[data-aos]'));
+      document.body.setAttribute('data-aos-easing', 'cubic-bezier(0.16, 1, 0.3, 1)');
+      document.body.setAttribute('data-aos-duration', '800');
+      document.body.setAttribute('data-aos-delay', '0');
+      els.forEach((el) => el.classList.add('aos-init'));
+      if ('IntersectionObserver' in window) {
+        const aosIo = new IntersectionObserver((entries, obs) => {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('aos-animate');
+              obs.unobserve(entries[i].target);
+            }
+          }
+        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.01 });
+        els.forEach((el) => aosIo.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('aos-animate'));
+      }
+      window.AOS = { init: function () { }, refresh: function () { }, refreshHard: function () { } };
+    })();
   </script>
 
   <!-- Floating Interactive Side-Preview Window (Direct Image Box, Dynamic Float, Borderless) -->
