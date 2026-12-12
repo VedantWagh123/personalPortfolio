@@ -4652,14 +4652,10 @@ section,
   background-size: 250% auto !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  animation: none !important;
+  animation: logoGradientShine 5s ease-in-out infinite alternate !important;
   filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.18)) !important;
   transition: filter 0.35s ease, transform 0.35s ease !important;
   display: inline-block !important;
-}
-
-.logo a:hover .logo-text {
-  animation: logoGradientShine 2.4s ease-in-out infinite alternate !important;
 }
 
 @keyframes logoGradientShine {
@@ -4681,8 +4677,7 @@ section,
   margin-left: 2px !important;
   animation: logoDotGlow 2.5s ease-in-out infinite alternate !important;
   transition: transform 0.35s ease !important;
-  transform: translate3d(0, 0, 0);
-  will-change: transform, opacity !important;
+  transform: translateZ(0);
 }
 
 @keyframes logoDotGlow {
@@ -5213,7 +5208,6 @@ body.hero-left-dragging * {
   border-radius: 2px !important;
   position: absolute !important;
   top: 5px !important;
-  will-change: transform, opacity !important;
   animation: mouseScroll 1.6s infinite !important;
 }
 
@@ -7232,16 +7226,17 @@ body.hero-left-dragging * {
 /* Headphone Equalizer Glow Beat */
 .anim-headphone-beat {
   animation: headphoneBeat 1.2s ease-in-out infinite alternate !important;
-  will-change: opacity;
 }
 
 @keyframes headphoneBeat {
   0% {
-    opacity: 0.48;
+    opacity: 0.5;
+    fill: #38bdf8;
   }
 
   100% {
     opacity: 1;
+    fill: #818cf8;
   }
 }
 
@@ -8107,9 +8102,9 @@ body.hero-left-dragging * {
   border-radius: 50% !important;
   background: #38bdf8 !important;
   box-shadow: 0 0 10px rgba(37, 99, 235, 0.8), 0 0 18px rgba(16, 185, 129, 0.5) !important;
-  transform: translate3d(-50%, 0, 0) translateY(-50%) scale(0);
+  transform: translate(-50%, -50%) scale(0);
   opacity: 0;
-  will-change: opacity, transform !important;
+  will-change: top, opacity, transform !important;
 }
 
 /* Top Start Node gentle activation */
@@ -12432,9 +12427,9 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb {
 
 /* Navbar True-Black Dark Mode */
 [data-theme="dark"] .main-nav.scrolled {
-  background: rgba(5, 6, 10, 0.92) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgba(0, 0, 0, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8) !important;
 }
@@ -13804,7 +13799,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb {
 }
 
 [data-theme="dark"] .hero-lamp-fixture-svg {
-  z-index: 4 !important;
+  z-index: 7 !important;
 }
 
 [data-theme="dark"] .hero-lamp-beam-group,
@@ -14203,8 +14198,6 @@ body.hero-lamp-dragging * {
   background: #000000 !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
-  will-change: transform !important;
-  contain: layout style !important;
 }
 
 [data-theme="dark"] .about-pin-stage {
@@ -14217,42 +14210,11 @@ body.hero-lamp-dragging * {
   margin-top: var(--about-merge-pull, 0px) !important;
   overflow: hidden !important;
   background: #050505 !important;
-  transform: translate3d(0, 0, 0) !important;
-  will-change: transform !important;
-  backface-visibility: hidden !important;
-  -webkit-backface-visibility: hidden !important;
-  contain: layout paint style !important;
 }
 
 [data-theme="dark"] .about-pin-stage.about-split-hidden {
   opacity: 0 !important;
   pointer-events: none !important;
-}
-
-[data-theme="dark"] .hero-pin-stage.stage-idle .mouse-dot,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-glasses-code,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-face-glow,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-face-chin-glow,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-chest-glow,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-screen-spill,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-screen-beams,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-desk-glow,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-imac-rim-glow,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-apple-shine,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-headphone-beat,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-dev-body,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-finger,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-finger-thumb,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-key-glow-l,
-[data-theme="dark"] .about-pin-stage.stage-idle .anim-key-glow-r,
-[data-theme="dark"] .about-pin-stage.stage-idle .about-bg-beam,
-[data-theme="dark"] .about-pin-stage.stage-idle .about-doodle-rays,
-[data-theme="dark"] .about-pin-stage.stage-idle .about-note-card,
-[data-theme="dark"] .about-pin-stage.stage-idle .bg-glyph,
-[data-theme="dark"] .services-pin-stage.stage-idle .srv-tw-cursor,
-[data-theme="dark"] .projects-pin-stage.stage-idle .projects-role-cursor,
-[data-theme="dark"] .projects-pin-stage.stage-idle .proj-title-accent {
-  animation-play-state: paused !important;
 }
 
 [data-theme="dark"] .about-post-spacer {
@@ -14294,12 +14256,7 @@ body.hero-lamp-dragging * {
   height: 100vh !important;
   overflow: hidden !important;
   background: #000000 !important;
-  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.56) !important;
-  transform: translate3d(0, 0, 0) !important;
-  will-change: transform !important;
-  backface-visibility: hidden !important;
-  -webkit-backface-visibility: hidden !important;
-  contain: layout paint style !important;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.72) !important;
 }
 
 [data-theme="dark"] .projects-pin-stage {
@@ -14311,16 +14268,11 @@ body.hero-lamp-dragging * {
   height: 100vh !important;
   overflow: hidden !important;
   background: #000000 !important;
-  transform: translate3d(0, 0, 0) !important;
-  will-change: transform !important;
-  backface-visibility: hidden !important;
-  -webkit-backface-visibility: hidden !important;
-  contain: layout paint style !important;
 }
 
 [data-theme="dark"] .services-post-spacer {
   width: 100% !important;
-  height: var(--services-post-spacer, 420px) !important;
+  height: var(--services-post-spacer, 860px) !important;
   pointer-events: none !important;
   visibility: hidden !important;
 }
@@ -15197,7 +15149,6 @@ body.hero-lamp-dragging * {
   color: #cbd5e1 !important;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.92) !important;
   contain: layout style !important;
-  min-height: 2.9em !important;
 }
 
 @media (min-width: 1181px) {
@@ -15257,24 +15208,19 @@ body.hero-lamp-dragging * {
   vertical-align: -0.1em !important;
   background: rgba(244, 244, 245, 0.88) !important;
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.45) !important;
-  will-change: opacity !important;
-  animation: srvCaretBlink 0.95s ease-in-out infinite !important;
+  animation: srvCaretBlink 0.95s steps(2, start) infinite !important;
 }
 
 @keyframes srvCaretBlink {
 
   0%,
-  42% {
+  49% {
     opacity: 1;
   }
 
   50%,
-  92% {
-    opacity: 0;
-  }
-
   100% {
-    opacity: 1;
+    opacity: 0;
   }
 }
 
@@ -15667,24 +15613,19 @@ body.hero-lamp-dragging * {
   display: inline-block !important;
   margin-left: 2px !important;
   font-weight: 400 !important;
-  will-change: opacity !important;
-  animation: projRoleBlink 0.9s ease-in-out infinite !important;
+  animation: projRoleBlink 0.9s steps(1, end) infinite !important;
 }
 
 @keyframes projRoleBlink {
 
   0%,
-  42% {
+  49% {
     opacity: 1;
   }
 
   50%,
-  92% {
-    opacity: 0;
-  }
-
   100% {
-    opacity: 1;
+    opacity: 0;
   }
 }
 
@@ -15723,7 +15664,7 @@ body.hero-lamp-dragging * {
   justify-content: center !important;
   font-size: 1.22rem !important;
   cursor: pointer !important;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.55s ease, background 0.55s ease, color 0.55s ease, box-shadow 0.55s ease !important;
 }
 
 .proj-tech-tile:hover {
@@ -15739,12 +15680,109 @@ body.hero-lamp-dragging * {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-[data-theme="dark"] #projects .proj-tech-tile:hover,
-[data-theme="dark"] #projects .proj-tech-tile.is-active {
+[data-theme="dark"] #projects .projects-tech-tiles:not(.is-colorized) .proj-tech-tile:hover,
+[data-theme="dark"] #projects .projects-tech-tiles:not(.is-colorized) .proj-tech-tile.is-active {
   background: rgba(255, 255, 255, 0.13) !important;
   border-color: rgba(255, 255, 255, 0.44) !important;
   color: #ffffff !important;
   box-shadow: 0 0 18px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Sequential smooth colorization once the Projects showcase construction animation completes */
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(1) { transition-delay: 0s !important; }
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(2) { transition-delay: 0.08s !important; }
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(3) { transition-delay: 0.16s !important; }
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(4) { transition-delay: 0.24s !important; }
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(5) { transition-delay: 0.32s !important; }
+
+/* Light mode colorful tiles after construction */
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(1) {
+  color: #0284c7 !important;
+  border-color: rgba(2, 132, 199, 0.38) !important;
+  background: rgba(14, 165, 233, 0.1) !important;
+}
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(2) {
+  color: #16a34a !important;
+  border-color: rgba(22, 163, 74, 0.38) !important;
+  background: rgba(34, 197, 94, 0.1) !important;
+}
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(3) {
+  color: #059669 !important;
+  border-color: rgba(5, 150, 105, 0.38) !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+}
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(4) {
+  color: #2563eb !important;
+  border-color: rgba(37, 99, 235, 0.38) !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(4) i::before {
+  background: linear-gradient(135deg, #2563eb 0%, #2563eb 48%, #d97706 54%, #f59e0b 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+#projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(5) {
+  color: #9333ea !important;
+  border-color: rgba(147, 51, 234, 0.38) !important;
+  background: rgba(168, 85, 247, 0.1) !important;
+}
+
+/* Dark mode luminous brand colors after construction completes */
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(1) {
+  color: #38bdf8 !important;
+  border-color: rgba(56, 189, 248, 0.44) !important;
+  background: rgba(56, 189, 248, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.25), 0 0 18px rgba(56, 189, 248, 0.18) !important;
+}
+
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(2) {
+  color: #4ade80 !important;
+  border-color: rgba(74, 222, 128, 0.44) !important;
+  background: rgba(74, 222, 128, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(134, 239, 172, 0.25), 0 0 18px rgba(74, 222, 128, 0.18) !important;
+}
+
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(3) {
+  color: #34d399 !important;
+  border-color: rgba(52, 211, 153, 0.44) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.25), 0 0 18px rgba(16, 185, 129, 0.18) !important;
+}
+
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(4) {
+  color: #60a5fa !important;
+  border-color: rgba(96, 165, 250, 0.46) !important;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.13) 0%, rgba(250, 204, 21, 0.11) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.28), 0 0 18px rgba(96, 165, 250, 0.2) !important;
+}
+
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(4) i::before {
+  background: linear-gradient(135deg, #60a5fa 0%, #60a5fa 48%, #facc15 54%, #fde047 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(5) {
+  color: #e879f9 !important;
+  border-color: rgba(217, 70, 239, 0.46) !important;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.14) 0%, rgba(236, 72, 153, 0.12) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(240, 171, 252, 0.28), 0 0 18px rgba(192, 132, 252, 0.22) !important;
+}
+
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:nth-child(5) i::before {
+  background: linear-gradient(135deg, #c084fc 0%, #e879f9 55%, #f472b6 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile:hover,
+[data-theme="dark"] #projects .projects-tech-tiles.is-colorized .proj-tech-tile.is-active {
+  filter: brightness(1.18) saturate(1.15) !important;
+  border-width: 1px !important;
+  transform: translateY(-3px) !important;
 }
 
 /* Left Column 2 CTA Pills */
@@ -17018,25 +17056,32 @@ html:not([data-theme="dark"]) .sc-svg-comet {
 
 /* ===================================================================== */
 /* ADAPTIVE SCROLL & LOW-END DEVICE COMPOSITOR OPTIMIZATIONS             */
-/* Note: Static capability class avoids UpdateLayoutTree during scroll.  */
 /* ===================================================================== */
 .hero-section,
 .about-section,
 .services-section-exact,
-.projects-section-exact {
-  contain: layout style !important;
-}
-
+.projects-section-exact,
 .testimonial-section,
 .contact-hub-section,
 .advanced-footer {
   contain: layout paint style !important;
 }
 
-/* Lighter GPU rasterization on low-tier / integrated-GPU devices (set once at load) */
+/* Pause CSS/SVG animations on sections scrolled outside viewport */
+.perf-section-paused *,
+.perf-section-paused *::before,
+.perf-section-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Skip expensive live backdrop blur readbacks during active wheel/touch scrolling & on weak GPUs */
+html.perf-is-scrolling .main-nav.scrolled,
 html.perf-adaptive-lite .main-nav.scrolled,
+html.perf-is-scrolling [data-theme="dark"] .main-nav.scrolled,
 html.perf-adaptive-lite [data-theme="dark"] .main-nav.scrolled,
+html.perf-is-scrolling [data-theme="dark"] #projects .project-showcase-card,
 html.perf-adaptive-lite [data-theme="dark"] #projects .project-showcase-card,
+html.perf-is-scrolling [data-theme="dark"] #services .services-pill-badge,
 html.perf-adaptive-lite [data-theme="dark"] #services .services-pill-badge {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -17050,10 +17095,4 @@ html.perf-adaptive-lite .about-image::before {
 html.perf-adaptive-lite [data-theme="dark"] #projects .projects-split-title .proj-title-accent,
 html.perf-adaptive-lite [data-theme="dark"] #projects .proj-3d-glass {
   filter: none !important;
-}
-
-/* Keep navbar clean without forcing 100vw GPU blur on Light Mode nearly-opaque header */
-.main-nav {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }

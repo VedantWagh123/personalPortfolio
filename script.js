@@ -3935,6 +3935,7 @@ function initHeroStageSmoothMotion() {
   const lampArmPath = document.getElementById("heroLampArmPath");
   const lampArmHighlight = document.getElementById("heroLampArmHighlight");
   const lampBeamGroup = document.getElementById("heroLampBeamGroup");
+  const lampBeamPivot = document.getElementById("heroLampBeamPivot");
   const lampBulbMouth = document.getElementById("heroLampBulbMouth");
   const lampAmbientHalo = document.getElementById("heroLampAmbientHalo");
   const lampFeatherPoly = document.getElementById("heroLampFeatherPoly");
@@ -3979,16 +3980,17 @@ function initHeroStageSmoothMotion() {
   let downClientY = 0;
   let dragMovedDistance = 0;
   let lastGeomKey = "";
+  let lastBeamEndY = -1;
 
-  // Build 16 pure white floating dust motes strictly inside the spotlight cone
+  // Build 16 pure white floating dust motes strictly inside the local spotlight cone
   const lampMotes = [];
   if (lampMotesLayer) {
     const svgNs = "http://www.w3.org/2000/svg";
     for (let i = 0; i < 16; i++) {
       const t = 0.14 + (i / 15) * 0.78;
       const u = ((i * 0.6180339887) % 1) * 1.46 - 0.73;
-      const cxBase = 414 + (316 - 414) * t + u * (16 + 114 * t);
-      const cyBase = 54 + (556 - 54) * t;
+      const cxBase = u * (16 + 114 * t);
+      const cyBase = 24 + 480 * t;
       const r = 0.9 + (i % 4) * 0.38;
       const circle = document.createElementNS(svgNs, "circle");
       circle.setAttribute("cx", cxBase.toFixed(1));
@@ -4040,8 +4042,12 @@ function initHeroStageSmoothMotion() {
     const neckX = cx + 42 * sinR;
     const neckY = cy - 42 * cosR;
 
+    const headTf = `translate(${cx.toFixed(2)}, ${cy.toFixed(2)}) rotate(${deg.toFixed(2)})`;
     if (lampHeadHitbox) {
-      lampHeadHitbox.setAttribute("transform", `translate(${cx.toFixed(2)}, ${cy.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+      lampHeadHitbox.setAttribute("transform", headTf);
+    }
+    if (lampBeamPivot) {
+      lampBeamPivot.setAttribute("transform", headTf);
     }
 
     // Flexible cubic Bezier gooseneck from fixed stem top (644, 214) to swivel neck
@@ -4063,92 +4069,26 @@ function initHeroStageSmoothMotion() {
       lampPullCord.setAttribute("transform", `translate(${cordX.toFixed(2)}, ${cordY.toFixed(2)}) rotate(${cordSwingDeg.toFixed(2)})`);
     }
 
-    // Dome mouth world vertices (mouth center (0, 16), left (-42, 16), right (42, 16))
+    // Spotlight forward unit ray: (-sinR, cosR) projected down to floor plane (~578) inside unified pivot frame
     const mCx = cx - 16 * sinR;
     const mCy = cy + 16 * cosR;
-    const mLx = cx - 42 * cosR - 16 * sinR;
-    const mLy = cy - 42 * sinR + 16 * cosR;
-    const mRx = cx + 42 * cosR - 16 * sinR;
-    const mRy = cy + 42 * sinR + 16 * cosR;
-
-    const mInnerLx = cx - 32 * cosR - 16 * sinR;
-    const mInnerLy = cy - 32 * sinR + 16 * cosR;
-    const mInnerRx = cx + 32 * cosR - 16 * sinR;
-    const mInnerRy = cy + 32 * sinR + 16 * cosR;
-
-    // Spotlight forward unit ray: (-sinR, cosR) projected down to floor plane (~574)
-    const dirX = -sinR;
     const dirY = Math.max(0.45, cosR);
-    const beamLen = Math.max(250, 574 - mCy) / dirY;
-    const hitX = mCx + dirX * beamLen;
-    const hitY = mCy + dirY * beamLen;
+    const beamLen = Math.max(260, Math.min(720, (578 - mCy) / dirY));
+    const endY = 16 + beamLen;
+    const hitX = mCx - sinR * beamLen;
 
-    const perpX = cosR;
-    const perpY = sinR;
-    const outerHalfW = 192;
-    const coreHalfW = 118;
-
-    const oLx = (hitX - perpX * outerHalfW).toFixed(1);
-    const oLy = (hitY - perpY * outerHalfW * 0.25).toFixed(1);
-    const oRx = (hitX + perpX * outerHalfW).toFixed(1);
-    const oRy = (hitY + perpY * outerHalfW * 0.25).toFixed(1);
-
-    const cLx = (hitX - perpX * coreHalfW).toFixed(1);
-    const cLy = (hitY - perpY * coreHalfW * 0.25).toFixed(1);
-    const cRx = (hitX + perpX * coreHalfW).toFixed(1);
-    const cRy = (hitY + perpY * coreHalfW * 0.25).toFixed(1);
-
-    const s1Lx = (hitX - perpX * 64).toFixed(1);
-    const s1Rx = (hitX + perpX * 48).toFixed(1);
-    const s2Lx = (hitX - perpX * 26).toFixed(1);
-    const s2Rx = (hitX + perpX * 92).toFixed(1);
-
-    const outerPts = `${mLx.toFixed(1)},${mLy.toFixed(1)} ${mRx.toFixed(1)},${mRy.toFixed(1)} ${oRx},${oRy} ${oLx},${oLy}`;
-    const corePts = `${mInnerLx.toFixed(1)},${mInnerLy.toFixed(1)} ${mInnerRx.toFixed(1)},${mInnerRy.toFixed(1)} ${cRx},${cRy} ${cLx},${cLy}`;
-
-    if (lampFeatherPoly) lampFeatherPoly.setAttribute("points", outerPts);
-    if (lampBeamOuterPoly) lampBeamOuterPoly.setAttribute("points", outerPts);
-    if (lampBeamCorePoly) lampBeamCorePoly.setAttribute("points", corePts);
-    if (lampShaft1) lampShaft1.setAttribute("points", `${(mInnerLx + 10 * cosR).toFixed(1)},${mInnerLy.toFixed(1)} ${(mCx + 14 * cosR).toFixed(1)},${mCy.toFixed(1)} ${s1Rx},${oRy} ${s1Lx},${oLy}`);
-    if (lampShaft2) lampShaft2.setAttribute("points", `${(mCx - 6 * cosR).toFixed(1)},${mCy.toFixed(1)} ${(mInnerRx - 6 * cosR).toFixed(1)},${mInnerRy.toFixed(1)} ${s2Rx},${oRy} ${s2Lx},${oLy}`);
-
-    if (lampAmbientHalo) {
-      lampAmbientHalo.setAttribute("cx", mCx.toFixed(1));
-      lampAmbientHalo.setAttribute("cy", mCy.toFixed(1));
-      lampAmbientHalo.setAttribute("transform", `rotate(${deg.toFixed(1)} ${mCx.toFixed(1)} ${mCy.toFixed(1)})`);
-    }
-
-    if (lampBeamOuterGrad) {
-      lampBeamOuterGrad.setAttribute("x1", mCx.toFixed(1));
-      lampBeamOuterGrad.setAttribute("y1", mCy.toFixed(1));
-      lampBeamOuterGrad.setAttribute("x2", hitX.toFixed(1));
-      lampBeamOuterGrad.setAttribute("y2", hitY.toFixed(1));
-    }
-    if (lampBeamCoreGrad) {
-      lampBeamCoreGrad.setAttribute("x1", mCx.toFixed(1));
-      lampBeamCoreGrad.setAttribute("y1", mCy.toFixed(1));
-      lampBeamCoreGrad.setAttribute("x2", hitX.toFixed(1));
-      lampBeamCoreGrad.setAttribute("y2", hitY.toFixed(1));
-    }
-    if (lampBeamSideFadeMask) {
-      lampBeamSideFadeMask.setAttribute("x1", oLx);
-      lampBeamSideFadeMask.setAttribute("y1", oLy);
-      lampBeamSideFadeMask.setAttribute("x2", oRx);
-      lampBeamSideFadeMask.setAttribute("y2", oRy);
-    }
-
-    // Reposition dust mote anchors smoothly along live cone
-    for (let i = 0; i < lampMotes.length; i++) {
-      const m = lampMotes[i];
-      const halfSpan = 16 + 118 * m.t;
-      const mx = mCx + (hitX - mCx) * m.t + m.u * halfSpan * cosR;
-      const my = mCy + (hitY - mCy) * m.t + m.u * halfSpan * sinR * 0.25;
-      if (Math.abs(mx - m.cxBase) > 0.25 || Math.abs(my - m.cyBase) > 0.25) {
-        m.cxBase = mx;
-        m.cyBase = my;
-        m.el.setAttribute("cx", mx.toFixed(1));
-        m.el.setAttribute("cy", my.toFixed(1));
-      }
+    if (Math.abs(endY - lastBeamEndY) > 0.6) {
+      lastBeamEndY = endY;
+      const endYStr = endY.toFixed(1);
+      const outerPts = `-42,16 42,16 196,${endYStr} -196,${endYStr}`;
+      const corePts = `-32,16 32,16 118,${endYStr} -118,${endYStr}`;
+      if (lampFeatherPoly) lampFeatherPoly.setAttribute("points", outerPts);
+      if (lampBeamOuterPoly) lampBeamOuterPoly.setAttribute("points", outerPts);
+      if (lampBeamCorePoly) lampBeamCorePoly.setAttribute("points", corePts);
+      if (lampShaft1) lampShaft1.setAttribute("points", `-22,16 10,16 42,${endYStr} -72,${endYStr}`);
+      if (lampShaft2) lampShaft2.setAttribute("points", `-8,16 24,16 86,${endYStr} -28,${endYStr}`);
+      if (lampBeamOuterGrad) lampBeamOuterGrad.setAttribute("y2", endYStr);
+      if (lampBeamCoreGrad) lampBeamCoreGrad.setAttribute("y2", endYStr);
     }
 
     // Shift podium light pool & portrait warm key-light toward spotlight direction
@@ -4559,12 +4499,13 @@ function initHeroStageSmoothMotion() {
       const aimDx = aimTargetX - curLampX;
       const aimDy = Math.max(150, 310 - curLampY);
       const naturalDeg = Math.max(-34, Math.min(44, (Math.atan2(-aimDx, aimDy) * 180) / Math.PI));
-      const inertiaDeg = Math.max(-12, Math.min(12, -lampVelX * 0.016));
+      const inertiaDeg = Math.max(-7, Math.min(7, lampVelX * 0.008));
       swingTilt += (inertiaDeg - swingTilt) * (1 - Math.exp(-9 * dt));
-      curLampRot += (naturalDeg + swingTilt * 0.45 - curLampRot) * (1 - Math.exp(-11 * dt));
+      const targetRot = naturalDeg + swingTilt * 0.45;
+      curLampRot += (targetRot - curLampRot) * (1 - Math.exp(-11 * dt));
       cordPullCur += (cordPullTarget - cordPullCur) * (1 - Math.exp(-18 * dt));
 
-      if (Math.hypot(targetLampX - curLampX, targetLampY - curLampY) > 0.05 || Math.abs(swingTilt) > 0.05 || Math.abs(cordPullTarget - cordPullCur) > 0.05) {
+      if (Math.hypot(targetLampX - curLampX, targetLampY - curLampY) > 0.05 || Math.abs(swingTilt) > 0.05 || Math.abs(targetRot - curLampRot) > 0.05 || Math.abs(cordPullTarget - cordPullCur) > 0.05) {
         isLampMoving = true;
       }
 
@@ -5028,8 +4969,8 @@ function initHeroAboutSplitMerge() {
     lastSrvH = srvH;
     preServicesScroll = Math.max(0, srvH - vh);
     servicesHoldDist = vh > 700
-      ? Math.round(Math.max(340, Math.min(460, vh * 0.45)))
-      : Math.round(Math.max(240, vh * 0.36));
+      ? Math.round(Math.max(740, Math.min(1020, vh * 0.96)))
+      : Math.round(Math.max(540, vh * 0.72));
     servicesReleaseY = servicesTopY + servicesHoldDist + preServicesScroll;
     if (servicesSpacer) {
       servicesSpacer.style.setProperty("--services-post-spacer", `${servicesHoldDist + preServicesScroll}px`);
@@ -6325,6 +6266,7 @@ function initProjectShowcase() {
   const leftTitle = document.getElementById("projectsLeftTitle");
   const leftRole = document.getElementById("projectsTypedRole");
   const leftDesc = document.getElementById("projectsLeftDesc");
+  const techRow = document.querySelector("#projects .projects-tech-tiles");
   const techTilesAll = document.querySelectorAll(".proj-tech-tile");
 
   const projects = [
@@ -6569,6 +6511,7 @@ function initProjectShowcase() {
     hasConstructed = true;
     card.setAttribute("data-construct", "done");
     window.__projectShowcaseConstructState = "done";
+    if (techRow) techRow.classList.add("is-colorized");
     scheduleAutoSwap();
   }
 
@@ -6577,6 +6520,7 @@ function initProjectShowcase() {
     isConstructing = true;
     hasConstructed = true;
     if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    if (techRow) techRow.classList.remove("is-colorized");
     syncConstructSvgGeometry();
     card.setAttribute("data-construct", "idle");
     void card.offsetWidth;

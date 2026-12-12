@@ -330,8 +330,8 @@
             <!-- Volumetric Warm Light Beam Behind Portrait (z-index: 2, Crisp Portrait Stays Unclouded) -->
             <svg class="hero-lamp-svg hero-lamp-beam-svg" viewBox="0 0 700 630" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <!-- Clean Pure White Studio Cone Spotlight Gradients -->
-                <linearGradient id="lampBeamOuterGrad" x1="410" y1="54" x2="298" y2="578" gradientUnits="userSpaceOnUse">
+                <!-- Clean Pure White Studio Cone Spotlight Gradients (Local Pivot Coordinates) -->
+                <linearGradient id="lampBeamOuterGrad" x1="0" y1="16" x2="0" y2="596" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
                   <stop offset="18%" stop-color="#ffffff" stop-opacity="0.28" />
                   <stop offset="56%" stop-color="#f4f4f5" stop-opacity="0.11" />
@@ -339,7 +339,7 @@
                   <stop offset="100%" stop-color="#000000" stop-opacity="0" />
                 </linearGradient>
 
-                <linearGradient id="lampBeamCoreGrad" x1="410" y1="54" x2="316" y2="570" gradientUnits="userSpaceOnUse">
+                <linearGradient id="lampBeamCoreGrad" x1="0" y1="16" x2="0" y2="596" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68" />
                   <stop offset="22%" stop-color="#ffffff" stop-opacity="0.34" />
                   <stop offset="58%" stop-color="#fafafa" stop-opacity="0.12" />
@@ -347,7 +347,7 @@
                   <stop offset="100%" stop-color="#000000" stop-opacity="0" />
                 </linearGradient>
 
-                <linearGradient id="lampBeamSideFadeMask" x1="130" y1="554" x2="510" y2="584" gradientUnits="userSpaceOnUse">
+                <linearGradient id="lampBeamSideFadeMask" x1="-196" y1="0" x2="196" y2="0" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
                   <stop offset="22%" stop-color="#ffffff" stop-opacity="0.72" />
                   <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
@@ -361,21 +361,23 @@
                   <stop offset="100%" stop-color="#000000" stop-opacity="0" />
                 </radialGradient>
 
-                <mask id="lampBeamFeatherMask">
-                  <polygon id="heroLampFeatherPoly" points="418,38 486,84 510,584 130,554" fill="url(#lampBeamSideFadeMask)" />
+                <mask id="lampBeamFeatherMask" maskUnits="userSpaceOnUse" x="-260" y="14" width="520" height="840">
+                  <polygon id="heroLampFeatherPoly" points="-42,16 42,16 196,596 -196,596" fill="url(#lampBeamSideFadeMask)" />
                 </mask>
               </defs>
 
               <!-- Volumetric Spotlight Cone, Halo & Animated Dust Motes -->
               <g class="hero-lamp-beam-group" id="heroLampBeamGroup">
-                <ellipse id="heroLampAmbientHalo" cx="445" cy="64" rx="84" ry="54" transform="rotate(34 445 64)" fill="url(#lampAmbientHaloGrad)" />
-                <g mask="url(#lampBeamFeatherMask)">
-                  <polygon id="heroLampBeamOuterPoly" points="418,38 486,84 510,584 130,554" fill="url(#lampBeamOuterGrad)" />
-                  <polygon id="heroLampBeamCorePoly" points="424,44 478,78 432,570 198,548" fill="url(#lampBeamCoreGrad)" />
-                  <polygon id="heroLampShaft1" class="hero-lamp-shaft-1" points="430,48 460,68 374,562 262,548" fill="url(#lampBeamCoreGrad)" opacity="0.34" />
-                  <polygon id="heroLampShaft2" class="hero-lamp-shaft-2" points="446,54 472,74 446,574 342,562" fill="url(#lampBeamCoreGrad)" opacity="0.22" />
+                <g id="heroLampBeamPivot" transform="translate(414, 38) rotate(21.5)">
+                  <ellipse id="heroLampAmbientHalo" cx="0" cy="22" rx="84" ry="54" fill="url(#lampAmbientHaloGrad)" />
+                  <g mask="url(#lampBeamFeatherMask)">
+                    <polygon id="heroLampBeamOuterPoly" points="-42,16 42,16 196,596 -196,596" fill="url(#lampBeamOuterGrad)" />
+                    <polygon id="heroLampBeamCorePoly" points="-32,16 32,16 118,596 -118,596" fill="url(#lampBeamCoreGrad)" />
+                    <polygon id="heroLampShaft1" class="hero-lamp-shaft-1" points="-22,16 10,16 42,596 -72,596" fill="url(#lampBeamCoreGrad)" opacity="0.34" />
+                    <polygon id="heroLampShaft2" class="hero-lamp-shaft-2" points="-8,16 24,16 86,596 -28,596" fill="url(#lampBeamCoreGrad)" opacity="0.22" />
+                  </g>
+                  <g class="hero-lamp-motes-layer" id="heroLampMotesLayer"></g>
                 </g>
-                <g class="hero-lamp-motes-layer" id="heroLampMotesLayer"></g>
               </g>
             </svg>
 
