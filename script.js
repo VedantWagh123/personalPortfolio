@@ -3043,6 +3043,7 @@ function initHeroHalftoneDots() {
   }
 
   let frameSkip = false;
+  let dotDragTick = 0;
   function renderFrame(ts) {
     if (!isHeroVisible || !isTabVisible || window.__themeVtActive || window.__heroSplitMerged) {
       rafId = null;
@@ -3052,15 +3053,26 @@ function initHeroHalftoneDots() {
 
     const pc = window.__perfController;
     const hasElasticDrag = Math.abs(window.__heroDotElasticX || 0) > 0.002 || Math.abs(window.__heroDotElasticY || 0) > 0.002;
-    const throttleBg = pc && (pc.isScrolling || pc.tier === "lite") && !targetInside && !hasElasticDrag;
-    if (throttleBg) {
-      frameSkip = !frameSkip;
-      if (frameSkip) {
+    const isDraggingLamp = Boolean(window.__heroLampDragging);
+    if (isDraggingLamp) {
+      dotDragTick = (dotDragTick + 1) % 4;
+      if (dotDragTick !== 0) {
         rafId = requestAnimationFrame(renderFrame);
         return;
       }
-    } else {
       frameSkip = false;
+    } else {
+      dotDragTick = 0;
+      const throttleBg = pc && (pc.isScrolling || pc.tier === "lite") && !targetInside && !hasElasticDrag;
+      if (throttleBg) {
+        frameSkip = !frameSkip;
+        if (frameSkip) {
+          rafId = requestAnimationFrame(renderFrame);
+          return;
+        }
+      } else {
+        frameSkip = false;
+      }
     }
 
     if (!lastFrameTs) lastFrameTs = ts;
@@ -3600,6 +3612,7 @@ function initHeroRisingBg() {
   }
 
   let risingSkip = false;
+  let risingDragTick = 0;
   function drawFrame(ts) {
     rafId = null;
     if (!isVisible || !isTabVisible || !w || !h || window.__themeVtActive || (window.__heroSplitMerged && !window.__themeSnapOnce)) {
@@ -3608,14 +3621,24 @@ function initHeroRisingBg() {
     }
 
     const pc = window.__perfController;
-    if (!window.__themeSnapOnce && pc && (pc.isScrolling || pc.tier === "lite")) {
-      risingSkip = !risingSkip;
-      if (risingSkip) {
+    if (!window.__themeSnapOnce && window.__heroLampDragging) {
+      risingDragTick = (risingDragTick + 1) % 4;
+      if (risingDragTick !== 2) {
         rafId = requestAnimationFrame(drawFrame);
         return;
       }
-    } else {
       risingSkip = false;
+    } else {
+      risingDragTick = 0;
+      if (!window.__themeSnapOnce && pc && (pc.isScrolling || pc.tier === "lite")) {
+        risingSkip = !risingSkip;
+        if (risingSkip) {
+          rafId = requestAnimationFrame(drawFrame);
+          return;
+        }
+      } else {
+        risingSkip = false;
+      }
     }
 
     if (!lastTs) lastTs = ts;
@@ -3936,6 +3959,7 @@ function initHeroStageSmoothMotion() {
   const lampArmHighlight = document.getElementById("heroLampArmHighlight");
   const lampBeamGroup = document.getElementById("heroLampBeamGroup");
   const lampBeamPivot = document.getElementById("heroLampBeamPivot");
+  const lampConeScaler = document.getElementById("heroLampConeScaler");
   const lampBulbMouth = document.getElementById("heroLampBulbMouth");
   const lampAmbientHalo = document.getElementById("heroLampAmbientHalo");
   const lampFeatherPoly = document.getElementById("heroLampFeatherPoly");
@@ -3980,7 +4004,13 @@ function initHeroStageSmoothMotion() {
   let downClientY = 0;
   let dragMovedDistance = 0;
   let lastGeomKey = "";
-  let lastBeamEndY = -1;
+  let lastBeamScaleStr = "";
+  let lastSpotCx = 50;
+  let cachedInvCtm = null;
+  let moteFrameTick = 0;
+  let lastOrbitHaloOp = "";
+  let lastOrbitBaseOp = "";
+  let cachedStageRect = null;
 
   // Build 16 pure white floating dust motes strictly inside the local spotlight cone
   const lampMotes = [];
@@ -4014,12 +4044,24 @@ function initHeroStageSmoothMotion() {
     }
   }
 
+  function refreshLampInvCtm() {
+    if (!lampSvgEl) {
+      cachedInvCtm = null;
+      return null;
+    }
+    const ctm = lampSvgEl.getScreenCTM();
+    cachedInvCtm = ctm ? ctm.inverse() : null;
+    return cachedInvCtm;
+  }
+
   function clientToLampSvg(clientX, clientY) {
     if (!lampSvgEl) return { x: curLampX, y: curLampY };
-    const ctm = lampSvgEl.getScreenCTM();
-    if (ctm) {
-      const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
-      return { x: pt.x, y: pt.y };
+    const inv = cachedInvCtm || refreshLampInvCtm();
+    if (inv) {
+      return {
+        x: inv.a * clientX + inv.c * clientY + inv.e,
+        y: inv.b * clientX + inv.d * clientY + inv.f
+      };
     }
     const rect = lampSvgEl.getBoundingClientRect();
     if (!rect.width || !rect.height) return { x: curLampX, y: curLampY };
@@ -4042,20 +4084,23 @@ function initHeroStageSmoothMotion() {
     const neckX = cx + 42 * sinR;
     const neckY = cy - 42 * cosR;
 
-    const headTf = `translate(${cx.toFixed(2)}, ${cy.toFixed(2)}) rotate(${deg.toFixed(2)})`;
+    const headCssTf = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg)`;
     if (lampHeadHitbox) {
-      lampHeadHitbox.setAttribute("transform", headTf);
+      lampHeadHitbox.style.transform = headCssTf;
+      if (!isDraggingLamp) {
+        lampHeadHitbox.setAttribute("transform", `translate(${cx.toFixed(2)}, ${cy.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+      }
     }
     if (lampBeamPivot) {
-      lampBeamPivot.setAttribute("transform", headTf);
+      lampBeamPivot.style.transform = headCssTf;
     }
 
     // Flexible cubic Bezier gooseneck from fixed stem top (644, 214) to swivel neck
     if (lampArmPath && lampArmHighlight) {
-      const ctrl1Y = Math.max(-16, Math.min(130, neckY - 38));
+      const ctrl1Y = Math.max(-16, Math.min(185, neckY - 42));
       const pullRight = Math.max(24, (644 - neckX) * 0.44);
       const ctrl2X = neckX + pullRight + sinR * 26;
-      const ctrl2Y = Math.max(-22, neckY - cosR * 52);
+      const ctrl2Y = Math.max(-26, neckY - cosR * 54);
       const armD = `M 644 598 L 644 214 C 644 ${ctrl1Y.toFixed(1)}, ${ctrl2X.toFixed(1)} ${ctrl2Y.toFixed(1)}, ${neckX.toFixed(2)} ${neckY.toFixed(2)}`;
       const hiD = `M 643 598 L 643 214 C 643 ${(ctrl1Y + 1).toFixed(1)}, ${ctrl2X.toFixed(1)} ${(ctrl2Y + 1).toFixed(1)}, ${(neckX + 1).toFixed(2)} ${(neckY + 1).toFixed(2)}`;
       lampArmPath.setAttribute("d", armD);
@@ -4066,7 +4111,7 @@ function initHeroStageSmoothMotion() {
     if (lampPullCord) {
       const cordX = cx + 38 * cosR - 16 * sinR;
       const cordY = cy + 38 * sinR + 16 * cosR + cordDipY;
-      lampPullCord.setAttribute("transform", `translate(${cordX.toFixed(2)}, ${cordY.toFixed(2)}) rotate(${cordSwingDeg.toFixed(2)})`);
+      lampPullCord.style.transform = `translate3d(${cordX.toFixed(2)}px, ${cordY.toFixed(2)}px, 0) rotate(${cordSwingDeg.toFixed(2)}deg)`;
     }
 
     // Spotlight forward unit ray: (-sinR, cosR) projected down to floor plane (~578) inside unified pivot frame
@@ -4074,32 +4119,23 @@ function initHeroStageSmoothMotion() {
     const mCy = cy + 16 * cosR;
     const dirY = Math.max(0.45, cosR);
     const beamLen = Math.max(260, Math.min(720, (578 - mCy) / dirY));
-    const endY = 16 + beamLen;
     const hitX = mCx - sinR * beamLen;
 
-    if (Math.abs(endY - lastBeamEndY) > 0.6) {
-      lastBeamEndY = endY;
-      const endYStr = endY.toFixed(1);
-      const outerPts = `-42,16 42,16 196,${endYStr} -196,${endYStr}`;
-      const corePts = `-32,16 32,16 118,${endYStr} -118,${endYStr}`;
-      if (lampFeatherPoly) lampFeatherPoly.setAttribute("points", outerPts);
-      if (lampBeamOuterPoly) lampBeamOuterPoly.setAttribute("points", outerPts);
-      if (lampBeamCorePoly) lampBeamCorePoly.setAttribute("points", corePts);
-      if (lampShaft1) lampShaft1.setAttribute("points", `-22,16 10,16 42,${endYStr} -72,${endYStr}`);
-      if (lampShaft2) lampShaft2.setAttribute("points", `-8,16 24,16 86,${endYStr} -28,${endYStr}`);
-      if (lampBeamOuterGrad) lampBeamOuterGrad.setAttribute("y2", endYStr);
-      if (lampBeamCoreGrad) lampBeamCoreGrad.setAttribute("y2", endYStr);
+    if (lampConeScaler) {
+      const scaleYStr = (beamLen / 580).toFixed(4);
+      if (scaleYStr !== lastBeamScaleStr) {
+        lastBeamScaleStr = scaleYStr;
+        lampConeScaler.style.transform = `scaleY(${scaleYStr})`;
+      }
     }
 
-    // Shift podium light pool & portrait warm key-light toward spotlight direction
+    // Shift podium floor light pool smoothly toward spotlight direction
     if (podiumTopSpotGrad) {
-      const spotCx = 50 + Math.max(-18, Math.min(18, (hitX - 318) * 0.14));
-      podiumTopSpotGrad.setAttribute("cx", `${spotCx.toFixed(1)}%`);
-    }
-    if (personWarmRim) {
-      const keyPctX = 50 + Math.max(-24, Math.min(24, (mCx - 318) * 0.14));
-      const keyPctY = 26 + Math.max(-8, Math.min(18, (mCy - 64) * 0.08));
-      personWarmRim.style.background = `radial-gradient(ellipse 64% 68% at ${keyPctX.toFixed(1)}% ${keyPctY.toFixed(1)}%, rgba(255, 246, 214, 0.16) 0%, rgba(253, 232, 186, 0.05) 48%, transparent 74%)`;
+      const spotCx = 50 + Math.max(-22, Math.min(22, (hitX - 318) * 0.14));
+      if (Math.abs(spotCx - lastSpotCx) > 1.0) {
+        lastSpotCx = spotCx;
+        podiumTopSpotGrad.setAttribute("cx", `${spotCx.toFixed(1)}%`);
+      }
     }
   }
 
@@ -4134,6 +4170,8 @@ function initHeroStageSmoothMotion() {
     if (lampBulbMouth) lampBulbMouth.style.opacity = "0.08";
     if (podiumGlowLayer) podiumGlowLayer.style.opacity = "0";
   }
+  if (lampBeamPivot) lampBeamPivot.removeAttribute("transform");
+  if (lampPullCord) lampPullCord.removeAttribute("transform");
   updateLampGeometry(curLampX, curLampY, curLampRot, 0, 0);
 
   if (lampToggleBtn) lampToggleBtn.addEventListener("click", toggleStudioLamp);
@@ -4146,14 +4184,17 @@ function initHeroStageSmoothMotion() {
       if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
       e.preventDefault();
       isDraggingLamp = true;
+      window.__heroLampDragging = true;
       dragPointerId = e.pointerId;
       dragMovedDistance = 0;
       downClientX = e.clientX;
       downClientY = e.clientY;
+      refreshLampInvCtm();
       const svgPt = clientToLampSvg(e.clientX, e.clientY);
       dragOffsetX = svgPt.x - curLampX;
       dragOffsetY = svgPt.y - curLampY;
-      document.body.classList.add("hero-lamp-dragging");
+      if (lampSystemEl) lampSystemEl.classList.add("is-lamp-dragging");
+      heroStage.classList.add("is-lamp-dragging");
       try { lampHeadHitbox.setPointerCapture(e.pointerId); } catch (err) { }
       startLoop();
     });
@@ -4164,18 +4205,24 @@ function initHeroStageSmoothMotion() {
       const dist = Math.hypot(e.clientX - downClientX, e.clientY - downClientY);
       if (dist > dragMovedDistance) dragMovedDistance = dist;
       const svgPt = clientToLampSvg(e.clientX, e.clientY);
-      targetLampX = Math.max(95, Math.min(585, svgPt.x - dragOffsetX));
-      targetLampY = Math.max(12, Math.min(275, svgPt.y - dragOffsetY));
+      targetLampX = Math.max(45, Math.min(615, svgPt.x - dragOffsetX));
+      targetLampY = Math.max(8, Math.min(340, svgPt.y - dragOffsetY));
     };
 
     const endLampDrag = (e) => {
       if (!isDraggingLamp) return;
-      if (dragPointerId !== null && e.pointerId !== undefined && e.pointerId !== dragPointerId) return;
+      if (dragPointerId !== null && e && e.pointerId !== undefined && e.pointerId !== dragPointerId) return;
       isDraggingLamp = false;
+      window.__heroLampDragging = false;
       dragPointerId = null;
-      document.body.classList.remove("hero-lamp-dragging");
-      try { if (e.pointerId !== undefined) lampHeadHitbox.releasePointerCapture(e.pointerId); } catch (err) { }
-      if (dragMovedDistance < 6) {
+      cachedInvCtm = null;
+      if (lampSystemEl) lampSystemEl.classList.remove("is-lamp-dragging");
+      heroStage.classList.remove("is-lamp-dragging");
+      if (lampHeadHitbox) {
+        lampHeadHitbox.setAttribute("transform", `translate(${curLampX.toFixed(2)}, ${curLampY.toFixed(2)}) rotate(${curLampRot.toFixed(2)})`);
+      }
+      try { if (e && e.pointerId !== undefined) lampHeadHitbox.releasePointerCapture(e.pointerId); } catch (err) { }
+      if (!e || (e.type !== "pointercancel" && e.type !== "lostpointercapture" && dragMovedDistance < 6)) {
         toggleStudioLamp();
       }
     };
@@ -4183,6 +4230,7 @@ function initHeroStageSmoothMotion() {
     window.addEventListener("pointermove", onLampPointerMove, { passive: true });
     window.addEventListener("pointerup", endLampDrag);
     window.addEventListener("pointercancel", endLampDrag);
+    lampHeadHitbox.addEventListener("lostpointercapture", endLampDrag);
 
     // Double-click lamp dome to glide smoothly back to elevated home rest pose
     lampHeadHitbox.addEventListener("dblclick", () => {
@@ -4218,9 +4266,14 @@ function initHeroStageSmoothMotion() {
     }
   }, 2150);
 
+  function refreshStageRect() {
+    cachedStageRect = heroStage.getBoundingClientRect();
+    return cachedStageRect;
+  }
+
   heroSection.addEventListener("mousemove", (e) => {
-    if (window.innerWidth <= 960) return;
-    const rect = heroStage.getBoundingClientRect();
+    if (window.innerWidth <= 960 || isDraggingLamp) return;
+    const rect = cachedStageRect || refreshStageRect();
     if (!rect.width || !rect.height) return;
     const nx = ((e.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.5));
     const ny = ((e.clientY - (rect.top + rect.height * 0.5)) / (rect.height * 0.5));
@@ -4238,6 +4291,8 @@ function initHeroStageSmoothMotion() {
   window.addEventListener("resize", () => {
     cachedIsDesktop = window.innerWidth > 960;
     cachedVh = window.innerHeight || 900;
+    cachedInvCtm = null;
+    cachedStageRect = null;
   }, { passive: true });
 
   if (window.__perfController) {
@@ -4429,80 +4484,95 @@ function initHeroStageSmoothMotion() {
       personWrapEl.style.translate = `${(curMouseX * 3.0 * ramp).toFixed(2)}px ${(curMouseY * 2.0 * ramp).toFixed(2)}px`;
     }
 
-    // 4b. 3D Tilted Luminous Orbital Ring & Front/Back Depth-Occluded Light Comet
-    const tiltAngle = (elapsed * 1.15) % (Math.PI * 2);
-    const sinTilt = Math.sin(tiltAngle);
-    const cosTilt = Math.cos(tiltAngle);
-    const sparkX = 355 + 212 * cosTilt;
-    const sparkY = 352 + 64 * sinTilt;
-    const sparkTransform = `translate(${sparkX.toFixed(2)} ${sparkY.toFixed(2)})`;
-    const frontSparkVis = Math.max(0, Math.min(1, (sinTilt + 0.12) / 0.24)) * (0.4 + 0.6 * ramp);
-    const backSparkVis = Math.max(0, Math.min(1, (-sinTilt + 0.12) / 0.24)) * (0.4 + 0.6 * ramp);
+    // 4b. 3D Tilted Luminous Orbital Ring & Front/Back Depth-Occluded Light Comet (Light Mode only)
+    if (!isDarkTheme && (tiltSparkFront || tiltSparkBack || tiltFrontBloom)) {
+      const tiltAngle = (elapsed * 1.15) % (Math.PI * 2);
+      const sinTilt = Math.sin(tiltAngle);
+      const cosTilt = Math.cos(tiltAngle);
+      const sparkX = 355 + 212 * cosTilt;
+      const sparkY = 352 + 64 * sinTilt;
+      const sparkTransform = `translate(${sparkX.toFixed(2)} ${sparkY.toFixed(2)})`;
+      const frontSparkVis = Math.max(0, Math.min(1, (sinTilt + 0.12) / 0.24)) * (0.4 + 0.6 * ramp);
+      const backSparkVis = Math.max(0, Math.min(1, (-sinTilt + 0.12) / 0.24)) * (0.4 + 0.6 * ramp);
 
-    if (tiltSparkFront) {
-      tiltSparkFront.setAttribute("transform", sparkTransform);
-      tiltSparkFront.style.opacity = frontSparkVis.toFixed(3);
-    }
-    if (tiltSparkBack) {
-      tiltSparkBack.setAttribute("transform", sparkTransform);
-      tiltSparkBack.style.opacity = backSparkVis.toFixed(3);
-    }
-    if (tiltFrontBloom && tiltFrontGlow) {
-      const surge = 0.5 + 0.5 * sinTilt;
-      tiltFrontBloom.style.opacity = (isDarkTheme ? (0.12 + surge * 0.11) : (0.09 + surge * 0.07)).toFixed(3);
-      tiltFrontGlow.style.opacity = (isDarkTheme ? (0.30 + surge * 0.16) : (0.24 + surge * 0.12)).toFixed(3);
+      if (tiltSparkFront) {
+        tiltSparkFront.setAttribute("transform", sparkTransform);
+        tiltSparkFront.style.opacity = frontSparkVis.toFixed(3);
+      }
+      if (tiltSparkBack) {
+        tiltSparkBack.setAttribute("transform", sparkTransform);
+        tiltSparkBack.style.opacity = backSparkVis.toFixed(3);
+      }
+      if (tiltFrontBloom && tiltFrontGlow) {
+        const surge = 0.5 + 0.5 * sinTilt;
+        tiltFrontBloom.style.opacity = (0.09 + surge * 0.07).toFixed(3);
+        tiltFrontGlow.style.opacity = (0.24 + surge * 0.12).toFixed(3);
+      }
     }
 
     // 5. Orbit SVG Shimmer Sweep, Smoothly Orbiting Dots & Subtle Halo Breath
-    const orbitBlend = Math.min(1, elapsed / 1.4);
-    if (orbitSweepEl) {
-      const sweepDeg = (-90 + elapsed * 24) % 360;
-      orbitSweepEl.setAttribute("transform", `rotate(${sweepDeg.toFixed(2)} 355 275)`);
-    }
-    const particleDeg = (elapsed * 19.5 - 18) % 360;
-    if (orbitParticle1) {
-      orbitParticle1.setAttribute("transform", `rotate(${particleDeg.toFixed(2)} 355 275)`);
-    }
-    if (orbitParticle2) {
-      orbitParticle2.setAttribute("transform", `rotate(${particleDeg.toFixed(2)} 355 275)`);
-    }
-    if (orbitHaloEl) {
-      if (isDarkTheme) {
-        const haloMin = 0.08 + lampIntensity * 0.14;
-        const haloAmp = 0.06 + lampIntensity * 0.09;
-        orbitHaloEl.style.setProperty("opacity", (haloMin + (0.5 + 0.5 * Math.sin(elapsed * 1.4)) * haloAmp * orbitBlend).toFixed(3), "important");
-      } else if (orbitHaloEl.style.opacity) {
-        orbitHaloEl.style.removeProperty("opacity");
+    if (!isDraggingLamp) {
+      const orbitBlend = Math.min(1, elapsed / 1.4);
+      if (orbitSweepEl) {
+        const sweepDeg = (-90 + elapsed * 24) % 360;
+        orbitSweepEl.setAttribute("transform", `rotate(${sweepDeg.toFixed(2)} 355 275)`);
       }
-    }
-    if (orbitBaseEl) {
-      if (isDarkTheme) {
-        orbitBaseEl.style.setProperty("stroke-opacity", (0.14 + lampIntensity * 0.30).toFixed(3), "important");
-      } else if (orbitBaseEl.style.strokeOpacity) {
-        orbitBaseEl.style.removeProperty("stroke-opacity");
+      const particleDeg = (elapsed * 19.5 - 18) % 360;
+      if (orbitParticle1) {
+        orbitParticle1.setAttribute("transform", `rotate(${particleDeg.toFixed(2)} 355 275)`);
+      }
+      if (orbitParticle2) {
+        orbitParticle2.setAttribute("transform", `rotate(${particleDeg.toFixed(2)} 355 275)`);
+      }
+      if (orbitHaloEl) {
+        if (isDarkTheme) {
+          const haloMin = 0.08 + lampIntensity * 0.14;
+          const haloAmp = 0.06 + lampIntensity * 0.09;
+          const nextHaloOp = (haloMin + (0.5 + 0.5 * Math.sin(elapsed * 1.4)) * haloAmp * orbitBlend).toFixed(3);
+          if (nextHaloOp !== lastOrbitHaloOp) {
+            lastOrbitHaloOp = nextHaloOp;
+            orbitHaloEl.style.setProperty("opacity", nextHaloOp, "important");
+          }
+        } else if (lastOrbitHaloOp || orbitHaloEl.style.opacity) {
+          lastOrbitHaloOp = "";
+          orbitHaloEl.style.removeProperty("opacity");
+        }
+      }
+      if (orbitBaseEl) {
+        if (isDarkTheme) {
+          const nextBaseOp = (0.14 + lampIntensity * 0.30).toFixed(3);
+          if (nextBaseOp !== lastOrbitBaseOp) {
+            lastOrbitBaseOp = nextBaseOp;
+            orbitBaseEl.style.setProperty("stroke-opacity", nextBaseOp, "important");
+          }
+        } else if (lastOrbitBaseOp || orbitBaseEl.style.strokeOpacity) {
+          lastOrbitBaseOp = "";
+          orbitBaseEl.style.removeProperty("stroke-opacity");
+        }
       }
     }
 
     // 5b. Smooth Flexible Boom Spring Physics, Pure White Spotlight ON/OFF & Dust Motes
     let isLampMoving = false;
     if (isDarkTheme && lampSystemEl) {
-      const moveK = isDraggingLamp ? 18 : 10.5;
+      const moveK = isDraggingLamp ? 36 : 11.5;
       const moveAlpha = 1 - Math.exp(-moveK * dt);
       const prevX = curLampX;
       curLampX += (targetLampX - curLampX) * moveAlpha;
       curLampY += (targetLampY - curLampY) * moveAlpha;
       const instantVx = (curLampX - prevX) / Math.max(0.004, dt);
-      lampVelX += (instantVx - lampVelX) * (1 - Math.exp(-12 * dt));
+      lampVelX += (instantVx - lampVelX) * (1 - Math.exp(-14 * dt));
 
       const idleFloatY = isDraggingLamp ? 0 : Math.sin(elapsed * 1.05) * 1.8 * ramp;
       const aimTargetX = 305 + (curLampX - 305) * 0.12;
       const aimDx = aimTargetX - curLampX;
-      const aimDy = Math.max(150, 310 - curLampY);
-      const naturalDeg = Math.max(-34, Math.min(44, (Math.atan2(-aimDx, aimDy) * 180) / Math.PI));
-      const inertiaDeg = Math.max(-7, Math.min(7, lampVelX * 0.008));
-      swingTilt += (inertiaDeg - swingTilt) * (1 - Math.exp(-9 * dt));
-      const targetRot = naturalDeg + swingTilt * 0.45;
-      curLampRot += (targetRot - curLampRot) * (1 - Math.exp(-11 * dt));
+      const aimDy = Math.max(140, 310 - curLampY);
+      const naturalDeg = Math.max(-44, Math.min(48, (Math.atan2(-aimDx, aimDy) * 180) / Math.PI));
+      const inertiaDeg = Math.max(-8, Math.min(8, lampVelX * 0.007));
+      swingTilt += (inertiaDeg - swingTilt) * (1 - Math.exp(-11 * dt));
+      const targetRot = naturalDeg + swingTilt * 0.42;
+      const rotK = isDraggingLamp ? 20 : 12;
+      curLampRot += (targetRot - curLampRot) * (1 - Math.exp(-rotK * dt));
       cordPullCur += (cordPullTarget - cordPullCur) * (1 - Math.exp(-18 * dt));
 
       if (Math.hypot(targetLampX - curLampX, targetLampY - curLampY) > 0.05 || Math.abs(swingTilt) > 0.05 || Math.abs(targetRot - curLampRot) > 0.05 || Math.abs(cordPullTarget - cordPullCur) > 0.05) {
@@ -4514,22 +4584,35 @@ function initHeroStageSmoothMotion() {
         updateLampGeometry(curLampX, curLampY + idleFloatY, curLampRot, swingTilt, cordPullCur);
 
         if (lampIntensity > 0.002) {
-          const beamPulse = 0.93 + 0.07 * Math.sin(elapsed * 1.35);
-          const litVal = lampIntensity * beamPulse;
-          if (lampBeamGroup) lampBeamGroup.style.opacity = litVal.toFixed(3);
-          if (lampBulbMouth) lampBulbMouth.style.opacity = (0.08 + lampIntensity * 0.92).toFixed(3);
-          if (podiumGlowLayer) podiumGlowLayer.style.opacity = (lampIntensity * (0.94 + 0.06 * Math.sin(elapsed * 1.1))).toFixed(3);
-          if (personWarmRim) personWarmRim.style.opacity = "0";
-          if (lampShaft1) lampShaft1.style.opacity = (0.28 + 0.18 * (0.5 + 0.5 * Math.sin(elapsed * 0.95))).toFixed(3);
-          if (lampShaft2) lampShaft2.style.opacity = (0.18 + 0.14 * (0.5 + 0.5 * Math.cos(elapsed * 1.15))).toFixed(3);
+          const beamPulse = isDraggingLamp ? 1 : (0.93 + 0.07 * Math.sin(elapsed * 1.35));
+          const litVal = (lampIntensity * beamPulse).toFixed(3);
+          if (lampBeamGroup && lampBeamGroup.style.opacity !== litVal) lampBeamGroup.style.opacity = litVal;
+          const mouthVal = (0.08 + lampIntensity * 0.92).toFixed(3);
+          if (lampBulbMouth && lampBulbMouth.style.opacity !== mouthVal) lampBulbMouth.style.opacity = mouthVal;
+          if (podiumGlowLayer) {
+            const podVal = (lampIntensity * (isDraggingLamp ? 1 : (0.94 + 0.06 * Math.sin(elapsed * 1.1)))).toFixed(3);
+            if (podiumGlowLayer.style.opacity !== podVal) podiumGlowLayer.style.opacity = podVal;
+          }
+          if (personWarmRim && personWarmRim.style.opacity !== "0") personWarmRim.style.opacity = "0";
 
-          for (let i = 0; i < lampMotes.length; i++) {
-            const m = lampMotes[i];
-            const cyOff = ((elapsed * m.speed + m.phase * 14) % 44) - 22;
-            const cxOff = Math.sin(elapsed * 0.85 + m.phase) * m.drift;
-            m.el.setAttribute("transform", `translate(${cxOff.toFixed(1)} ${cyOff.toFixed(1)})`);
-            const twinkle = 0.55 + 0.45 * Math.sin(elapsed * 1.9 + m.phase * 1.4);
-            m.el.setAttribute("fill-opacity", (lampIntensity * m.maxOp * twinkle).toFixed(3));
+          moteFrameTick = (moteFrameTick + 1) % 3;
+          if (!isDraggingLamp) {
+            if (lampShaft1) {
+              const s1 = (0.28 + 0.18 * (0.5 + 0.5 * Math.sin(elapsed * 0.95))).toFixed(2);
+              if (lampShaft1.style.opacity !== s1) lampShaft1.style.opacity = s1;
+            }
+            if (lampShaft2) {
+              const s2 = (0.18 + 0.14 * (0.5 + 0.5 * Math.cos(elapsed * 1.15))).toFixed(2);
+              if (lampShaft2.style.opacity !== s2) lampShaft2.style.opacity = s2;
+            }
+            for (let i = 0; i < lampMotes.length; i++) {
+              const m = lampMotes[i];
+              const cyOff = ((elapsed * m.speed + m.phase * 14) % 44) - 22;
+              const cxOff = Math.sin(elapsed * 0.85 + m.phase) * m.drift;
+              m.el.setAttribute("transform", `translate(${cxOff.toFixed(1)} ${cyOff.toFixed(1)})`);
+              const twinkle = 0.55 + 0.45 * Math.sin(elapsed * 1.9 + m.phase * 1.4);
+              m.el.setAttribute("fill-opacity", (lampIntensity * m.maxOp * twinkle).toFixed(3));
+            }
           }
           lastBeamApplied = lampIntensity;
         } else if (lastBeamApplied !== 0) {

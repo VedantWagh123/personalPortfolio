@@ -13809,8 +13809,23 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb {
   will-change: opacity;
 }
 
-[data-theme="dark"] .hero-lamp-pullcord {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+[data-theme="dark"] #heroLampBeamPivot {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+[data-theme="dark"] #heroLampConeScaler {
+  transform-box: view-box;
+  transform-origin: 0px 16px;
+  will-change: transform;
+}
+
+[data-theme="dark"] #heroLampHeadHitbox,
+[data-theme="dark"] #heroLampPullCord {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 
 [data-theme="dark"] .hero-lamp-head {
@@ -13818,8 +13833,10 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb {
   cursor: grab !important;
 }
 
-body.hero-lamp-dragging,
-body.hero-lamp-dragging * {
+[data-theme="dark"] .hero-stage.is-lamp-dragging,
+[data-theme="dark"] .hero-stage.is-lamp-dragging .hero-lamp-head,
+[data-theme="dark"] .hero-lamp-system.is-lamp-dragging,
+[data-theme="dark"] .hero-lamp-system.is-lamp-dragging .hero-lamp-head {
   cursor: grabbing !important;
   user-select: none !important;
 }

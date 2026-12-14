@@ -370,11 +370,13 @@
               <g class="hero-lamp-beam-group" id="heroLampBeamGroup">
                 <g id="heroLampBeamPivot" transform="translate(414, 38) rotate(21.5)">
                   <ellipse id="heroLampAmbientHalo" cx="0" cy="22" rx="84" ry="54" fill="url(#lampAmbientHaloGrad)" />
-                  <g mask="url(#lampBeamFeatherMask)">
-                    <polygon id="heroLampBeamOuterPoly" points="-42,16 42,16 196,596 -196,596" fill="url(#lampBeamOuterGrad)" />
-                    <polygon id="heroLampBeamCorePoly" points="-32,16 32,16 118,596 -118,596" fill="url(#lampBeamCoreGrad)" />
-                    <polygon id="heroLampShaft1" class="hero-lamp-shaft-1" points="-22,16 10,16 42,596 -72,596" fill="url(#lampBeamCoreGrad)" opacity="0.34" />
-                    <polygon id="heroLampShaft2" class="hero-lamp-shaft-2" points="-8,16 24,16 86,596 -28,596" fill="url(#lampBeamCoreGrad)" opacity="0.22" />
+                  <g id="heroLampConeScaler">
+                    <g mask="url(#lampBeamFeatherMask)">
+                      <polygon id="heroLampBeamOuterPoly" points="-42,16 42,16 196,596 -196,596" fill="url(#lampBeamOuterGrad)" />
+                      <polygon id="heroLampBeamCorePoly" points="-32,16 32,16 118,596 -118,596" fill="url(#lampBeamCoreGrad)" />
+                      <polygon id="heroLampShaft1" class="hero-lamp-shaft-1" points="-22,16 10,16 42,596 -72,596" fill="url(#lampBeamCoreGrad)" opacity="0.34" />
+                      <polygon id="heroLampShaft2" class="hero-lamp-shaft-2" points="-8,16 24,16 86,596 -28,596" fill="url(#lampBeamCoreGrad)" opacity="0.22" />
+                    </g>
                   </g>
                   <g class="hero-lamp-motes-layer" id="heroLampMotesLayer"></g>
                 </g>
@@ -428,7 +430,7 @@
                 </g>
 
                 <g class="hero-lamp-head" id="heroLampHeadHitbox" transform="translate(454, 48) rotate(34)" style="pointer-events: auto; cursor: grab;">
-                  <circle cx="0" cy="-6" r="56" fill="transparent" />
+                  <circle cx="0" cy="-6" r="64" fill="transparent" />
                   <rect x="-8" y="-44" width="16" height="14" rx="4" fill="#27272a" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" />
                   <path d="M -12 -32 C -24 -28, -42 -8, -48 16 L 48 16 C 42 -8, 24 -28, 12 -32 Z"
                     fill="url(#lampShadeOuterGrad)" stroke="rgba(255,255,255,0.3)" stroke-width="1.15" />
